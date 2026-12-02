@@ -54,34 +54,46 @@ function SpookyVeil() {
 }
 
 function FestiveVeil() {
-  const bits = ["❄️", "✨", "⭐", "🎄", "🎁"];
+  const bits = ["❄️", "✨", "⭐", "🎄", "🎁", "🔔", "❄️", "✨"];
+  const lights = ["#ff4d4d", "#ffd166", "#7dffb3", "#7ec8ff", "#ff8ad4"];
   return (
     <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden rounded-[inherit]" aria-hidden>
       <motion.div
-        className="absolute inset-x-[-15%] top-0 h-1/4"
+        className="absolute inset-x-[-15%] top-0 h-1/3"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(255,231,168,0.28), transparent)",
+            "linear-gradient(to bottom, rgba(255,231,168,0.34), transparent)",
         }}
-        animate={{ opacity: [0.2, 0.55, 0.25] }}
-        transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+        animate={{ opacity: [0.25, 0.7, 0.3] }}
+        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
       />
+      <div className="absolute inset-x-2 top-2 flex justify-between">
+        {lights.concat(lights).map((color, i) => (
+          <motion.span
+            key={color + i}
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ background: color, boxShadow: `0 0 6px ${color}` }}
+            animate={{ opacity: [0.15, 1, 0.2], scale: [0.7, 1.3, 0.75] }}
+            transition={{ duration: 0.8 + (i % 3) * 0.2, repeat: Infinity, delay: i * 0.08 }}
+          />
+        ))}
+      </div>
       {bits.map((glyph, i) => (
         <motion.span
           key={`${glyph}-${i}`}
           className="absolute text-base sm:text-lg"
-          style={{ left: `${8 + i * 18}%`, top: `${-4 + (i % 3) * 6}%` }}
+          style={{ left: `${4 + (i % 8) * 12}%`, top: "-6%" }}
           animate={{
-            y: [0, 110, 140],
-            x: [0, i % 2 === 0 ? 10 : -8, i % 2 === 0 ? -4 : 6],
-            opacity: [0, 0.85, 0],
-            rotate: [0, 40, 90],
+            y: [0, 160, 220],
+            x: [0, i % 2 === 0 ? 16 : -14, i % 2 === 0 ? -6 : 8],
+            opacity: [0, 0.95, 0],
+            rotate: [0, 50, 120],
           }}
           transition={{
-            duration: 5.5 + i * 0.55,
+            duration: 4.2 + (i % 4) * 0.6,
             repeat: Infinity,
             ease: "easeIn",
-            delay: i * 0.7,
+            delay: i * 0.45,
           }}
         >
           {glyph}

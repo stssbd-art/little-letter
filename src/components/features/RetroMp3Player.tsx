@@ -11,6 +11,7 @@ import {
   saveMixtapeDraft,
 } from "@/lib/mixtape-draft";
 import {
+  CHRISTMAS_TRACKS,
   MAX_MIXTAPE_TRACKS,
   MIX_TRACKS,
   youtubeWatchUrl,
@@ -24,14 +25,15 @@ import {
 } from "@/lib/youtube-mix";
 import { cn } from "@/lib/utils";
 
-const MAX_HOME_TRACKS = MIX_TRACKS.length + 12;
+const HOME_TRACKS = [...CHRISTMAS_TRACKS, ...MIX_TRACKS];
+const MAX_HOME_TRACKS = HOME_TRACKS.length + 12;
 
 export function RetroMp3Player({ className }: { className?: string }) {
   const { play } = useSound();
   const hostRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YtPlayer | null>(null);
   const indexRef = useRef(0);
-  const tracksRef = useRef<MixTrack[]>(MIX_TRACKS);
+  const tracksRef = useRef<MixTrack[]>(HOME_TRACKS);
   const pendingPlayIdRef = useRef<string | null>(null);
   const readyRef = useRef(false);
   const advancingRef = useRef(false);
@@ -45,7 +47,7 @@ export function RetroMp3Player({ className }: { className?: string }) {
     ) => Promise<void>
   >(async () => undefined);
 
-  const [tracks, setTracks] = useState<MixTrack[]>(MIX_TRACKS);
+  const [tracks, setTracks] = useState<MixTrack[]>(HOME_TRACKS);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
@@ -85,7 +87,7 @@ export function RetroMp3Player({ className }: { className?: string }) {
         container.replaceChildren(mount);
 
         playerRef.current = new YT.Player(mount, {
-          videoId: MIX_TRACKS[0]!.youtubeId,
+          videoId: HOME_TRACKS[0]!.youtubeId,
           width: "100%",
           height: "100%",
           playerVars: {

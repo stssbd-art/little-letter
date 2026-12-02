@@ -8,6 +8,66 @@ export type MixTrack = {
   mood?: "romantic" | "upbeat" | "soft";
 };
 
+/** Homepage player, for the season. The mixtape crate stays the usual list. */
+export const CHRISTMAS_TRACKS: MixTrack[] = [
+  {
+    id: "all-i-want",
+    title: "All I Want for Christmas Is You",
+    artist: "Mariah Carey",
+    year: "1994",
+    mood: "upbeat",
+    youtubeId: "yXQViqx6GMY",
+  },
+  {
+    id: "last-christmas",
+    title: "Last Christmas",
+    artist: "Wham!",
+    year: "1984",
+    mood: "soft",
+    youtubeId: "E8gmARGvPlI",
+  },
+  {
+    id: "rockin-tree",
+    title: "Rockin' Around the Christmas Tree",
+    artist: "Brenda Lee",
+    year: "1958",
+    mood: "upbeat",
+    youtubeId: "TFsZy9t-qDc",
+  },
+  {
+    id: "wonderful-time",
+    title: "It's the Most Wonderful Time of the Year",
+    artist: "Andy Williams",
+    year: "1963",
+    mood: "upbeat",
+    youtubeId: "cbZTfrhcamA",
+  },
+  {
+    id: "let-it-snow",
+    title: "Let It Snow",
+    artist: "Dean Martin",
+    year: "1959",
+    mood: "soft",
+    youtubeId: "mN7LW0Y00kE",
+  },
+  {
+    id: "white-christmas",
+    title: "White Christmas",
+    artist: "Bing Crosby",
+    year: "1947",
+    mood: "soft",
+    youtubeId: "IOkyBqGw2Wg",
+  },
+  {
+    id: "feliz-navidad",
+    title: "Feliz Navidad",
+    artist: "José Feliciano",
+    year: "1970",
+    mood: "upbeat",
+    youtubeId: "N8NcQzMQN_U",
+  },
+];
+
 export const MIX_TRACKS: MixTrack[] = [
   {
     id: "alice",

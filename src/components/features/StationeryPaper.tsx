@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import type { LetterStationery } from "@/lib/letter-stationery";
 import { cn } from "@/lib/utils";
 
@@ -372,6 +373,7 @@ function StationeryArt({
   if (decor === "christmas-pine") {
     return (
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <PaperDrift />
         <div
           className="absolute inset-0 opacity-50"
           style={{
@@ -393,6 +395,7 @@ function StationeryArt({
   if (decor === "christmas-snow") {
     return (
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <PaperDrift />
         <div
           className="absolute inset-0 opacity-55"
           style={{
@@ -416,6 +419,7 @@ function StationeryArt({
   if (decor === "christmas-holly") {
     return (
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <PaperDrift />
         <div
           className="absolute inset-0 opacity-45"
           style={{
@@ -438,6 +442,7 @@ function StationeryArt({
   if (decor === "christmas-cookie") {
     return (
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <PaperDrift />
         <div
           className="absolute inset-0 opacity-45"
           style={{
@@ -460,6 +465,7 @@ function StationeryArt({
   if (decor === "christmas-santa") {
     return (
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <PaperDrift />
         <div
           className="absolute inset-0 opacity-50"
           style={{
@@ -480,6 +486,34 @@ function StationeryArt({
   }
 
   return null;
+}
+
+function PaperDrift() {
+  return (
+    <>
+      {Array.from({ length: 9 }, (_, i) => (
+        <motion.span
+          key={i}
+          className="absolute leading-none text-white drop-shadow-sm"
+          style={{ left: `${6 + i * 10}%`, top: -8, fontSize: i % 3 === 0 ? 14 : 9 }}
+          animate={{
+            y: [0, 420],
+            x: [0, i % 2 === 0 ? 10 : -8],
+            opacity: [0, 0.85, 0.15],
+            rotate: [0, i % 2 === 0 ? 80 : -70],
+          }}
+          transition={{
+            duration: 6 + (i % 4),
+            repeat: Infinity,
+            ease: "linear",
+            delay: i * 0.45,
+          }}
+        >
+          {i % 4 === 0 ? "❄" : "·"}
+        </motion.span>
+      ))}
+    </>
+  );
 }
 
 function paperWash(stationery: LetterStationery): string {

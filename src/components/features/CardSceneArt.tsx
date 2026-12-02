@@ -1,5 +1,6 @@
 "use client";
 
+import { type ReactNode } from "react";
 import { motion } from "framer-motion";
 import type { CardDesignId } from "@/lib/card-designs";
 import { getCardDesign } from "@/lib/card-designs";
@@ -95,30 +96,93 @@ export function CardSceneArt({
     case "moonlit-bats":
       return <MoonlitBatsScene {...props} />;
     case "snowy-tree":
-      return <SnowyTreeScene {...props} />;
+      return frameChristmas(<SnowyTreeScene {...props} />);
     case "santa-sleigh":
-      return <SantaSleighScene {...props} />;
+      return frameChristmas(<SantaSleighScene {...props} />);
     case "jolly-santa":
-      return <JollySantaScene {...props} />;
+      return frameChristmas(<JollySantaScene {...props} />);
     case "mistletoe-kiss":
-      return <MistletoeScene {...props} />;
+      return frameChristmas(<MistletoeScene {...props} />);
     case "gingerbread-house":
-      return <GingerbreadHouseScene {...props} />;
+      return frameChristmas(<GingerbreadHouseScene {...props} />);
     case "northern-lights":
-      return <NorthernLightsScene {...props} />;
+      return frameChristmas(<NorthernLightsScene {...props} />);
     case "holly-wreath":
-      return <HollyWreathScene {...props} />;
+      return frameChristmas(<HollyWreathScene {...props} />);
     case "cozy-fireplace":
-      return <CozyFireplaceScene {...props} />;
+      return frameChristmas(<CozyFireplaceScene {...props} />);
     case "snowman-cheer":
-      return <SnowmanCheerScene {...props} />;
+      return frameChristmas(<SnowmanCheerScene {...props} />);
     case "gift-bow":
-      return <GiftBowScene {...props} />;
+      return frameChristmas(<GiftBowScene {...props} />);
     case "christmas-star":
-      return <ChristmasStarScene {...props} />;
+      return frameChristmas(<ChristmasStarScene {...props} />);
     default:
       return <HoneyScene {...props} />;
   }
+}
+
+function frameChristmas(scene: ReactNode) {
+  return (
+    <div className="relative h-full w-full overflow-hidden">
+      {scene}
+      <ChristmasLife />
+    </div>
+  );
+}
+
+const LIGHTS = ["#ff4d4d", "#ffd166", "#7dffb3", "#7ec8ff", "#ff8ad4", "#fff6df"];
+
+/** Snow and a blinking garland, shared by every Christmas card. */
+function ChristmasLife() {
+  const flakes = Array.from({ length: 18 }, (_, i) => i);
+  return (
+    <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden" aria-hidden>
+      <div className="absolute inset-x-1 top-1 flex justify-between">
+        {Array.from({ length: 14 }, (_, i) => (
+          <motion.span
+            key={i}
+            className="h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2"
+            style={{
+              background: LIGHTS[i % LIGHTS.length],
+              boxShadow: `0 0 8px ${LIGHTS[i % LIGHTS.length]}`,
+            }}
+            animate={{ opacity: [0.2, 1, 0.25], scale: [0.75, 1.35, 0.8] }}
+            transition={{
+              duration: 0.7 + (i % 4) * 0.25,
+              repeat: Infinity,
+              delay: (i % 5) * 0.12,
+            }}
+          />
+        ))}
+      </div>
+      {flakes.map((i) => (
+        <motion.span
+          key={i}
+          className="absolute leading-none text-white drop-shadow"
+          style={{
+            left: `${(i * 13) % 100}%`,
+            top: -12,
+            fontSize: i % 3 === 0 ? 13 : 8,
+          }}
+          animate={{
+            y: [0, 280],
+            x: [0, i % 2 === 0 ? 14 : -12, 6],
+            opacity: [0, 0.95, 0.15],
+            rotate: [0, i % 2 === 0 ? 160 : -140],
+          }}
+          transition={{
+            duration: 3.6 + (i % 5) * 0.55,
+            repeat: Infinity,
+            ease: "linear",
+            delay: i * 0.22,
+          }}
+        >
+          {i % 5 === 0 ? "❄" : "•"}
+        </motion.span>
+      ))}
+    </div>
+  );
 }
 
 function BalloonsScene({ accent, gid }: SceneProps) {
