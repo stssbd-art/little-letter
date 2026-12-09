@@ -5,10 +5,9 @@ import {
   CARD_PRICE_LABEL,
   LETTERS_ARE_FREE,
   isDemoMode,
-  LETTER_PRICE_LABEL,
-  mixtapePrice,
   type CheckoutKind,
 } from "@/lib/usage-labels";
+import { currentUnitPrice } from "@/lib/request-origin";
 
 export const dynamic = "force-dynamic";
 
@@ -96,7 +95,7 @@ export async function POST(request: Request) {
           error:
             "Letters are completely free — no payment needed. Just send your letter.",
           lettersAreFree: true,
-          price: LETTER_PRICE_LABEL,
+          price: (await currentUnitPrice()).label,
         },
         { status: 400 }
       );
@@ -126,12 +125,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const price =
-      kind === "mixtape"
-        ? mixtapePrice(trackCount).label
-        : kind === "card"
-          ? CARD_PRICE_LABEL
-          : LETTER_PRICE_LABEL;
+    const local = await currentUnitPrice();
+    const price = kind === "card" ? CARD_PRICE_LABEL : local.label;
 
     return NextResponse.json({
       url: session.url,

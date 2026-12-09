@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 export const metadata: Metadata = {
   title: "Create & Send a Birthday Card or Letter Online",
   description:
-    "A few words can mean so much. Write a heartfelt thank-you or love letter — yourself or with help. Letters are free to send. Add a spoken voice note.",
+    "A few words can mean so much. Write a heartfelt thank-you or love letter — yourself or with help. Your first letter is free. Add a spoken voice note.",
   alternates: { canonical: "/create" },
   keywords: [
     "birthday card online",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Create & Send a Letter Online — Little Letter",
     description:
-      "Write a heartfelt thank-you or love letter and email it. Letters are free to send.",
+      "Write a heartfelt thank-you or love letter and email it. Your first letter is free.",
     url: "/create",
     type: "website",
     images: [
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Create & Send a Letter Online — Little Letter",
     description:
-      "Write a heartfelt thank-you or love letter and email it. Letters are free to send.",
+      "Write a heartfelt thank-you or love letter and email it. Your first letter is free.",
     images: ["/opengraph-image"],
   },
 };
@@ -51,7 +51,7 @@ export default function CreatePage() {
         </p>
         <ul className="mt-3 space-y-1.5 text-[var(--ll-ink)]">
           <li>
-            ✨ Letters are completely free to send — no limit.
+            ✨ Your first letter is free. After that, each letter is $1, £1, or €1 where you are.
           </li>
           <li>🎙️ Make it extra special with a personal spoken voice note.</li>
         </ul>

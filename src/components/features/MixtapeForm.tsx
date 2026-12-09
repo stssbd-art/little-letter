@@ -467,7 +467,7 @@ export function MixtapeForm() {
 
     if (cancelled) {
       setError(
-        `Payment cancelled. Your first mixtape is free; extra mixes are ${MIX_ONE_SONG_LABEL} for 1 song, or ${MIX_MULTI_SONG_LABEL} for 2+ songs.`
+        `Payment cancelled. Your first mixtape is free. Each mixtape after that is ${usage?.price ?? MIX_ONE_SONG_LABEL}.`
       );
       return;
     }
@@ -792,10 +792,10 @@ export function MixtapeForm() {
           {demo
             ? "Demo mode — sends are free for testing. No payment asked right now."
             : freeLeft
-              ? `Your first mixtape is free (${freeRemaining} left). After that: ${MIX_ONE_SONG_LABEL} for 1 song · ${MIX_MULTI_SONG_LABEL} for 2 or more. Current pick (${songCount} song${songCount === 1 ? "" : "s"}): ${priceLabel}.`
+              ? `Your first mixtape is free (${freeRemaining} left). Each mixtape after that is ${priceLabel}.`
               : paidReady
                 ? `You have ${usage?.credits} paid mixtape credit${usage?.credits === 1 ? "" : "s"} ready.`
-                : `Your free mixtape is used. Extra mixes are ${MIX_ONE_SONG_LABEL} for 1 song · ${MIX_MULTI_SONG_LABEL} for 2 or more. Current pick (${songCount} song${songCount === 1 ? "" : "s"}): ${priceLabel}.`}
+                : `Your free mixtape is used. Each mixtape after that is ${priceLabel}.`}
         </p>
       </PixelWindow>
 

@@ -9,12 +9,7 @@ import {
   CONTENT_UPDATED,
   formatContentDate,
 } from "@/lib/content-updated";
-import {
-  CARD_PRICE_LABEL,
-  LETTER_PRICE_LABEL,
-  MIX_MULTI_SONG_LABEL,
-  MIX_ONE_SONG_LABEL,
-} from "@/lib/usage-labels";
+import { CARD_PRICE_LABEL } from "@/lib/usage-labels";
 
 export const metadata: Metadata = {
   title: "About — Send Letters & Mixtapes Online",
@@ -151,9 +146,9 @@ export default function AboutPage() {
               <span className="font-semibold text-[var(--ll-ink)]">
                 3 Sep 2026 —
               </span>{" "}
-              Letters are {LETTER_PRICE_LABEL.toLowerCase()} to send. E-cards
-              are {CARD_PRICE_LABEL} each. Extra mixtapes are{" "}
-              {MIX_ONE_SONG_LABEL} (1 song) or {MIX_MULTI_SONG_LABEL} (2+).
+              First letter and first mixtape are free. Each one after that is
+              $1, £1, or €1 depending on where you are. E-cards are{" "}
+              {CARD_PRICE_LABEL} each.
             </li>
             <li>
               <span className="font-semibold text-[var(--ll-ink)]">

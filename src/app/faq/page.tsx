@@ -26,15 +26,15 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Is this really free to try?",
-    a: "Letters are completely free to send — no limit. E-cards are £0.70 each (paid securely with Stripe). Your first mixtape is free; extra mixes are £0.70 for 1 song, or £1.00 for 2 or more songs.",
+    a: "Your first letter is free, and your first mixtape is free. Each letter or mixtape after that is $1 in America, £1 in the UK, or €1 in Europe (paid securely with Stripe). E-cards are £0.70 each. The free send is tied to your network, so a different email on the same connection does not unlock another free one.",
   },
   {
     q: "How do payments work?",
-    a: "Letters are free. For e-cards, tap Pay £0.70 & send card, complete Stripe Checkout, then your card goes out automatically. Your first mixtape is free; extra mixes use Stripe too (£0.70 / £1.00).",
+    a: "Your first letter and first mixtape send without payment. After that, tap Pay and complete Stripe Checkout — $1, £1, or €1 depending on where you are — and the letter or mixtape goes out. E-cards are Pay £0.70 & send card.",
   },
   {
     q: "How do I send to any email?",
-    a: "Yes — put in any recipient email address and we’ll deliver the letter or mixtape there. You also get a copy in the inbox for the email you enter as the sender (so you can keep what you sent). Letters are free; Stripe charges apply for e-cards (£0.70) and after your first free mixtape.",
+    a: "Yes — put in any recipient email address and we’ll deliver the letter or mixtape there. You also get a copy in the inbox for the email you enter as the sender (so you can keep what you sent). Your first letter and first mixtape are free; Stripe charges apply after that, and for every e-card (£0.70).",
   },
   {
     q: "Why did my letter go to spam?",
@@ -50,7 +50,7 @@ const FAQS = [
   },
   {
     q: "How do free sends work without an account?",
-    a: "You enter your email when creating a letter, card, or mixtape. Letters are free. E-cards and extra mixtapes use Stripe. Clearing cookies alone won’t reset paid usage if you use the same email again.",
+    a: "You enter your email when creating a letter, card, or mixtape. The first letter and the first mixtape are free. After that, letters, mixtapes, and every e-card use Stripe. The free allowance is remembered on your email and on your network, so clearing cookies or switching email addresses does not reset it.",
   },
   {
     q: "Can I get a refund?",
@@ -74,7 +74,7 @@ const FAQS = [
   },
   {
     q: "Can I send a mixtape?",
-    a: "Yes — open Mixtape, label a cassette, pick songs from the crate or search YouTube, add an optional dedication, and email it. The Play link opens the mix (via YouTube). Each song plays in full, then the next one starts. Your first mixtape is free; extra mixes are £0.70 for 1 song, £1.00 for 2 or more.",
+    a: "Yes — open Mixtape, label a cassette, pick songs from the crate or search YouTube, add an optional dedication, and email it. The Play link opens the mix (via YouTube). Each song plays in full, then the next one starts. Your first mixtape is free; each one after that is $1, £1, or €1 depending on where you are.",
   },
   {
     q: "Can I send a digital card?",

@@ -103,21 +103,22 @@ export function LetterPreview() {
       const data = (await res.json()) as UsageInfo;
       if (res.ok) {
         setUsage(data);
-        // Letters are free; cards need payment when canSend is false
-        setNeedsPayment(isCardUsage ? !(data.demo || data.canSend) : false);
-      } else if (isCardUsage) {
-        setNeedsPayment(true);
-        setError("Could not check card payment status. Please try again.");
+        setNeedsPayment(!(data.demo || data.canSend));
       } else {
-        setNeedsPayment(false);
+        setNeedsPayment(true);
+        setError(
+          isCardUsage
+            ? "Could not check card payment status. Please try again."
+            : "Could not check your free letter. Please try again."
+        );
       }
     } catch {
-      if (isCardUsage) {
-        setNeedsPayment(true);
-        setError("Could not check card payment status. Please try again.");
-      } else {
-        setNeedsPayment(false);
-      }
+      setNeedsPayment(true);
+      setError(
+        isCardUsage
+          ? "Could not check card payment status. Please try again."
+          : "Could not check your free letter. Please try again."
+      );
     } finally {
       window.clearTimeout(timeoutId);
       setUsageLoading(false);
@@ -129,14 +130,10 @@ export function LetterPreview() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [letter?.form?.senderEmail, letter?.form?.cardDesign]);
 
-  /* Cards require payment until usage confirms a credit. */
+  /* Stay on pay until usage confirms a free send or a credit. */
   useEffect(() => {
-    const card =
-      Boolean(letter?.form?.cardDesign) &&
-      isCardDesignId(letter?.form?.cardDesign ?? "");
-    if (card) setNeedsPayment(true);
-    else setNeedsPayment(false);
-  }, [letter?.form?.cardDesign]);
+    setNeedsPayment(true);
+  }, [letter?.form?.cardDesign, letter?.form?.senderEmail]);
 
   useEffect(() => {
     if (!needsPayment || !letter?.form?.senderEmail?.trim()) return;
@@ -450,7 +447,9 @@ export function LetterPreview() {
     }
   }
 
-  const priceLabel = isCard ? CARD_PRICE_LABEL : LETTER_PRICE_LABEL;
+  const priceLabel = isCard
+    ? CARD_PRICE_LABEL
+    : usage?.price || LETTER_PRICE_LABEL;
   const demo = usage?.demo ?? false;
 
   return (
@@ -495,7 +494,11 @@ export function LetterPreview() {
               ? usage && usage.credits > 0
                 ? `You have ${usage.credits} paid card credit${usage.credits === 1 ? "" : "s"} ready.`
                 : `E-cards are ${priceLabel} each — there is no free card allowance.`
-              : "Letters are completely free to send — no payment, no limit."}
+              : usage && usage.credits > 0 && !usage.freeAvailable
+                ? `You have ${usage.credits} paid letter credit${usage.credits === 1 ? "" : "s"} ready.`
+                : usage?.freeAvailable
+                  ? `Your first letter is free. Each letter after that is ${priceLabel}.`
+                  : `Your free letter is used. Each letter after that is ${priceLabel}.`}
         </p>
       </PixelWindow>
 

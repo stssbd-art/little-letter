@@ -13,7 +13,7 @@ export default function PreviewPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <PageHeader title="Preview your letter">
-        Letters are free to send. Preview the envelope, then send.
+        Your first letter is free. Preview the envelope, then send.
       </PageHeader>
       <Suspense fallback={<p className="text-left text-sm text-[var(--ll-muted)]">Loading preview...</p>}>
         <LetterPreview />

@@ -7,11 +7,7 @@ import {
   CONTENT_UPDATED,
   formatContentDate,
 } from "@/lib/content-updated";
-import {
-  CARD_PRICE_LABEL,
-  MIX_MULTI_SONG_LABEL,
-  MIX_ONE_SONG_LABEL,
-} from "@/lib/usage-labels";
+import { CARD_PRICE_LABEL } from "@/lib/usage-labels";
 
 export const metadata: Metadata = {
   title: "How to Send a Little Letter, Card, or Mixtape",
@@ -75,11 +71,11 @@ const STEPS = [
     title: "4. Know the pricing",
     body: (
       <>
-        Letters are free to send with no send limit. Digital greeting cards are{" "}
-        {CARD_PRICE_LABEL} each (paid securely with Stripe). Your first mixtape
-        is free; extra mixes are {MIX_ONE_SONG_LABEL} for one song or{" "}
-        {MIX_MULTI_SONG_LABEL} for two or more. Pricing lives on the FAQ and
-        product pages so it stays consistent.
+        Your first letter is free. Each letter after that is $1 in America, £1
+        in the UK, or €1 in Europe. Digital greeting cards are {CARD_PRICE_LABEL}{" "}
+        each (paid securely with Stripe). Your first mixtape is free; each
+        mixtape after that is the same local price as an extra letter. Pricing
+        lives on the FAQ and product pages so it stays consistent.
       </>
     ),
   },

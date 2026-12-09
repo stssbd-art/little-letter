@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { verifyPaidCheckoutSession } from "@/lib/stripe";
 import {
   addPaidCredit,
+  FREE_LETTERS,
   FREE_MIXTAPES,
+  getCardSendAccess,
+  getMixtapeSendAccess,
+  getSendAccess,
   hasUsageDatabase,
   isDemoMode,
   isValidSenderEmail,
@@ -10,11 +14,10 @@ import {
   CARD_PRICE_LABEL,
   MIX_MULTI_SONG_LABEL,
   MIX_ONE_SONG_LABEL,
-  mixtapePrice,
   normalizeSenderEmail,
-  readUsage,
   type CheckoutKind,
 } from "@/lib/usage";
+import { currentUnitPrice } from "@/lib/request-origin";
 
 export const dynamic = "force-dynamic";
 
@@ -24,105 +27,116 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const kind = url.searchParams.get("kind");
   const demo = isDemoMode();
-  const trackCount = Number(url.searchParams.get("trackCount") || "1");
   const emailRaw = url.searchParams.get("email")?.trim() || "";
   const senderEmail = isValidSenderEmail(emailRaw)
     ? normalizeSenderEmail(emailRaw)
     : undefined;
 
-  let usage;
-  try {
-    usage = await Promise.race([
-      readUsage(senderEmail),
-      new Promise<never>((_, reject) =>
-        setTimeout(
-          () => reject(new Error("Usage lookup timed out.")),
-          8_000
-        )
-      ),
-    ]);
-  } catch {
-    /* Fail closed for paid kinds when tracking is unavailable. */
-    if (!demo && (kind === "card" || kind === "mixtape")) {
+  const localPrice = await currentUnitPrice().catch(() => null);
+  const localLabel = localPrice?.label ?? LETTER_PRICE_LABEL;
+
+  if (kind === "mixtape") {
+    try {
+      const access = await getMixtapeSendAccess(senderEmail);
+      const freeLeft = demo
+        ? FREE_MIXTAPES
+        : Math.max(0, FREE_MIXTAPES - access.usage.mixFreeUsed);
+      const freeAvailable = demo || access.reason === "free";
+      const canSend = demo || access.allowed;
+
+      return NextResponse.json({
+        demo,
+        freeAvailable,
+        freeLeft,
+        freeTotal: FREE_MIXTAPES,
+        credits: access.usage.mixCredits,
+        canSend,
+        price: localLabel,
+        priceOneSong: localLabel,
+        priceMultiSong: localLabel,
+        trackedByEmail: Boolean(senderEmail),
+        emailDb: hasUsageDatabase(),
+      });
+    } catch {
       return NextResponse.json({
         demo,
         freeAvailable: false,
         freeLeft: 0,
-        freeTotal: kind === "mixtape" ? FREE_MIXTAPES : 0,
+        freeTotal: FREE_MIXTAPES,
         credits: 0,
         canSend: false,
-        price:
-          kind === "mixtape"
-            ? mixtapePrice(Number.isFinite(trackCount) ? trackCount : 1).label
-            : CARD_PRICE_LABEL,
+        price: localLabel,
+        priceOneSong: localLabel,
+        priceMultiSong: localLabel,
         trackedByEmail: Boolean(senderEmail),
         emailDb: hasUsageDatabase(),
         trackingError: true,
       });
     }
-    usage = {
-      letterFreeUsed: 0,
-      letterCredits: 0,
-      mixFreeUsed: 0,
-      mixCredits: 0,
-      usedSessionIds: [] as string[],
-      freeUsed: false,
-      credits: 0,
-    };
-  }
-
-  if (kind === "mixtape") {
-    const priceInfo = mixtapePrice(Number.isFinite(trackCount) ? trackCount : 1);
-    const freeLeft = demo
-      ? FREE_MIXTAPES
-      : Math.max(0, FREE_MIXTAPES - usage.mixFreeUsed);
-    const freeAvailable = demo || freeLeft > 0;
-    const canSend = demo || freeAvailable || usage.mixCredits > 0;
-
-    return NextResponse.json({
-      demo,
-      freeAvailable,
-      freeLeft,
-      freeTotal: FREE_MIXTAPES,
-      credits: usage.mixCredits,
-      canSend,
-      price: priceInfo.label,
-      priceOneSong: MIX_ONE_SONG_LABEL,
-      priceMultiSong: MIX_MULTI_SONG_LABEL,
-      trackedByEmail: Boolean(senderEmail),
-      emailDb: hasUsageDatabase(),
-    });
   }
 
   if (kind === "card") {
-    const freeAvailable = demo;
-    const canSend = demo || usage.letterCredits > 0;
+    try {
+      const access = await getCardSendAccess(senderEmail);
+      return NextResponse.json({
+        demo,
+        freeAvailable: demo,
+        freeLeft: 0,
+        freeTotal: 0,
+        credits: access.usage.letterCredits,
+        canSend: demo || access.allowed,
+        price: CARD_PRICE_LABEL,
+        trackedByEmail: Boolean(senderEmail),
+        emailDb: hasUsageDatabase(),
+      });
+    } catch {
+      return NextResponse.json({
+        demo,
+        freeAvailable: false,
+        freeLeft: 0,
+        freeTotal: 0,
+        credits: 0,
+        canSend: false,
+        price: CARD_PRICE_LABEL,
+        trackedByEmail: Boolean(senderEmail),
+        emailDb: hasUsageDatabase(),
+        trackingError: true,
+      });
+    }
+  }
+
+  try {
+    const access = await getSendAccess(senderEmail);
+    const freeLeft = demo
+      ? FREE_LETTERS
+      : Math.max(0, FREE_LETTERS - access.usage.letterFreeUsed);
     return NextResponse.json({
       demo,
-      freeAvailable,
-      freeLeft: 0,
-      freeTotal: 0,
-      credits: usage.letterCredits,
-      canSend,
-      price: CARD_PRICE_LABEL,
+      freeAvailable: demo || access.reason === "free",
+      freeLeft,
+      freeTotal: FREE_LETTERS,
+      credits: access.usage.letterCredits,
+      canSend: demo || access.allowed,
+      price: localLabel,
+      unlimited: false,
       trackedByEmail: Boolean(senderEmail),
       emailDb: hasUsageDatabase(),
     });
+  } catch {
+    return NextResponse.json({
+      demo,
+      freeAvailable: false,
+      freeLeft: 0,
+      freeTotal: FREE_LETTERS,
+      credits: 0,
+      canSend: false,
+      price: localLabel,
+      unlimited: false,
+      trackedByEmail: Boolean(senderEmail),
+      emailDb: hasUsageDatabase(),
+      trackingError: true,
+    });
   }
-
-  /* Letters are completely free. */
-  return NextResponse.json({
-    demo,
-    freeAvailable: true,
-    freeLeft: 999,
-    freeTotal: 999,
-    credits: 0,
-    canSend: true,
-    price: LETTER_PRICE_LABEL,
-    unlimited: true,
-    trackedByEmail: Boolean(senderEmail),
-    emailDb: hasUsageDatabase(),
-  });
 }
 
 export async function POST(request: Request) {
@@ -173,7 +187,7 @@ export async function POST(request: Request) {
           ? session.metadata?.priceLabel ?? MIX_MULTI_SONG_LABEL
           : kind === "card"
             ? session.metadata?.priceLabel ?? CARD_PRICE_LABEL
-            : LETTER_PRICE_LABEL,
+            : session.metadata?.priceLabel ?? LETTER_PRICE_LABEL,
       trackedByEmail: Boolean(senderEmail),
     });
   } catch (err) {

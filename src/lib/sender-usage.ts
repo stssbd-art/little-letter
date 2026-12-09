@@ -251,6 +251,43 @@ export async function consumeLetterForEmail(emailRaw: string) {
   throw new Error("No send credit available for this email.");
 }
 
+/** Free letter only. Throws when this email already used its free letter. */
+export async function consumeLetterFreeOnly(emailRaw: string) {
+  if (!hasUsageDatabase()) {
+    throw new Error("Usage database is not configured.");
+  }
+  const email = normalizeSenderEmail(emailRaw);
+  if (!isValidSenderEmail(email)) {
+    throw new Error("Free letter already used.");
+  }
+
+  await ensureTable();
+  await ensureSenderRow(email);
+
+  const free = await sql`
+    UPDATE sender_usage
+    SET
+      letter_free_used = letter_free_used + 1,
+      updated_at = NOW()
+    WHERE email = ${email}
+      AND letter_free_used < ${FREE_LETTERS}
+    RETURNING letter_free_used, letter_credits, mix_free_used, mix_credits, used_session_ids
+  `;
+  if (free.rows[0]) {
+    return rowToRecord(
+      free.rows[0] as {
+        letter_free_used: number;
+        letter_credits: number;
+        mix_free_used: number;
+        mix_credits: number;
+        used_session_ids: string;
+      }
+    );
+  }
+
+  throw new Error("Free letter already used.");
+}
+
 /**
  * Paid letter credit only — used when this browser already spent its free pool
  * so switching emails cannot burn another address’s free allowance.
@@ -384,6 +421,43 @@ export async function consumeMixtapeForEmail(emailRaw: string) {
   }
 
   throw new Error("No mixtape send credit available for this email.");
+}
+
+/** Free mixtape only. Throws when this email already used its free mixtape. */
+export async function consumeMixtapeFreeOnly(emailRaw: string) {
+  if (!hasUsageDatabase()) {
+    throw new Error("Usage database is not configured.");
+  }
+  const email = normalizeSenderEmail(emailRaw);
+  if (!isValidSenderEmail(email)) {
+    throw new Error("Free mixtape already used.");
+  }
+
+  await ensureTable();
+  await ensureSenderRow(email);
+
+  const free = await sql`
+    UPDATE sender_usage
+    SET
+      mix_free_used = mix_free_used + 1,
+      updated_at = NOW()
+    WHERE email = ${email}
+      AND mix_free_used < ${FREE_MIXTAPES}
+    RETURNING letter_free_used, letter_credits, mix_free_used, mix_credits, used_session_ids
+  `;
+  if (free.rows[0]) {
+    return rowToRecord(
+      free.rows[0] as {
+        letter_free_used: number;
+        letter_credits: number;
+        mix_free_used: number;
+        mix_credits: number;
+        used_session_ids: string;
+      }
+    );
+  }
+
+  throw new Error("Free mixtape already used.");
 }
 
 /** Paid mixtape credit only — when this browser already used its free mixtape. */

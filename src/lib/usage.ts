@@ -3,9 +3,11 @@ import { createHmac, timingSafeEqual } from "crypto";
 import {
   addPaidCreditForEmail,
   consumeLetterForEmail,
+  consumeLetterFreeOnly,
   consumeLetterCreditForEmail,
   consumeCardForEmail,
   consumeMixtapeForEmail,
+  consumeMixtapeFreeOnly,
   consumeMixtapeCreditForEmail,
   hasUsageDatabase,
   isValidEmailAddress,
@@ -25,6 +27,15 @@ import {
   isDemoMode,
   type CheckoutKind,
 } from "@/lib/usage-labels";
+import { readRequestOrigin } from "@/lib/request-origin";
+import {
+  claimIpLetterFree,
+  claimIpMixFree,
+  hashIp,
+  readIpUsage,
+  releaseIpLetterFree,
+  releaseIpMixFree,
+} from "@/lib/ip-usage";
 
 export {
   FREE_LETTERS,
@@ -243,6 +254,44 @@ export async function writeUsage(usage: UsageSnapshot, senderEmail?: string) {
   }
 }
 
+async function withNetworkFree(usage: UsageSnapshot) {
+  const origin = await readRequestOrigin();
+  const ipHash = origin.ip ? hashIp(origin.ip) : null;
+  /*
+   * Production must see an address. A missing IP cannot unlock another free
+   * send by hiding the network.
+   */
+  const blockFree = requiresEmailUsageDb() && !origin.ip;
+  if (!ipHash || !hasUsageDatabase()) {
+    if (!blockFree) return { usage, ipHash, blockFree };
+    return {
+      usage: finalize({
+        ...usage,
+        letterFreeUsed: FREE_LETTERS,
+        mixFreeUsed: FREE_MIXTAPES,
+      }),
+      ipHash,
+      blockFree,
+    };
+  }
+
+  try {
+    const ip = await readIpUsage(ipHash);
+    return {
+      usage: finalize({
+        ...usage,
+        letterFreeUsed: Math.max(usage.letterFreeUsed, ip.letterFreeUsed),
+        mixFreeUsed: Math.max(usage.mixFreeUsed, ip.mixFreeUsed),
+      }),
+      ipHash,
+      blockFree,
+    };
+  } catch (err) {
+    if (requiresEmailUsageDb()) throw err;
+    return { usage, ipHash, blockFree: false };
+  }
+}
+
 export async function getSendAccess(senderEmail?: string) {
   let usage: UsageSnapshot;
   try {
@@ -261,10 +310,12 @@ export async function getSendAccess(senderEmail?: string) {
     }
     usage = await readCookieUsage();
   }
+  const net = await withNetworkFree(usage);
+  usage = net.usage;
   if (isDemoMode() || LETTERS_ARE_FREE) {
     return { allowed: true as const, reason: "free" as const, usage };
   }
-  if (usage.letterFreeUsed < FREE_LETTERS) {
+  if (!net.blockFree && usage.letterFreeUsed < FREE_LETTERS) {
     return { allowed: true as const, reason: "free" as const, usage };
   }
   if (usage.letterCredits > 0) {
@@ -342,21 +393,43 @@ export async function consumeSendAccess(senderEmail?: string) {
   /* Email + DB is the source of truth — never fall back to cookies (bypass). */
   if (senderEmail && isValidSenderEmail(senderEmail) && hasUsageDatabase()) {
     const cookie = await readCookieUsage();
+    const net = await withNetworkFree(usage);
     /*
-     * Same-device rule: if this browser already used its free letters, do not
-     * burn free allowance on a different email — paid credit only.
+     * Free only when this email, this browser, and this IP have not used it.
+     * A new email on the same network cannot take another free letter.
      */
-    const emailUsage =
-      cookie.letterFreeUsed >= FREE_LETTERS
-        ? await consumeLetterCreditForEmail(senderEmail)
-        : await consumeLetterForEmail(senderEmail);
+    const freeOpen =
+      !net.blockFree &&
+      cookie.letterFreeUsed < FREE_LETTERS &&
+      net.usage.letterFreeUsed < FREE_LETTERS;
+
+    let emailUsage;
+    if (!freeOpen) {
+      emailUsage = await consumeLetterCreditForEmail(senderEmail);
+    } else if (net.ipHash) {
+      const claimed = await claimIpLetterFree(net.ipHash);
+      if (!claimed) {
+        emailUsage = await consumeLetterCreditForEmail(senderEmail);
+      } else {
+        try {
+          emailUsage = await consumeLetterFreeOnly(senderEmail);
+        } catch (err) {
+          await releaseIpLetterFree(net.ipHash);
+          const message = err instanceof Error ? err.message : "";
+          if (!message.includes("Free letter already used")) throw err;
+          emailUsage = await consumeLetterCreditForEmail(senderEmail);
+        }
+      }
+    } else {
+      emailUsage = await consumeLetterForEmail(senderEmail);
+    }
     const next = finalize({
       letterFreeUsed: Math.max(
-        cookie.letterFreeUsed,
+        net.usage.letterFreeUsed,
         emailUsage.letterFreeUsed
       ),
       letterCredits: emailUsage.letterCredits,
-      mixFreeUsed: Math.max(usage.mixFreeUsed, emailUsage.mixFreeUsed),
+      mixFreeUsed: Math.max(net.usage.mixFreeUsed, emailUsage.mixFreeUsed),
       mixCredits: Math.max(usage.mixCredits, emailUsage.mixCredits),
       usedSessionIds: Array.from(
         new Set([...usage.usedSessionIds, ...emailUsage.usedSessionIds])
@@ -384,11 +457,13 @@ export async function consumeSendAccess(senderEmail?: string) {
 }
 
 export async function getMixtapeSendAccess(senderEmail?: string) {
-  const usage = await readUsage(senderEmail);
+  let usage = await readUsage(senderEmail);
+  const net = await withNetworkFree(usage);
+  usage = net.usage;
   if (isDemoMode()) {
     return { allowed: true as const, reason: "demo" as const, usage };
   }
-  if (usage.mixFreeUsed < FREE_MIXTAPES) {
+  if (!net.blockFree && usage.mixFreeUsed < FREE_MIXTAPES) {
     return { allowed: true as const, reason: "free" as const, usage };
   }
   if (usage.mixCredits > 0) {
@@ -409,17 +484,39 @@ export async function consumeMixtapeSendAccess(senderEmail?: string) {
 
   if (senderEmail && isValidSenderEmail(senderEmail) && hasUsageDatabase()) {
     const cookie = await readCookieUsage();
-    const emailUsage =
-      cookie.mixFreeUsed >= FREE_MIXTAPES
-        ? await consumeMixtapeCreditForEmail(senderEmail)
-        : await consumeMixtapeForEmail(senderEmail);
+    const net = await withNetworkFree(usage);
+    const freeOpen =
+      !net.blockFree &&
+      cookie.mixFreeUsed < FREE_MIXTAPES &&
+      net.usage.mixFreeUsed < FREE_MIXTAPES;
+
+    let emailUsage;
+    if (!freeOpen) {
+      emailUsage = await consumeMixtapeCreditForEmail(senderEmail);
+    } else if (net.ipHash) {
+      const claimed = await claimIpMixFree(net.ipHash);
+      if (!claimed) {
+        emailUsage = await consumeMixtapeCreditForEmail(senderEmail);
+      } else {
+        try {
+          emailUsage = await consumeMixtapeFreeOnly(senderEmail);
+        } catch (err) {
+          await releaseIpMixFree(net.ipHash);
+          const message = err instanceof Error ? err.message : "";
+          if (!message.includes("Free mixtape already used")) throw err;
+          emailUsage = await consumeMixtapeCreditForEmail(senderEmail);
+        }
+      }
+    } else {
+      emailUsage = await consumeMixtapeForEmail(senderEmail);
+    }
     const next = finalize({
       letterFreeUsed: Math.max(
-        usage.letterFreeUsed,
+        net.usage.letterFreeUsed,
         emailUsage.letterFreeUsed
       ),
       letterCredits: Math.max(usage.letterCredits, emailUsage.letterCredits),
-      mixFreeUsed: Math.max(cookie.mixFreeUsed, emailUsage.mixFreeUsed),
+      mixFreeUsed: Math.max(net.usage.mixFreeUsed, emailUsage.mixFreeUsed),
       mixCredits: emailUsage.mixCredits,
       usedSessionIds: Array.from(
         new Set([...usage.usedSessionIds, ...emailUsage.usedSessionIds])

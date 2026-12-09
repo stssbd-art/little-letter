@@ -158,10 +158,10 @@ const jsonLd = {
       isPartOf: { "@id": `${SITE_URL}/#website` },
       offers: {
         "@type": "Offer",
-        price: "0.00",
-        priceCurrency: "GBP",
+        price: "1.00",
+        priceCurrency: "USD",
         description:
-          "Letters are completely free. First mixtape free, then £0.70 for 1 song or £1.00 for 2+ songs. Digital greeting cards £0.70 each.",
+          "First letter and first mixtape are free. Each extra letter or mixtape is $1 in America, £1 in the UK, or €1 in Europe. Digital greeting cards are £0.70 each.",
       },
       featureList: [
         "Send a personal letter by email",

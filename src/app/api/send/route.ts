@@ -14,6 +14,7 @@ import {
   normalizeSenderEmail,
 } from "@/lib/usage";
 import { isStripeConfigured } from "@/lib/stripe";
+import { currentUnitPrice } from "@/lib/request-origin";
 import { addLetterExample } from "@/lib/shared-examples";
 import { parseVoiceNote } from "@/lib/voice-note";
 import { isCardDesignId } from "@/lib/card-designs";
@@ -58,6 +59,7 @@ export async function POST(request: Request) {
     const access = isCard
       ? await getCardSendAccess(senderEmail)
       : await getSendAccess(senderEmail);
+    const letterPriceLabel = isCard ? undefined : (await currentUnitPrice()).label;
     if (!access.allowed) {
       if (access.reason === "tracking_unavailable") {
         return NextResponse.json(
@@ -72,9 +74,9 @@ export async function POST(request: Request) {
         {
           error: isCard
             ? `E-cards are ${CARD_PRICE_LABEL} each — there is no free card allowance.`
-            : "Letters are free to send.",
-          requiresPayment: isCard,
-          price: isCard ? CARD_PRICE_LABEL : undefined,
+            : `Your first letter is free. Each letter after that is ${letterPriceLabel}. Pay to send this one.`,
+          requiresPayment: true,
+          price: isCard ? CARD_PRICE_LABEL : letterPriceLabel,
           stripeConfigured: isStripeConfigured(),
         },
         { status: 402 }
@@ -122,10 +124,10 @@ export async function POST(request: Request) {
           error: paymentRequired
             ? isCard
               ? `E-cards are ${CARD_PRICE_LABEL} each — there is no free card allowance.`
-              : "Letters are free to send."
+              : `Your first letter is free. Each letter after that is ${letterPriceLabel}. Pay to send this one.`
             : message,
-          requiresPayment: paymentRequired && isCard,
-          price: isCard ? CARD_PRICE_LABEL : undefined,
+          requiresPayment: paymentRequired,
+          price: isCard ? CARD_PRICE_LABEL : letterPriceLabel,
           stripeConfigured: isStripeConfigured(),
         },
         { status: paymentRequired ? 402 : 503 }

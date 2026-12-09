@@ -3,11 +3,11 @@ import { SITE_URL } from "@/lib/constants";
 import {
   CARD_PRICE_LABEL,
   CARD_PRICE_PENCE,
-  LETTER_PRICE_LABEL,
-  LETTER_PRICE_PENCE,
+  letterPrice,
   mixtapePrice,
   type CheckoutKind,
 } from "@/lib/usage-labels";
+import { readRequestOrigin } from "@/lib/request-origin";
 
 let stripeSingleton: Stripe | null = null;
 
@@ -29,13 +29,10 @@ export function isStripeConfigured() {
   return Boolean(process.env.STRIPE_SECRET_KEY);
 }
 
-function priceIdFor(kind: CheckoutKind, trackCount: number): string | undefined {
-  if (kind === "letter") return process.env.STRIPE_PRICE_LETTER?.trim() || undefined;
+function priceIdFor(kind: CheckoutKind): string | undefined {
+  /* Letters and mixtapes use price_data so the currency follows the visitor. */
   if (kind === "card") return process.env.STRIPE_PRICE_CARD?.trim() || undefined;
-  if (trackCount <= 1) {
-    return process.env.STRIPE_PRICE_MIX_ONE?.trim() || undefined;
-  }
-  return process.env.STRIPE_PRICE_MIX_MULTI?.trim() || undefined;
+  return undefined;
 }
 
 export async function createSendCheckoutSession(opts: {
@@ -61,39 +58,32 @@ export async function createSendCheckoutSession(opts: {
   const safePath = returnPath.startsWith("/") ? returnPath : `/${returnPath}`;
 
   const trackCount = Math.max(1, Math.floor(opts.trackCount ?? 1));
-  const mix = mixtapePrice(trackCount);
+  const origin = await readRequestOrigin();
+  const mix = mixtapePrice(trackCount, origin.region);
+  const letter = letterPrice(origin.region);
   const senderEmail = (opts.senderEmail || "").trim().toLowerCase();
 
   const product =
     kind === "mixtape"
-      ? {
-          pence: mix.pence,
-          label: mix.label,
-          name: mix.name,
-          description: mix.description,
-        }
+      ? mix
       : kind === "card"
         ? {
-            pence: CARD_PRICE_PENCE,
+            currency: "gbp" as const,
+            amount: CARD_PRICE_PENCE,
             label: CARD_PRICE_LABEL,
             name: "Little Letter e-card",
             description: "Send one digital greeting card by email",
           }
-        : {
-            pence: LETTER_PRICE_PENCE,
-            label: LETTER_PRICE_LABEL,
-            name: "Little Letter send",
-            description: "Send one extra little letter by email",
-          };
+        : letter;
 
-  const priceId = priceIdFor(kind, trackCount);
+  const priceId = priceIdFor(kind);
   const lineItem: Stripe.Checkout.SessionCreateParams.LineItem = priceId
     ? { quantity: 1, price: priceId }
     : {
         quantity: 1,
         price_data: {
-          currency: "gbp",
-          unit_amount: product.pence,
+          currency: product.currency,
+          unit_amount: product.amount,
           product_data: {
             name: product.name,
             description: product.description,

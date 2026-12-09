@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "3 September 2026";
+const UPDATED = "9 December 2026";
 
 const SECTIONS = [
   {
@@ -20,7 +20,7 @@ const SECTIONS = [
   },
   {
     title: "We do not hold your message data",
-    body: `${SITE_NAME} is a delivery tool. We do not store, archive, or keep copies of your letter text, dedications, voice recordings, or mixtape contents after the email is sent. Drafts may live briefly in your own browser; voice notes are attached to the email and are not kept on our servers. We may keep only minimal technical records needed to run the service (for example free-send / paid-credit counts tied to your sender email, a safety send log of who emailed whom, and optional guestbook or shared-example posts you choose to publish). We do not keep a library of private message bodies.`,
+    body: `${SITE_NAME} is a delivery tool. We do not store, archive, or keep copies of your letter text, dedications, voice recordings, or mixtape contents after the email is sent. Drafts may live briefly in your own browser; voice notes are attached to the email and are not kept on our servers. We may keep only minimal technical records needed to run the service (for example free-send / paid-credit counts tied to your sender email, a one-way hash of your network address so the free letter and free mixtape cannot be reset with a new email, a safety send log of who emailed whom, and optional guestbook or shared-example posts you choose to publish). We do not keep a library of private message bodies, and we do not store your raw IP address.`,
   },
   {
     title: "Safety send log",
@@ -32,7 +32,7 @@ const SECTIONS = [
   },
   {
     title: "Technical & payment data",
-    body: `We may use necessary cookies or similar storage for free-send limits, paid credits, and site preferences (such as sound or theme). Sender-email usage counts may be stored so free allowances cannot be reset by clearing cookies alone. Optional cookies for Google Analytics, AdSense, and Awin affiliate tracking only load after you choose “Accept all” on the cookie banner (or you can pick “Necessary only”). Payments are processed by Stripe; we do not store your full card details.`,
+    body: `We may use necessary cookies or similar storage for free-send limits, paid credits, and site preferences (such as sound or theme). Sender-email usage counts, and a hash of the network address, may be stored so the free letter and free mixtape cannot be reset by clearing cookies or changing email. We use the country of the connection only to show the price in dollars, pounds, or euros. Optional cookies for Google Analytics, AdSense, and Awin affiliate tracking only load after you choose “Accept all” on the cookie banner (or you can pick “Necessary only”). Payments are processed by Stripe; we do not store your full card details.`,
   },
   {
     title: "Third-party services",

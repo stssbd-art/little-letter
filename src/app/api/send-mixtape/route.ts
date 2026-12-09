@@ -7,13 +7,11 @@ import {
   getMixtapeSendAccess,
   isValidEmailAddress,
   isValidSenderEmail,
-  MIX_MULTI_SONG_LABEL,
-  MIX_ONE_SONG_LABEL,
-  mixtapePrice,
   normalizeEmail,
   normalizeSenderEmail,
 } from "@/lib/usage";
 import { isStripeConfigured } from "@/lib/stripe";
+import { currentUnitPrice } from "@/lib/request-origin";
 import {
   getTracksByIds,
   MAX_MIXTAPE_TRACKS,
@@ -84,14 +82,14 @@ export async function POST(request: Request) {
 
     const senderEmail = normalizeSenderEmail(body.senderEmail);
     const recipientEmail = normalizeEmail(body.recipientEmail);
+    const priceLabel = (await currentUnitPrice()).label;
     const access = await getMixtapeSendAccess(senderEmail);
     if (!access.allowed) {
-      const price = mixtapePrice(trackIds.length);
       return NextResponse.json(
         {
-          error: `Your first mixtape is free. Extra mixtapes are ${MIX_ONE_SONG_LABEL} for 1 song, or ${MIX_MULTI_SONG_LABEL} for 2 or more. This mix is ${price.label} — pay to send.`,
+          error: `Your first mixtape is free. Each mixtape after that is ${priceLabel}. Pay to send this one.`,
           requiresPayment: true,
-          price: price.label,
+          price: priceLabel,
           stripeConfigured: isStripeConfigured(),
         },
         { status: 402 }
@@ -125,7 +123,6 @@ export async function POST(request: Request) {
       );
     }
 
-    const price = mixtapePrice(trackIds.length);
     let usage;
     try {
       usage = await consumeMixtapeSendAccess(senderEmail);
@@ -136,10 +133,10 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error: paymentRequired
-            ? `Your first mixtape is free. Extra mixtapes are ${MIX_ONE_SONG_LABEL} for 1 song, or ${MIX_MULTI_SONG_LABEL} for 2 or more. This mix is ${price.label} — pay to send.`
+            ? `Your first mixtape is free. Each mixtape after that is ${priceLabel}. Pay to send this one.`
             : message,
           requiresPayment: paymentRequired,
-          price: price.label,
+          price: priceLabel,
           stripeConfigured: isStripeConfigured(),
         },
         { status: paymentRequired ? 402 : 503 }
