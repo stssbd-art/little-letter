@@ -1,12 +1,12 @@
 /** Visible maintenance dates for legal/content pages (ISO date strings). */
 export const CONTENT_UPDATED = {
-  site: "2026-09-19",
+  site: "2026-12-09",
   about: "2026-09-19",
   faq: "2026-09-19",
   privacy: "2026-09-03",
   terms: "2026-08-20",
   paperless: "2026-09-19",
-  guides: "2026-09-19",
+  guides: "2026-12-09",
 } as const;
 
 export function formatContentDate(iso: string) {

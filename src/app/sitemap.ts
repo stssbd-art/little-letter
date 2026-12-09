@@ -22,6 +22,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.88,
       changeFrequency: "monthly",
     },
+    {
+      path: "/guides/how-to-write-a-letter",
+      priority: 0.88,
+      changeFrequency: "monthly",
+    },
+    {
+      path: "/guides/how-to-sequence-a-mixtape",
+      priority: 0.88,
+      changeFrequency: "monthly",
+    },
+    {
+      path: "/guides/what-to-write",
+      priority: 0.88,
+      changeFrequency: "monthly",
+    },
     { path: "/wall", priority: 0.75, changeFrequency: "weekly" },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
     { path: "/paperless", priority: 0.7, changeFrequency: "monthly" },

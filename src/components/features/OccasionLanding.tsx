@@ -3,6 +3,7 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelWindow } from "@/components/ui/PixelWindow";
 import type { OccasionSeo } from "@/lib/occasion-seo";
 import { OCCASION_SEO_LIST } from "@/lib/occasion-seo";
+import { OCCASION_CRAFT } from "@/lib/occasion-craft";
 import { SITE_URL } from "@/lib/constants";
 import { PageHeader } from "@/components/layout/PageHeader";
 
@@ -77,6 +78,23 @@ export function OccasionLanding({ occasion }: Props) {
               {paragraph}
             </p>
           ))}
+          <h2 className="font-display text-base text-[var(--ll-ink)]">
+            A writing note for this one
+          </h2>
+          <p className="ll-copy text-[var(--ll-muted)]">
+            {OCCASION_CRAFT[occasion.slug]}
+          </p>
+          <p className="ll-copy text-sm text-[var(--ll-muted)]">
+            Longer help lives in{" "}
+            <Link href="/guides/how-to-write-a-letter" className="underline underline-offset-2">
+              how to write a letter
+            </Link>{" "}
+            and{" "}
+            <Link href="/guides/what-to-write" className="underline underline-offset-2">
+              what to write when you’re stuck
+            </Link>
+            .
+          </p>
           <p className="ll-copy text-sm text-[var(--ll-muted)]">
             Little Letter sends a <strong>digital email letter</strong>, not a
             printed greeting card — but it arrives with the same warmth and

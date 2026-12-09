@@ -24,6 +24,24 @@ export const metadata: Metadata = {
 
 const GUIDES = [
   {
+    href: "/guides/how-to-write-a-letter",
+    title: "How to write a letter someone keeps",
+    blurb:
+      "One memory, one feeling, one wish — and why a specific line beats a shop-card greeting.",
+  },
+  {
+    href: "/guides/what-to-write",
+    title: "What to write when you don’t know what to say",
+    blurb:
+      "Starting points for birthdays, apologies, thank-yous, and missing someone, without a speech.",
+  },
+  {
+    href: "/guides/how-to-sequence-a-mixtape",
+    title: "How to sequence a mixtape",
+    blurb:
+      "Opener, middle, closer, and a dedication that tells them how to listen.",
+  },
+  {
     href: "/guides/how-to-send-a-little-letter",
     title: "How to send a Little Letter",
     blurb:
