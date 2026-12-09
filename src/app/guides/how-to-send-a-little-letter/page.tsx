@@ -95,13 +95,13 @@ const STEPS = [
 export default function HowToSendGuidePage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <PageHeader title="How to send a Little Letter">
+      <PageHeader title="How to send a Little Letter" readable>
         A practical walkthrough — not a marketing page. Last updated{" "}
         {formatContentDate(CONTENT_UPDATED.guides)}.
       </PageHeader>
 
       <PixelWindow title="why_this_exists.txt" icon="💌">
-        <p className="ll-copy text-sm leading-relaxed text-[var(--ll-muted)]">
+        <p className="text-left text-base leading-7 text-[var(--ll-ink)] sm:text-lg sm:leading-8">
           Little Letter is a small delivery tool for kind emails: handwritten-feeling
           letters, illustrated digital cards, and playable mixtapes. This guide
           explains the real steps people use on the site, including what is free
@@ -111,17 +111,17 @@ export default function HowToSendGuidePage() {
 
       {STEPS.map((step) => (
         <PixelWindow key={step.title} title="howto.step" icon="✏️">
-          <h2 className="font-display text-base text-[var(--ll-ink)]">
+          <h2 className="text-left font-display text-xl leading-snug text-[var(--ll-ink)] sm:text-2xl">
             {step.title}
           </h2>
-          <p className="mt-2 ll-copy text-sm leading-relaxed text-[var(--ll-muted)]">
+          <p className="mt-3 text-left text-base leading-7 text-[var(--ll-ink)] sm:text-lg sm:leading-8">
             {step.body}
           </p>
         </PixelWindow>
       ))}
 
       <PixelWindow title="next_steps.exe" icon="➡️">
-        <p className="mb-4 text-sm leading-relaxed text-[var(--ll-muted)]">
+        <p className="mb-4 text-left text-base leading-7 text-[var(--ll-ink)] sm:text-lg">
           More answers live in the{" "}
           <Link href="/faq" className="underline underline-offset-2">
             FAQ

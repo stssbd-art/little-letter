@@ -77,63 +77,73 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl space-y-4 text-left">
-        <h2 className="font-display text-xl text-[var(--ll-ink)] sm:text-2xl">
-          A small place to say something real
-        </h2>
-        <p className="font-display text-sm leading-relaxed text-[var(--ll-ink)] sm:text-base">
-          Little Letter sends three things by email: a personal letter, an
-          illustrated digital card, and a short mixtape. The point is not a
-          longer text. It is a note with a detail only you would include — a
-          memory, an apology that names what happened, or a few songs in an
-          order that means something.
-        </p>
-        <p className="text-sm leading-relaxed text-[var(--ll-muted)]">
-          Your first letter and your first mixtape are free. After that, a
-          letter or mixtape is $1, £1, or €1 depending on where you are.
-          Illustrated e-cards are paid per card. You can write every word
-          yourself. If you want a draft, you can edit it before it sends. There
-          is a privacy page and a contact email at the bottom of the site
-          if something goes wrong.
-        </p>
-        <ul className="space-y-2 text-sm leading-relaxed text-[var(--ll-ink)]">
-          <li>
-            <Link href="/guides/how-to-write-a-letter" className="underline underline-offset-2">
-              How to write a letter someone keeps
-            </Link>
-            <span className="text-[var(--ll-muted)]">
-              {" "}
-              — one memory, one feeling, one wish.
-            </span>
-          </li>
-          <li>
-            <Link href="/guides/what-to-write" className="underline underline-offset-2">
-              What to write when you don’t know what to say
-            </Link>
-            <span className="text-[var(--ll-muted)]">
-              {" "}
-              — birthdays, sorry, thank you, missing someone.
-            </span>
-          </li>
-          <li>
-            <Link href="/guides/how-to-sequence-a-mixtape" className="underline underline-offset-2">
-              How to sequence a mixtape
-            </Link>
-            <span className="text-[var(--ll-muted)]">
-              {" "}
-              — opener, middle, closer, and a short dedication.
-            </span>
-          </li>
-          <li>
-            <Link href="/guides" className="underline underline-offset-2">
-              All guides
-            </Link>
-            <span className="text-[var(--ll-muted)]">
-              {" "}
-              — including how sending actually works.
-            </span>
-          </li>
-        </ul>
+      <section className="mx-auto w-full max-w-2xl text-center">
+        <div className="rounded-2xl border-2 border-[var(--ll-window-border)] bg-[var(--ll-window-bg)] px-5 py-6 text-left shadow-[4px_4px_0_var(--ll-window-shadow)] sm:px-8 sm:py-8">
+          <h2 className="text-center font-display text-2xl leading-snug text-[var(--ll-ink)] sm:text-3xl">
+            A small place to say something real
+          </h2>
+          <div className="mx-auto mt-5 max-w-xl space-y-4 text-left text-base leading-7 text-[var(--ll-ink)] sm:text-lg sm:leading-8">
+            <p>
+              Little Letter sends three things by email: a personal letter, an
+              illustrated digital card, and a short mixtape. The point is not a
+              longer text. It is a note with a detail only you would include — a
+              memory, an apology that names what happened, or a few songs in an
+              order that means something.
+            </p>
+            <p>
+              Your first letter and your first mixtape are free. After that, a
+              letter or mixtape is $1, £1, or €1 depending on where you are.
+              Illustrated e-cards are paid per card. You can write every word
+              yourself, or edit a draft before it sends.
+            </p>
+          </div>
+          <ul className="mx-auto mt-6 max-w-xl space-y-3 text-left text-base leading-7 text-[var(--ll-ink)] sm:text-lg">
+            <li>
+              <Link
+                href="/guides/how-to-write-a-letter"
+                className="font-display text-[var(--ll-pink-deep)] underline decoration-2 underline-offset-4"
+              >
+                How to write a letter someone keeps
+              </Link>
+              <span className="mt-0.5 block text-base leading-7 text-[var(--ll-muted)]">
+                One memory, one feeling, one wish.
+              </span>
+            </li>
+            <li>
+              <Link
+                href="/guides/what-to-write"
+                className="font-display text-[var(--ll-pink-deep)] underline decoration-2 underline-offset-4"
+              >
+                What to write when you don’t know what to say
+              </Link>
+              <span className="mt-0.5 block text-base leading-7 text-[var(--ll-muted)]">
+                Birthdays, sorry, thank you, missing someone.
+              </span>
+            </li>
+            <li>
+              <Link
+                href="/guides/how-to-sequence-a-mixtape"
+                className="font-display text-[var(--ll-pink-deep)] underline decoration-2 underline-offset-4"
+              >
+                How to sequence a mixtape
+              </Link>
+              <span className="mt-0.5 block text-base leading-7 text-[var(--ll-muted)]">
+                Opener, middle, closer, and a short dedication.
+              </span>
+            </li>
+            <li>
+              <Link
+                href="/guides"
+                className="font-display text-[var(--ll-pink-deep)] underline decoration-2 underline-offset-4"
+              >
+                All guides
+              </Link>
+              <span className="mt-0.5 block text-base leading-7 text-[var(--ll-muted)]">
+                Including how sending actually works.
+              </span>
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section className="grid gap-3 sm:gap-5 md:grid-cols-2">

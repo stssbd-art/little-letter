@@ -71,34 +71,29 @@ export function OccasionLanding({ occasion }: Props) {
       </div>
 
       <PixelWindow title={`${occasion.slug}_card.txt`} icon={occasion.emoji}>
-        <div className="space-y-4 text-left font-display text-base leading-relaxed text-[var(--ll-ink)]">
-          <p className="ll-copy">{occasion.intro}</p>
+        <div className="space-y-4 text-left text-base leading-7 text-[var(--ll-ink)] sm:text-lg sm:leading-8">
+          <p>{occasion.intro}</p>
           {occasion.body.map((paragraph) => (
-            <p key={paragraph.slice(0, 24)} className="ll-copy text-[var(--ll-muted)]">
-              {paragraph}
-            </p>
+            <p key={paragraph.slice(0, 24)}>{paragraph}</p>
           ))}
-          <h2 className="font-display text-base text-[var(--ll-ink)]">
+          <h2 className="pt-2 font-display text-xl leading-snug text-[var(--ll-ink)] sm:text-2xl">
             A writing note for this one
           </h2>
-          <p className="ll-copy text-[var(--ll-muted)]">
-            {OCCASION_CRAFT[occasion.slug]}
-          </p>
-          <p className="ll-copy text-sm text-[var(--ll-muted)]">
+          <p>{OCCASION_CRAFT[occasion.slug]}</p>
+          <p>
             Longer help lives in{" "}
-            <Link href="/guides/how-to-write-a-letter" className="underline underline-offset-2">
+            <Link href="/guides/how-to-write-a-letter" className="text-[var(--ll-pink-deep)] underline underline-offset-4">
               how to write a letter
             </Link>{" "}
             and{" "}
-            <Link href="/guides/what-to-write" className="underline underline-offset-2">
+            <Link href="/guides/what-to-write" className="text-[var(--ll-pink-deep)] underline underline-offset-4">
               what to write when you’re stuck
             </Link>
             .
           </p>
-          <p className="ll-copy text-sm text-[var(--ll-muted)]">
-            Little Letter sends a <strong>digital email letter</strong>, not a
-            printed greeting card — but it arrives with the same warmth and
-            personal touch.
+          <p>
+            Little Letter sends a digital email letter, not a printed greeting
+            card. It still arrives as a personal note.
           </p>
         </div>
       </PixelWindow>

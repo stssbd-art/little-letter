@@ -52,7 +52,7 @@ const GUIDES = [
 export default function GuidesPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <PageHeader title="Guides">
+      <PageHeader title="Guides" readable>
         Plain-English help for sending something kind. Last updated{" "}
         {formatContentDate(CONTENT_UPDATED.guides)}.
       </PageHeader>
@@ -60,15 +60,15 @@ export default function GuidesPage() {
       <div className="space-y-4">
         {GUIDES.map((guide) => (
           <PixelWindow key={guide.href} title="guide.index" icon="📚">
-            <h2 className="font-display text-base text-[var(--ll-ink)]">
+            <h2 className="text-left font-display text-xl leading-snug text-[var(--ll-ink)] sm:text-2xl">
               <Link
                 href={guide.href}
-                className="text-[var(--ll-pink-deep)] underline underline-offset-2"
+                className="text-[var(--ll-pink-deep)] underline decoration-2 underline-offset-4"
               >
                 {guide.title}
               </Link>
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--ll-muted)]">
+            <p className="mt-3 text-left text-base leading-7 text-[var(--ll-ink)] sm:text-lg">
               {guide.blurb}
             </p>
             <div className="mt-4">

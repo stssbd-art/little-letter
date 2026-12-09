@@ -64,7 +64,7 @@ export default function HowToSequenceAMixtapePage() {
       ]}
       footer={
         <PixelWindow title="make_one.txt" icon="📼">
-          <p className="mb-4 text-sm leading-relaxed text-[var(--ll-muted)]">
+          <p className="mb-4 text-left text-base leading-7 text-[var(--ll-ink)] sm:text-lg">
             Build it on the{" "}
             <Link href="/mixtape" className="underline underline-offset-2">
               mixtape page

@@ -63,7 +63,7 @@ export default function WhatToWritePage() {
       ]}
       footer={
         <PixelWindow title="next.txt" icon="💌">
-          <p className="mb-4 text-sm leading-relaxed text-[var(--ll-muted)]">
+          <p className="mb-4 text-left text-base leading-7 text-[var(--ll-ink)] sm:text-lg">
             Browse{" "}
             <Link href="/occasions" className="underline underline-offset-2">
               occasions

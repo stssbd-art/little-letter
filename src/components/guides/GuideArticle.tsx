@@ -24,26 +24,26 @@ export function GuideArticle({
 }) {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <PageHeader title={title}>
+      <PageHeader title={title} readable>
         Written for people who actually send something. Last updated{" "}
         {formatContentDate(updated)}.
       </PageHeader>
 
       <PixelWindow title="guide.txt" icon="📚">
-        <p className="ll-copy text-sm leading-relaxed text-[var(--ll-ink)]">
+        <p className="text-left font-display text-base leading-7 text-[var(--ll-ink)] sm:text-lg sm:leading-8">
           {lede}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--ll-muted)]">
+        <p className="mt-4 text-left text-base leading-7 text-[var(--ll-ink)]">
           More help:{" "}
-          <Link href="/guides" className="underline underline-offset-2">
+          <Link href="/guides" className="text-[var(--ll-pink-deep)] underline underline-offset-4">
             all guides
           </Link>
           {" · "}
-          <Link href="/faq" className="underline underline-offset-2">
+          <Link href="/faq" className="text-[var(--ll-pink-deep)] underline underline-offset-4">
             FAQ
           </Link>
           {" · "}
-          <Link href="/about" className="underline underline-offset-2">
+          <Link href="/about" className="text-[var(--ll-pink-deep)] underline underline-offset-4">
             about the site
           </Link>
           .
@@ -52,14 +52,14 @@ export function GuideArticle({
 
       {sections.map((section) => (
         <PixelWindow key={section.heading} title="guide.section" icon="✏️">
-          <h2 className="font-display text-base text-[var(--ll-ink)]">
+          <h2 className="text-left font-display text-xl leading-snug text-[var(--ll-ink)] sm:text-2xl">
             {section.heading}
           </h2>
-          <div className="mt-3 space-y-3">
+          <div className="mt-4 space-y-4">
             {section.paragraphs.map((paragraph, i) => (
               <div
                 key={`${section.heading}-${i}`}
-                className="ll-copy text-sm leading-relaxed text-[var(--ll-muted)]"
+                className="text-left text-base leading-7 text-[var(--ll-ink)] sm:text-lg sm:leading-8"
               >
                 {paragraph}
               </div>
