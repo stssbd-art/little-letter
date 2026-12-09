@@ -93,7 +93,7 @@ export function HomePage() {
           letter or mixtape is $1, £1, or €1 depending on where you are.
           Illustrated e-cards are paid per card. You can write every word
           yourself. If you want a draft, you can edit it before it sends. There
-          is a privacy page, a refund note, and a contact email in the footer
+          is a privacy page and a contact email at the bottom of the site
           if something goes wrong.
         </p>
         <ul className="space-y-2 text-sm leading-relaxed text-[var(--ll-ink)]">
