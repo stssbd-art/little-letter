@@ -8,9 +8,18 @@ type Props = {
   slot: string;
 };
 
-/** Client gate — end-page ads only render after optional cookie consent. */
+/**
+ * The ad unit stays in the page for Google’s review crawler.
+ * Until “Accept all”, the request is non-personalized.
+ */
 export function EndPageAdConsent({ client, slot }: Props) {
   const { ready, marketingAllowed } = useCookieConsent();
-  if (!ready || !marketingAllowed) return null;
-  return <EndPageAd client={client} slot={slot} />;
+  return (
+    <EndPageAd
+      client={client}
+      slot={slot}
+      ready={ready}
+      nonPersonalized={!marketingAllowed}
+    />
+  );
 }

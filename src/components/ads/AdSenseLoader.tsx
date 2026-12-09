@@ -1,23 +1,10 @@
 "use client";
 
-import Script from "next/script";
-import { useCookieConsent } from "@/components/providers/CookieConsentProvider";
-import { getAdsenseClientId } from "@/lib/adsense";
-
-/** Loads AdSense only after the visitor accepts optional cookies. */
+/**
+ * AdSense itself is loaded from the root layout <head> so Google’s site
+ * review can see the snippet without a cookie click. This component stays
+ * mounted as a no-op so older imports don’t pull the script in twice.
+ */
 export function AdSenseLoader() {
-  const { ready, marketingAllowed } = useCookieConsent();
-  const client = getAdsenseClientId();
-
-  if (!client || !ready || !marketingAllowed) return null;
-
-  return (
-    <Script
-      id="adsense-loader"
-      async
-      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(client)}`}
-      crossOrigin="anonymous"
-      strategy="afterInteractive"
-    />
-  );
+  return null;
 }

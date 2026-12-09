@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Nunito, Quicksand, Press_Start_2P, Great_Vibes } from "next/font/google";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { AnimatedBackground } from "@/components/decorations/AnimatedBackground";
@@ -12,6 +13,7 @@ import {
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
+  STORAGE_KEYS,
 } from "@/lib/constants";
 import { getAdsenseClientId } from "@/lib/adsense";
 import "./globals.css";
@@ -177,11 +179,28 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const adsenseClient = getAdsenseClientId();
+
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <body
         className={`${nunito.variable} ${quicksand.variable} ${pressStart.variable} ${greatVibes.variable} antialiased`}
       >
+        {adsenseClient ? (
+          <>
+            <Script id="ads-consent-default" strategy="beforeInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+try{if(localStorage.getItem(${JSON.stringify(STORAGE_KEYS.cookieConsent)})==='all'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}`}
+            </Script>
+            <Script
+              id="adsense-loader"
+              strategy="beforeInteractive"
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsenseClient)}`}
+              crossOrigin="anonymous"
+            />
+          </>
+        ) : null}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

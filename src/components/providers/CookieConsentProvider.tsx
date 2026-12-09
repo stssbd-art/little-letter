@@ -45,6 +45,18 @@ function writeStoredConsent(value: CookieConsent | null) {
   }
 }
 
+function updateAdConsent(granted: boolean) {
+  const gtag = (
+    window as Window & { gtag?: (...args: unknown[]) => void }
+  ).gtag;
+  gtag?.("consent", "update", {
+    ad_storage: granted ? "granted" : "denied",
+    ad_user_data: granted ? "granted" : "denied",
+    ad_personalization: granted ? "granted" : "denied",
+    analytics_storage: granted ? "granted" : "denied",
+  });
+}
+
 export function CookieConsentProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [consent, setConsent] = useState<CookieConsent | null>(null);
@@ -56,16 +68,19 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
 
   const acceptAll = useCallback(() => {
     writeStoredConsent("all");
+    updateAdConsent(true);
     setConsent("all");
   }, []);
 
   const acceptNecessary = useCallback(() => {
     writeStoredConsent("necessary");
+    updateAdConsent(false);
     setConsent("necessary");
   }, []);
 
   const resetConsent = useCallback(() => {
     writeStoredConsent(null);
+    updateAdConsent(false);
     setConsent(null);
   }, []);
 

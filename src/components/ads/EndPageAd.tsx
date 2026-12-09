@@ -13,6 +13,8 @@ type EndPageAdProps = {
   client: string;
   slot: string;
   className?: string;
+  ready?: boolean;
+  nonPersonalized?: boolean;
 };
 
 /**
@@ -20,7 +22,13 @@ type EndPageAdProps = {
  * Client/slot are passed from the server so Sensitive Vercel env vars still work.
  * Collapses after Google reports unfilled so visitors never see a blank box.
  */
-export function EndPageAd({ client, slot, className }: EndPageAdProps) {
+export function EndPageAd({
+  client,
+  slot,
+  className,
+  ready = true,
+  nonPersonalized = false,
+}: EndPageAdProps) {
   const pushed = useRef(false);
   const insRef = useRef<HTMLModElement>(null);
   const [adStatus, setAdStatus] = useState<"pending" | "filled" | "unfilled">(
@@ -28,7 +36,7 @@ export function EndPageAd({ client, slot, className }: EndPageAdProps) {
   );
 
   useEffect(() => {
-    if (!client || !slot || pushed.current) return;
+    if (!ready || !client || !slot || pushed.current) return;
 
     const pushAd = () => {
       if (pushed.current) return;
@@ -52,7 +60,7 @@ export function EndPageAd({ client, slot, className }: EndPageAdProps) {
 
     const timer = window.setTimeout(pushAd, 1200);
     return () => window.clearTimeout(timer);
-  }, [client, slot]);
+  }, [client, slot, ready]);
 
   useEffect(() => {
     const el = insRef.current;
@@ -116,6 +124,7 @@ export function EndPageAd({ client, slot, className }: EndPageAdProps) {
           data-ad-slot={slot}
           data-ad-format="auto"
           data-full-width-responsive="true"
+          {...(nonPersonalized ? { "data-npa": "1" } : {})}
         />
       </div>
     </aside>
