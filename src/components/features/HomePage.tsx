@@ -79,7 +79,7 @@ export function HomePage() {
 
       <section className="mx-auto w-full max-w-2xl text-center">
         <div className="rounded-2xl border-2 border-[var(--ll-window-border)] bg-[var(--ll-window-bg)] px-5 py-6 text-left shadow-[4px_4px_0_var(--ll-window-shadow)] sm:px-8 sm:py-8">
-          <h2 className="text-center font-display text-2xl leading-snug text-[var(--ll-ink)] sm:text-3xl">
+          <h2 className="text-center font-script text-4xl leading-tight text-[var(--ll-pink-deep)] sm:text-5xl">
             A small place to say something real
           </h2>
           <div className="mx-auto mt-5 max-w-xl space-y-4 text-left text-base leading-7 text-[var(--ll-ink)] sm:text-lg sm:leading-8">
