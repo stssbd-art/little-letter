@@ -51,7 +51,7 @@ export default function CreatePage() {
         </p>
         <ul className="mt-3 space-y-1.5 text-[var(--ll-ink)]">
           <li>
-            ✨ Your first letter is free. After that, each letter is $1, £1, or €1 where you are.
+            ✨ Your first letter is free. After that, each letter is £0.50.
           </li>
           <li>🎙️ Make it extra special with a personal spoken voice note.</li>
         </ul>

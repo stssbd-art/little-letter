@@ -71,10 +71,9 @@ const STEPS = [
     title: "4. Know the pricing",
     body: (
       <>
-        Your first letter is free. Each letter after that is $1 in America, £1
-        in the UK, or €1 in Europe. Digital greeting cards are {CARD_PRICE_LABEL}{" "}
+        Your first letter is free. Each letter after that is £0.50. Digital greeting cards are {CARD_PRICE_LABEL}{" "}
         each (paid securely with Stripe). Your first mixtape is free; each
-        mixtape after that is the same local price as an extra letter. Pricing
+        mixtape after that is £0.50. Pricing
         lives on the FAQ and product pages so it stays consistent.
       </>
     ),

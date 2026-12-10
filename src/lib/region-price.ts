@@ -62,14 +62,8 @@ export function regionForCountry(country: string | null | undefined): MoneyRegio
   return "usd";
 }
 
-export function unitPrice(region: MoneyRegion = "usd") {
-  if (region === "gbp") {
-    return { region, currency: "gbp" as const, amount: 100, label: "£1" };
-  }
-  if (region === "eur") {
-    return { region, currency: "eur" as const, amount: 100, label: "€1" };
-  }
-  return { region, currency: "usd" as const, amount: 100, label: "$1" };
+export function unitPrice(_region: MoneyRegion = "gbp") {
+  return { region: "gbp" as const, currency: "gbp" as const, amount: 50, label: "£0.50" };
 }
 
-export const LOCAL_PRICE_NOTE = "$1 in America, £1 in the UK, or €1 in Europe";
+export const LOCAL_PRICE_NOTE = "£0.50";

@@ -26,11 +26,11 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Is this really free to try?",
-    a: "Your first letter is free, and your first mixtape is free. Each letter or mixtape after that is $1 in America, £1 in the UK, or €1 in Europe (paid securely with Stripe). E-cards are £0.70 each. The free send is tied to your network, so a different email on the same connection does not unlock another free one.",
+    a: "Your first letter is free, and your first mixtape is free. Each letter or mixtape after that is £0.50 (paid securely with Stripe). E-cards are £0.70 each. The free send is tied to your network, so a different email on the same connection does not unlock another free one.",
   },
   {
     q: "How do payments work?",
-    a: "Your first letter and first mixtape send without payment. After that, tap Pay and complete Stripe Checkout — $1, £1, or €1 depending on where you are — and the letter or mixtape goes out. E-cards are Pay £0.70 & send card.",
+    a: "Your first letter and first mixtape send without payment. After that, tap Pay and complete Stripe Checkout — £0.50 — and the letter or mixtape goes out. E-cards are Pay £0.70 & send card.",
   },
   {
     q: "How do I send to any email?",
@@ -74,7 +74,7 @@ const FAQS = [
   },
   {
     q: "Can I send a mixtape?",
-    a: "Yes — open Mixtape, label a cassette, pick songs from the crate or search YouTube, add an optional dedication, and email it. The Play link opens the mix (via YouTube). Each song plays in full, then the next one starts. Your first mixtape is free; each one after that is $1, £1, or €1 depending on where you are.",
+    a: "Yes — open Mixtape, label a cassette, pick songs from the crate or search YouTube, add an optional dedication, and email it. The Play link opens the mix (via YouTube). Each song plays in full, then the next one starts. Your first mixtape is free; each one after that is £0.50.",
   },
   {
     q: "Can I send a digital card?",

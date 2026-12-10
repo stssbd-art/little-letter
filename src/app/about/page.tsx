@@ -147,7 +147,7 @@ export default function AboutPage() {
                 3 Sep 2026 —
               </span>{" "}
               First letter and first mixtape are free. Each one after that is
-              $1, £1, or €1 depending on where you are. E-cards are{" "}
+              £0.50. E-cards are{" "}
               {CARD_PRICE_LABEL} each.
             </li>
             <li>

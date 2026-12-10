@@ -5,8 +5,8 @@ import { unitPrice, type MoneyRegion } from "@/lib/region-price";
 /** First letter is free. Each letter after that is one unit of local currency. */
 export const LETTERS_ARE_FREE = false;
 export const FREE_LETTERS = 1;
-export const LETTER_PRICE_LABEL = "$1";
-export const LETTER_PRICE_PENCE = 100;
+export const LETTER_PRICE_LABEL = "£0.50";
+export const LETTER_PRICE_PENCE = 50;
 
 /** E-cards: every send is paid */
 export const CARDS_ARE_FREE = false;
@@ -16,10 +16,10 @@ export const CARD_PRICE_PENCE = 70;
 
 /** Mixtapes: first one free, then the same local price as an extra letter. */
 export const FREE_MIXTAPES = 1;
-export const MIX_ONE_SONG_LABEL = "$1";
-export const MIX_MULTI_SONG_LABEL = "$1";
-export const MIX_ONE_SONG_PENCE = 100;
-export const MIX_MULTI_SONG_PENCE = 100;
+export const MIX_ONE_SONG_LABEL = "£0.50";
+export const MIX_MULTI_SONG_LABEL = "£0.50";
+export const MIX_ONE_SONG_PENCE = 50;
+export const MIX_MULTI_SONG_PENCE = 50;
 
 export type CheckoutKind = "letter" | "mixtape" | "card";
 

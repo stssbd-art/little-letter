@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 export const metadata: Metadata = {
   title: "Send a Romantic Mixtape Online",
   description:
-    "Burn a romantic mixtape online and email it to someone you miss. Pick songs, label a cassette, add a dedication — first mixtape free, then $1, £1, or €1.",
+    "Burn a romantic mixtape online and email it to someone you miss. Pick songs, label a cassette, add a dedication — first mixtape free, then £0.50.",
   alternates: { canonical: "/mixtape" },
   keywords: [
     "send mixtape online",
@@ -45,7 +45,7 @@ export default function MixtapePage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <PageHeader kicker="SIDE A · PRESS RECORD" title="Send a Mixtape">
         Label a cassette, pick songs, add a tiny dedication or a spoken voice
-        note — first mixtape free, then $1, £1, or €1 — then
+        note — first mixtape free, then £0.50 — then
         mail the mix.
       </PageHeader>
 
