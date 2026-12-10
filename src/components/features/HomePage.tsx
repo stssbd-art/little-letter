@@ -93,7 +93,7 @@ export function HomePage() {
             <p>
               Your first letter and your first mixtape are free. After that, a
               letter or mixtape is £0.50.
-              Illustrated e-cards are paid per card. You can write every word
+              Illustrated e-cards are £0.70. You can write every word
               yourself, or edit a draft before it sends.
             </p>
           </div>

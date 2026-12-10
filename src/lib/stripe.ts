@@ -30,7 +30,7 @@ export function isStripeConfigured() {
 }
 
 function priceIdFor(kind: CheckoutKind): string | undefined {
-  /* Letters and mixtapes use price_data so the currency follows the visitor. */
+  /* Letters and mixtapes are priced in code at £0.50. Cards may use a Stripe price id. */
   if (kind === "card") return process.env.STRIPE_PRICE_CARD?.trim() || undefined;
   return undefined;
 }

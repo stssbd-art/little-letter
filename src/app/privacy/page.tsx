@@ -32,7 +32,7 @@ const SECTIONS = [
   },
   {
     title: "Technical & payment data",
-    body: `We may use necessary cookies or similar storage for free-send limits, paid credits, and site preferences (such as sound or theme). Sender-email usage counts, and a hash of the network address, may be stored so the free letter and free mixtape cannot be reset by clearing cookies or changing email. We use the country of the connection only to show the price in dollars, pounds, or euros. Optional cookies for Google Analytics, AdSense, and Awin affiliate tracking only load after you choose “Accept all” on the cookie banner (or you can pick “Necessary only”). Payments are processed by Stripe; we do not store your full card details.`,
+    body: `We may use necessary cookies or similar storage for free-send limits, paid credits, and site preferences (such as sound or theme). Sender-email usage counts, and a hash of the network address, may be stored so the free letter and free mixtape cannot be reset by clearing cookies or changing email. Optional cookies for Google Analytics, AdSense, and Awin affiliate tracking only load after you choose “Accept all” on the cookie banner (or you can pick “Necessary only”). Payments are processed by Stripe in pounds; we do not store your full card details.`,
   },
   {
     title: "Third-party services",

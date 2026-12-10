@@ -158,8 +158,8 @@ const jsonLd = {
       isPartOf: { "@id": `${SITE_URL}/#website` },
       offers: {
         "@type": "Offer",
-        price: "1.00",
-        priceCurrency: "USD",
+        price: "0.50",
+        priceCurrency: "GBP",
         description:
           "First letter and first mixtape are free. Each extra letter or mixtape is £0.50. Digital greeting cards are £0.70 each.",
       },
