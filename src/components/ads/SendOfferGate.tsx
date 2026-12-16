@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AFFILIATE_OFFERS, type AffiliateOffer } from "@/lib/affiliates";
 import { PixelButton } from "@/components/ui/PixelButton";
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 type SendKind = "letter" | "card";
 
 type PendingSend = {
-  href: string;
+  href: string | null;
   kind: SendKind;
 };
 
@@ -38,12 +38,27 @@ export function SendOfferGate() {
   const router = useRouter();
   const titleId = useId();
   const [pending, setPending] = useState<PendingSend | null>(null);
+  const resumeRef = useRef<HTMLElement | null>(null);
+  const bypassRef = useRef(false);
 
   useEffect(() => {
     function onClick(event: MouseEvent) {
+      if (bypassRef.current) return;
       if (event.defaultPrevented) return;
       if (event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const trigger = (event.target as Element | null)?.closest?.("[data-send-offer]");
+      if (trigger instanceof HTMLElement) {
+        const kindAttr = trigger.getAttribute("data-send-offer");
+        if (kindAttr === "letter" || kindAttr === "card") {
+          event.preventDefault();
+          event.stopPropagation();
+          resumeRef.current = trigger;
+          setPending({ href: null, kind: kindAttr });
+          return;
+        }
+      }
 
       const anchor = (event.target as Element | null)?.closest?.("a");
       if (!anchor) return;
@@ -98,21 +113,34 @@ export function SendOfferGate() {
 
   function continueSend() {
     if (!pending) return;
-    try {
-      sessionStorage.setItem(seenKey(pending.kind), "1");
-    } catch {
-      /* ignore */
-    }
     const href = pending.href;
+    const resume = resumeRef.current;
+    resumeRef.current = null;
+    if (href) {
+      try {
+        sessionStorage.setItem(seenKey(pending.kind), "1");
+      } catch {
+        /* ignore */
+      }
+    }
     setPending(null);
-    router.push(href);
+    if (resume) {
+      bypassRef.current = true;
+      resume.click();
+      bypassRef.current = false;
+      return;
+    }
+    if (href) router.push(href);
   }
 
   if (!pending) return null;
 
   const offer = offerFor(pending.kind);
-  const continueLabel =
-    pending.kind === "letter" ? "Continue to your letter" : "Continue to your card";
+  const continueLabel = pending.href
+    ? pending.kind === "letter"
+      ? "Continue to your letter"
+      : "Continue to your card"
+    : "Continue and send";
 
   return (
     <div
