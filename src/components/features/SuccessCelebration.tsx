@@ -13,8 +13,9 @@ import { useSound } from "@/components/providers/SoundProvider";
 import { useEasterEggs } from "@/components/providers/EasterEggProvider";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/constants";
 import { formatScheduledAt } from "@/lib/schedule-datetime";
+import { SuccessGiftOffer } from "@/components/ads/SuccessGiftOffer";
 
-export function SuccessCelebration() {
+export function SuccessCelebration({ ukGift = false }: { ukGift?: boolean }) {
   const searchParams = useSearchParams();
   const kind = searchParams.get("kind");
   const isScheduled = searchParams.get("scheduled") === "1";
@@ -154,6 +155,14 @@ export function SuccessCelebration() {
               ? `Scheduled for ${formatScheduledAt(scheduledAt)} · to ${letter.form.recipientName}`
               : `On its way to ${letter.form.recipientName}`}
           </p>
+        ) : null}
+
+        {ukGift ? (
+          <SuccessGiftOffer
+            occasion={letter?.form.occasion}
+            kind={isMixtape ? "mixtape" : isCard ? "card" : "letter"}
+            recipientName={isMixtape ? mixMeta?.to : letter?.form.recipientName}
+          />
         ) : null}
 
         <div className="mt-8 w-full max-w-md rounded-xl border-2 border-[var(--ll-lavender)] bg-[#fffbf2]/60 px-4 py-3 text-left dark:bg-white/5">

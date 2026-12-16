@@ -55,6 +55,12 @@ const EUROPE = new Set([
   "XK",
 ]);
 
+/** UK shops in the Awin offers deliver to the UK, the Crown Dependencies, and Ireland. */
+export function isUkGiftShopper(country: string | null | undefined): boolean {
+  const code = (country || "").trim().toUpperCase();
+  return UK.has(code) || code === "IE";
+}
+
 export function regionForCountry(country: string | null | undefined): MoneyRegion {
   const code = (country || "").trim().toUpperCase();
   if (UK.has(code)) return "gbp";

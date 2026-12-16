@@ -15,7 +15,6 @@ function showAffiliates(pathname: string | null) {
   if (pathname.startsWith("/create")) return true;
   if (pathname.startsWith("/cards")) return true;
   if (pathname.startsWith("/mixtape")) return true;
-  if (pathname.startsWith("/success")) return true;
   return false;
 }
 
