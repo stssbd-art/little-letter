@@ -86,8 +86,8 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error: isCard
-            ? `E-cards are ${CARD_PRICE_LABEL} each — there is no free card allowance.`
-            : `Your first letter is free. Each letter after that is ${letterPriceLabel}. Pay to send this one.`,
+            ? `Your first card is free. Each card after that is ${CARD_PRICE_LABEL}.`
+            : `Letters are free to send.`,
           requiresPayment: true,
           price: isCard ? CARD_PRICE_LABEL : letterPriceLabel,
           stripeConfigured: isStripeConfigured(),
@@ -133,8 +133,8 @@ export async function POST(request: Request) {
         {
           error: paymentRequired
             ? isCard
-              ? `E-cards are ${CARD_PRICE_LABEL} each — there is no free card allowance.`
-              : `Your first letter is free. Each letter after that is ${letterPriceLabel}. Pay to send this one.`
+              ? `Your first card is free. Each card after that is ${CARD_PRICE_LABEL}.`
+              : `Letters are free to send.`
             : message,
           requiresPayment: paymentRequired,
           price: isCard ? CARD_PRICE_LABEL : letterPriceLabel,

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { verifyPaidCheckoutSession } from "@/lib/stripe";
 import {
   addPaidCredit,
+  FREE_CARDS,
   FREE_LETTERS,
   FREE_MIXTAPES,
   getCardSendAccess,
@@ -80,9 +81,11 @@ export async function GET(request: Request) {
       const access = await getCardSendAccess(senderEmail);
       return NextResponse.json({
         demo,
-        freeAvailable: demo,
-        freeLeft: 0,
-        freeTotal: 0,
+        freeAvailable: demo || access.reason === "free",
+        freeLeft: demo
+          ? FREE_CARDS
+          : Math.max(0, FREE_CARDS - access.usage.cardFreeUsed),
+        freeTotal: FREE_CARDS,
         credits: access.usage.letterCredits,
         canSend: demo || access.allowed,
         price: CARD_PRICE_LABEL,

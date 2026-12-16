@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const design = getCardDesign(designId);
   const imageUrl = await cardCoverImageUrl(design.id);
   const title = `${design.title} — Digital Greeting Card`;
-  const description = `${design.blurb}. Personalise and email this digital greeting card with ${SITE_NAME}. ${CARD_PRICE_LABEL} per card.`;
+  const description = `${design.blurb}. Personalise and email this digital greeting card with ${SITE_NAME}. First card free, then ${CARD_PRICE_LABEL}.`;
   return {
     title,
     description,
@@ -99,7 +99,7 @@ export default async function CardDesignPage({ params }: Props) {
             offers: {
               "@type": "Offer",
               url: `${SITE_URL}/cards/${design.id}`,
-              price: "0.70",
+              price: "0.50",
               priceCurrency: "GBP",
               availability: "https://schema.org/InStock",
             },
@@ -109,7 +109,7 @@ export default async function CardDesignPage({ params }: Props) {
       <div className="mx-auto max-w-6xl space-y-6">
         <PageHeader title={`${design.emoji} ${design.title}`}>
           {design.blurb} Personalise this digital card and send it by email —
-          {CARD_PRICE_LABEL} per card.
+          first card free, then {CARD_PRICE_LABEL}.
         </PageHeader>
         <CardComposeForm designId={design.id} />
       </div>

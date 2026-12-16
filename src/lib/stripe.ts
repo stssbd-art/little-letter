@@ -29,9 +29,8 @@ export function isStripeConfigured() {
   return Boolean(process.env.STRIPE_SECRET_KEY);
 }
 
-function priceIdFor(kind: CheckoutKind): string | undefined {
-  /* Letters and mixtapes are priced in code at £0.50. Cards may use a Stripe price id. */
-  if (kind === "card") return process.env.STRIPE_PRICE_CARD?.trim() || undefined;
+function priceIdFor(_kind: CheckoutKind): string | undefined {
+  /* Letters are free. Cards and mixtapes are priced in code, cards at £0.50. */
   return undefined;
 }
 

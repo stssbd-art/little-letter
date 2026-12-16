@@ -91,9 +91,8 @@ export function HomePage() {
               order that means something.
             </p>
             <p>
-              Your first letter and your first mixtape are free. After that, a
-              letter or mixtape is £0.50.
-              Illustrated e-cards are £0.70. You can write every word
+              Letters are free to send. Your first mixtape is free, then £0.50.
+              Your first e-card is free, then £0.50. You can write every word
               yourself, or edit a draft before it sends.
             </p>
           </div>

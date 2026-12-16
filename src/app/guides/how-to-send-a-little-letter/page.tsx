@@ -71,8 +71,8 @@ const STEPS = [
     title: "4. Know the pricing",
     body: (
       <>
-        Your first letter is free. Each letter after that is £0.50. Digital greeting cards are {CARD_PRICE_LABEL}{" "}
-        each (paid securely with Stripe). Your first mixtape is free; each
+        Letters are free to send. Your first digital greeting card is free; each
+        card after that is {CARD_PRICE_LABEL}. Your first mixtape is free; each
         mixtape after that is £0.50. Pricing
         lives on the FAQ and product pages so it stays consistent.
       </>

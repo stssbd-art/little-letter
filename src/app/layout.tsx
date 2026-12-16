@@ -161,7 +161,7 @@ const jsonLd = {
         price: "0.50",
         priceCurrency: "GBP",
         description:
-          "First letter and first mixtape are free. Each extra letter or mixtape is £0.50. Digital greeting cards are £0.70 each.",
+          "Letters are free. The first mixtape is free, then £0.50. The first e-card is free, then £0.50.",
       },
       featureList: [
         "Send a personal letter by email",

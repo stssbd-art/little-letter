@@ -146,9 +146,8 @@ export default function AboutPage() {
               <span className="font-semibold text-[var(--ll-ink)]">
                 3 Sep 2026 —
               </span>{" "}
-              First letter and first mixtape are free. Each one after that is
-              £0.50. E-cards are{" "}
-              {CARD_PRICE_LABEL} each.
+              Letters are free. The first mixtape is free, then £0.50. The first
+              e-card is free, then {CARD_PRICE_LABEL}.
             </li>
             <li>
               <span className="font-semibold text-[var(--ll-ink)]">

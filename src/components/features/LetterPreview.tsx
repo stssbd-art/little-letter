@@ -18,7 +18,11 @@ import { isCardDesignId } from "@/lib/card-designs";
 import { getLetterStationery } from "@/lib/letter-stationery";
 import { breakAfterLetterGreeting } from "@/lib/letter-format";
 import { PostageStamp } from "@/components/features/PostageStamp";
-import { CARD_PRICE_LABEL, LETTER_PRICE_LABEL } from "@/lib/usage-labels";
+import {
+  CARD_PRICE_LABEL,
+  LETTER_PRICE_LABEL,
+  LETTERS_ARE_FREE,
+} from "@/lib/usage-labels";
 import { getCheckoutUrl, prefetchCheckout } from "@/lib/checkout-client";
 import {
   defaultScheduleValue,
@@ -162,7 +166,7 @@ export function LetterPreview() {
         isCardDesignId(letter?.form.cardDesign ?? "");
       setError(
         cancelledWasCard
-          ? `Payment cancelled. E-cards are ${CARD_PRICE_LABEL} each.`
+          ? `Payment cancelled. Your first card is free. Each card after that is ${CARD_PRICE_LABEL}.`
           : "Payment cancelled."
       );
       return;
@@ -280,7 +284,7 @@ export function LetterPreview() {
         setError(
           data.error ??
             (isCard
-              ? `Payment required — e-cards are ${CARD_PRICE_LABEL} each.`
+              ? `Your first card is free. Each card after that is ${CARD_PRICE_LABEL}.`
               : "Could not send your letter. Please try again.")
         );
         setSending(false);
@@ -371,7 +375,7 @@ export function LetterPreview() {
           setError(
             data.error ??
               (isCard
-                ? `Payment required — e-cards are ${CARD_PRICE_LABEL} each.`
+                ? `Your first card is free. Each card after that is ${CARD_PRICE_LABEL}.`
                 : "Could not send your letter. Please try again.")
           );
         }
@@ -491,11 +495,13 @@ export function LetterPreview() {
               ? "Demo mode — e-cards are free for testing. No payment asked right now."
               : "Demo mode — sends are free for testing. No payment asked right now."
             : isCard
-              ? usage && usage.credits > 0
-                ? `You have ${usage.credits} paid card credit${usage.credits === 1 ? "" : "s"} ready.`
-                : `E-cards are ${priceLabel} each — there is no free card allowance.`
-              : usage && usage.credits > 0 && !usage.freeAvailable
-                ? `You have ${usage.credits} paid letter credit${usage.credits === 1 ? "" : "s"} ready.`
+              ? usage?.freeAvailable
+                ? `Your first card is free. Each card after that is ${priceLabel}.`
+                : usage && usage.credits > 0
+                  ? `You have ${usage.credits} paid card credit${usage.credits === 1 ? "" : "s"} ready.`
+                  : `Your free card is used. Each card after that is ${priceLabel}.`
+              : LETTERS_ARE_FREE
+                ? "Letters are free to send."
                 : usage?.freeAvailable
                   ? `Your first letter is free. Each letter after that is ${priceLabel}.`
                   : `Your free letter is used. Each letter after that is ${priceLabel}.`}

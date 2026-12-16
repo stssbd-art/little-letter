@@ -1,11 +1,12 @@
 import { hasDatabase, sql } from "@/lib/db";
-import { FREE_LETTERS, FREE_MIXTAPES } from "@/lib/usage-labels";
+import { FREE_CARDS, FREE_LETTERS, FREE_MIXTAPES } from "@/lib/usage-labels";
 
 export type SenderUsageRecord = {
   letterFreeUsed: number;
   letterCredits: number;
   mixFreeUsed: number;
   mixCredits: number;
+  cardFreeUsed: number;
   usedSessionIds: string[];
 };
 
@@ -45,6 +46,10 @@ async function ensureTable() {
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `;
+  await sql`
+    ALTER TABLE sender_usage
+    ADD COLUMN IF NOT EXISTS card_free_used INT NOT NULL DEFAULT 0
+  `;
   ensured = true;
 }
 
@@ -54,6 +59,7 @@ function emptyRecord(): SenderUsageRecord {
     letterCredits: 0,
     mixFreeUsed: 0,
     mixCredits: 0,
+    cardFreeUsed: 0,
     usedSessionIds: [],
   };
 }
@@ -63,6 +69,7 @@ function rowToRecord(row: {
   letter_credits: number;
   mix_free_used: number;
   mix_credits: number;
+  card_free_used?: number;
   used_session_ids: string;
 }): SenderUsageRecord {
   return {
@@ -76,6 +83,10 @@ function rowToRecord(row: {
       Math.min(FREE_MIXTAPES, Math.floor(Number(row.mix_free_used) || 0))
     ),
     mixCredits: Math.max(0, Math.floor(Number(row.mix_credits) || 0)),
+    cardFreeUsed: Math.max(
+      0,
+      Math.min(FREE_CARDS, Math.floor(Number(row.card_free_used) || 0))
+    ),
     usedSessionIds: (row.used_session_ids || "")
       .split(",")
       .map((s) => s.trim())
@@ -100,7 +111,7 @@ export async function readSenderUsage(
 
   await ensureTable();
   const { rows } = await sql`
-    SELECT letter_free_used, letter_credits, mix_free_used, mix_credits, used_session_ids
+    SELECT letter_free_used, letter_credits, mix_free_used, mix_credits, card_free_used, used_session_ids
     FROM sender_usage
     WHERE email = ${email}
     LIMIT 1
@@ -112,6 +123,7 @@ export async function readSenderUsage(
       letter_credits: number;
       mix_free_used: number;
       mix_credits: number;
+      card_free_used?: number;
       used_session_ids: string;
     }
   );
@@ -174,6 +186,10 @@ export function mergeSenderIntoCookieUsage<T extends SenderUsageRecord>(
     FREE_MIXTAPES,
     Math.max(cookie.mixFreeUsed, email.mixFreeUsed)
   );
+  const cardFreeUsed = Math.min(
+    FREE_CARDS,
+    Math.max(cookie.cardFreeUsed ?? 0, email.cardFreeUsed ?? 0)
+  );
   const letterCredits = Math.max(cookie.letterCredits, email.letterCredits);
   const mixCredits = Math.max(cookie.mixCredits, email.mixCredits);
   const usedSessionIds = Array.from(
@@ -186,6 +202,7 @@ export function mergeSenderIntoCookieUsage<T extends SenderUsageRecord>(
     letterCredits,
     mixFreeUsed,
     mixCredits,
+    cardFreeUsed,
     usedSessionIds,
   };
 }
@@ -326,6 +343,44 @@ export async function consumeLetterCreditForEmail(emailRaw: string) {
   }
 
   throw new Error("No send credit available for this email.");
+}
+
+/** First e-card only. Throws when this email already used its free card. */
+export async function consumeCardFreeOnly(emailRaw: string) {
+  if (!hasUsageDatabase()) {
+    throw new Error("Usage database is not configured.");
+  }
+  const email = normalizeSenderEmail(emailRaw);
+  if (!isValidSenderEmail(email)) {
+    throw new Error("Free card already used.");
+  }
+
+  await ensureTable();
+  await ensureSenderRow(email);
+
+  const free = await sql`
+    UPDATE sender_usage
+    SET
+      card_free_used = card_free_used + 1,
+      updated_at = NOW()
+    WHERE email = ${email}
+      AND card_free_used < ${FREE_CARDS}
+    RETURNING letter_free_used, letter_credits, mix_free_used, mix_credits, card_free_used, used_session_ids
+  `;
+  if (free.rows[0]) {
+    return rowToRecord(
+      free.rows[0] as {
+        letter_free_used: number;
+        letter_credits: number;
+        mix_free_used: number;
+        mix_credits: number;
+        card_free_used: number;
+        used_session_ids: string;
+      }
+    );
+  }
+
+  throw new Error("Free card already used.");
 }
 
 /** E-cards: paid credit only — never the letter free allowance. Atomic. */

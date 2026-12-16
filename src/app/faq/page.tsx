@@ -26,15 +26,15 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Is this really free to try?",
-    a: "Your first letter is free, and your first mixtape is free. Each letter or mixtape after that is £0.50 (paid securely with Stripe). E-cards are £0.70 each. The free send is tied to your network, so a different email on the same connection does not unlock another free one.",
+    a: "Letters are free to send. Your first mixtape is free, then each mixtape is £0.50. Your first e-card is free, then each card is £0.50, paid with Stripe. The free card and free mixtape are tied to your network, so a different email on the same connection does not unlock another free one.",
   },
   {
     q: "How do payments work?",
-    a: "Your first letter and first mixtape send without payment. After that, tap Pay and complete Stripe Checkout — £0.50 — and the letter or mixtape goes out. E-cards are Pay £0.70 & send card.",
+    a: "Letters send without payment. Your first mixtape sends without payment; after that, tap Pay and complete Stripe Checkout — £0.50 — and the mixtape goes out. Your first e-card is free. After that, tap Pay £0.50 & send card.",
   },
   {
     q: "How do I send to any email?",
-    a: "Yes — put in any recipient email address and we’ll deliver the letter or mixtape there. You also get a copy in the inbox for the email you enter as the sender (so you can keep what you sent). Your first letter and first mixtape are free; Stripe charges apply after that, and for every e-card (£0.70).",
+    a: "Yes — put in any recipient email address and we’ll deliver the letter or mixtape there. You also get a copy in the inbox for the email you enter as the sender (so you can keep what you sent). Letters are free. Your first mixtape is free, then £0.50. Your first e-card is free, then £0.50.",
   },
   {
     q: "Why did my letter go to spam?",
@@ -50,7 +50,7 @@ const FAQS = [
   },
   {
     q: "How do free sends work without an account?",
-    a: "You enter your email when creating a letter, card, or mixtape. The first letter and the first mixtape are free. After that, letters, mixtapes, and every e-card use Stripe. The free allowance is remembered on your email and on your network, so clearing cookies or switching email addresses does not reset it.",
+    a: "You enter your email when creating a letter, card, or mixtape. Letters are free. The first mixtape and the first e-card are free. After that, mixtapes and e-cards use Stripe at £0.50. The free allowance is remembered on your email and on your network, so clearing cookies or switching email addresses does not reset it.",
   },
   {
     q: "Can I get a refund?",
@@ -78,7 +78,7 @@ const FAQS = [
   },
   {
     q: "Can I send a digital card?",
-    a: "Yes — open Cards, browse designs by occasion, personalise one, then email it. The recipient gets a link to open the animated illustrated card on the Little Letter website. Each e-card is £0.70.",
+    a: "Yes — open Cards, browse designs by occasion, personalise one, then email it. The recipient gets a link to open the animated illustrated card on the Little Letter website. Your first e-card is free. Each card after that is £0.50.",
   },
   {
     q: "Can I mute the sounds?",

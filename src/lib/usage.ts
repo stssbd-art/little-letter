@@ -6,6 +6,7 @@ import {
   consumeLetterFreeOnly,
   consumeLetterCreditForEmail,
   consumeCardForEmail,
+  consumeCardFreeOnly,
   consumeMixtapeForEmail,
   consumeMixtapeFreeOnly,
   consumeMixtapeCreditForEmail,
@@ -19,6 +20,8 @@ import {
   writeSenderUsage,
 } from "@/lib/sender-usage";
 import {
+  CARDS_ARE_FREE,
+  FREE_CARDS,
   FREE_LETTERS,
   FREE_MIXTAPES,
   LETTERS_ARE_FREE,
@@ -29,10 +32,12 @@ import {
 } from "@/lib/usage-labels";
 import { readRequestOrigin } from "@/lib/request-origin";
 import {
+  claimIpCardFree,
   claimIpLetterFree,
   claimIpMixFree,
   hashIp,
   readIpUsage,
+  releaseIpCardFree,
   releaseIpLetterFree,
   releaseIpMixFree,
 } from "@/lib/ip-usage";
@@ -73,6 +78,7 @@ const LETTER_FREE_COOKIE = "ll_letter_free_count";
 const LEGACY_FREE_COOKIE = "ll_free_used";
 const LETTER_CREDITS_COOKIE = "ll_letter_credits";
 const MIX_FREE_COOKIE = "ll_mix_free_count";
+const CARD_FREE_COOKIE = "ll_card_free_count";
 const MIX_CREDITS_COOKIE = "ll_mix_credits";
 const LEGACY_CREDITS_COOKIE = "ll_credits";
 const SESSIONS_COOKIE = "ll_paid_sessions";
@@ -133,14 +139,21 @@ export type UsageSnapshot = {
   /** legacy mirrors for older callers */
   freeUsed: boolean;
   mixFreeUsed: number;
+  cardFreeUsed: number;
   credits: number;
 };
 
 function finalize(
-  usage: Omit<UsageSnapshot, "freeUsed" | "credits">
+  usage: Omit<UsageSnapshot, "freeUsed" | "credits" | "cardFreeUsed"> & {
+    cardFreeUsed?: number;
+  }
 ): UsageSnapshot {
   return {
     ...usage,
+    cardFreeUsed: Math.max(
+      0,
+      Math.min(FREE_CARDS, Math.floor(usage.cardFreeUsed ?? 0))
+    ),
     freeUsed: usage.letterFreeUsed >= FREE_LETTERS,
     credits: usage.letterCredits + usage.mixCredits,
   };
@@ -172,6 +185,10 @@ async function readCookieUsage(): Promise<UsageSnapshot> {
     unpack(jar.get(MIX_FREE_COOKIE)?.value),
     FREE_MIXTAPES
   );
+  const cardFreeUsed = parseCount(
+    unpack(jar.get(CARD_FREE_COOKIE)?.value),
+    FREE_CARDS
+  );
   const mixCredits = parseCount(unpack(jar.get(MIX_CREDITS_COOKIE)?.value));
   const sessionsRaw = unpack(jar.get(SESSIONS_COOKIE)?.value) || "";
   const usedSessionIds = sessionsRaw
@@ -184,6 +201,7 @@ async function readCookieUsage(): Promise<UsageSnapshot> {
     mixCredits,
     usedSessionIds,
     mixFreeUsed,
+    cardFreeUsed,
   });
 }
 
@@ -228,6 +246,11 @@ export async function writeUsage(usage: UsageSnapshot, senderEmail?: string) {
     cookieOpts
   );
   jar.set(
+    CARD_FREE_COOKIE,
+    pack(String(Math.max(0, Math.min(next.cardFreeUsed, FREE_CARDS)))),
+    cookieOpts
+  );
+  jar.set(
     MIX_CREDITS_COOKIE,
     pack(String(Math.max(0, next.mixCredits))),
     cookieOpts
@@ -244,6 +267,7 @@ export async function writeUsage(usage: UsageSnapshot, senderEmail?: string) {
       await writeSenderUsage(senderEmail, {
         letterFreeUsed: 0,
         mixFreeUsed: 0,
+        cardFreeUsed: 0,
         letterCredits: next.letterCredits,
         mixCredits: next.mixCredits,
         usedSessionIds: next.usedSessionIds,
@@ -269,6 +293,7 @@ async function withNetworkFree(usage: UsageSnapshot) {
         ...usage,
         letterFreeUsed: FREE_LETTERS,
         mixFreeUsed: FREE_MIXTAPES,
+        cardFreeUsed: FREE_CARDS,
       }),
       ipHash,
       blockFree,
@@ -282,6 +307,7 @@ async function withNetworkFree(usage: UsageSnapshot) {
         ...usage,
         letterFreeUsed: Math.max(usage.letterFreeUsed, ip.letterFreeUsed),
         mixFreeUsed: Math.max(usage.mixFreeUsed, ip.mixFreeUsed),
+        cardFreeUsed: Math.max(usage.cardFreeUsed, ip.cardFreeUsed),
       }),
       ipHash,
       blockFree,
@@ -324,11 +350,16 @@ export async function getSendAccess(senderEmail?: string) {
   return { allowed: false as const, reason: "payment_required" as const, usage };
 }
 
-/** E-cards: paid credit or demo only — no free allowance. */
+/** E-cards: one free card, then a paid credit. */
 export async function getCardSendAccess(senderEmail?: string) {
-  const usage = await readUsage(senderEmail);
-  if (isDemoMode()) {
-    return { allowed: true as const, reason: "demo" as const, usage };
+  let usage = await readUsage(senderEmail);
+  const net = await withNetworkFree(usage);
+  usage = net.usage;
+  if (isDemoMode() || CARDS_ARE_FREE) {
+    return { allowed: true as const, reason: "free" as const, usage };
+  }
+  if (!net.blockFree && usage.cardFreeUsed < FREE_CARDS) {
+    return { allowed: true as const, reason: "free" as const, usage };
   }
   if (usage.letterCredits > 0) {
     return { allowed: true as const, reason: "credit" as const, usage };
@@ -336,10 +367,10 @@ export async function getCardSendAccess(senderEmail?: string) {
   return { allowed: false as const, reason: "payment_required" as const, usage };
 }
 
-/** Consume a paid credit for an e-card (never burns letter free allowance). */
+/** Use the free card first, then a paid credit. */
 export async function consumeCardSendAccess(senderEmail?: string) {
   const usage = await readUsage(senderEmail);
-  if (isDemoMode()) {
+  if (isDemoMode() || CARDS_ARE_FREE) {
     return usage;
   }
 
@@ -348,15 +379,45 @@ export async function consumeCardSendAccess(senderEmail?: string) {
   }
 
   if (senderEmail && isValidSenderEmail(senderEmail) && hasUsageDatabase()) {
-    const emailUsage = await consumeCardForEmail(senderEmail);
+    const cookie = await readCookieUsage();
+    const net = await withNetworkFree(usage);
+    const freeOpen =
+      !net.blockFree &&
+      cookie.cardFreeUsed < FREE_CARDS &&
+      net.usage.cardFreeUsed < FREE_CARDS;
+
+    let emailUsage;
+    if (!freeOpen) {
+      emailUsage = await consumeCardForEmail(senderEmail);
+    } else if (net.ipHash) {
+      const claimed = await claimIpCardFree(net.ipHash);
+      if (!claimed) {
+        emailUsage = await consumeCardForEmail(senderEmail);
+      } else {
+        try {
+          emailUsage = await consumeCardFreeOnly(senderEmail);
+        } catch (err) {
+          await releaseIpCardFree(net.ipHash);
+          const message = err instanceof Error ? err.message : "";
+          if (!message.includes("Free card already used")) throw err;
+          emailUsage = await consumeCardForEmail(senderEmail);
+        }
+      }
+    } else {
+      try {
+        emailUsage = await consumeCardFreeOnly(senderEmail);
+      } catch (err) {
+        const message = err instanceof Error ? err.message : "";
+        if (!message.includes("Free card already used")) throw err;
+        emailUsage = await consumeCardForEmail(senderEmail);
+      }
+    }
     const next = finalize({
-      letterFreeUsed: Math.max(
-        usage.letterFreeUsed,
-        emailUsage.letterFreeUsed
-      ),
+      letterFreeUsed: Math.max(net.usage.letterFreeUsed, emailUsage.letterFreeUsed),
       letterCredits: emailUsage.letterCredits,
-      mixFreeUsed: Math.max(usage.mixFreeUsed, emailUsage.mixFreeUsed),
+      mixFreeUsed: Math.max(net.usage.mixFreeUsed, emailUsage.mixFreeUsed),
       mixCredits: Math.max(usage.mixCredits, emailUsage.mixCredits),
+      cardFreeUsed: Math.max(net.usage.cardFreeUsed, emailUsage.cardFreeUsed),
       usedSessionIds: Array.from(
         new Set([...usage.usedSessionIds, ...emailUsage.usedSessionIds])
       ).slice(-30),
@@ -369,7 +430,9 @@ export async function consumeCardSendAccess(senderEmail?: string) {
     throw new Error("Your email is required to track card sends.");
   }
 
-  if (usage.letterCredits > 0) {
+  if (usage.cardFreeUsed < FREE_CARDS) {
+    usage.cardFreeUsed += 1;
+  } else if (usage.letterCredits > 0) {
     usage.letterCredits -= 1;
   } else {
     throw new Error("No card send credit available.");
@@ -431,6 +494,7 @@ export async function consumeSendAccess(senderEmail?: string) {
       letterCredits: emailUsage.letterCredits,
       mixFreeUsed: Math.max(net.usage.mixFreeUsed, emailUsage.mixFreeUsed),
       mixCredits: Math.max(usage.mixCredits, emailUsage.mixCredits),
+      cardFreeUsed: Math.max(net.usage.cardFreeUsed, emailUsage.cardFreeUsed),
       usedSessionIds: Array.from(
         new Set([...usage.usedSessionIds, ...emailUsage.usedSessionIds])
       ).slice(-30),
@@ -518,6 +582,7 @@ export async function consumeMixtapeSendAccess(senderEmail?: string) {
       letterCredits: Math.max(usage.letterCredits, emailUsage.letterCredits),
       mixFreeUsed: Math.max(net.usage.mixFreeUsed, emailUsage.mixFreeUsed),
       mixCredits: emailUsage.mixCredits,
+      cardFreeUsed: Math.max(net.usage.cardFreeUsed, emailUsage.cardFreeUsed),
       usedSessionIds: Array.from(
         new Set([...usage.usedSessionIds, ...emailUsage.usedSessionIds])
       ).slice(-30),
