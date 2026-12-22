@@ -1037,7 +1037,6 @@ export function LetterPreview() {
         {needsPayment && !demo ? (
           <PixelButton
             size="lg"
-            data-send-offer={isCard ? undefined : "letter"}
             onClick={startPayment}
             disabled={paying || !acceptedTerms || usageLoading}
           >
@@ -1056,7 +1055,6 @@ export function LetterPreview() {
         ) : (
           <PixelButton
             size="lg"
-            data-send-offer={!isCard && !scheduleLater ? "letter" : undefined}
             onClick={scheduleLater ? scheduleLetter : sendLetter}
             disabled={sending || paying || !acceptedTerms || usageLoading}
           >

@@ -24,7 +24,6 @@ function offerFor(kind: SendKind): AffiliateOffer {
 }
 
 function sendKind(pathname: string): SendKind | null {
-  if (pathname === "/create" || pathname.startsWith("/create/")) return "letter";
   if (pathname === "/cards" || pathname.startsWith("/cards/")) return "card";
   return null;
 }
@@ -33,7 +32,7 @@ function seenKey(kind: SendKind) {
   return `ll-send-offer-${kind}`;
 }
 
-/** First click toward a letter or card shows one Awin offer, then continues. */
+/** First click toward a card shows one Awin offer, then continues. */
 export function SendOfferGate() {
   const router = useRouter();
   const titleId = useId();
@@ -51,7 +50,7 @@ export function SendOfferGate() {
       const trigger = (event.target as Element | null)?.closest?.("[data-send-offer]");
       if (trigger instanceof HTMLElement) {
         const kindAttr = trigger.getAttribute("data-send-offer");
-        if (kindAttr === "letter" || kindAttr === "card") {
+        if (kindAttr === "card") {
           event.preventDefault();
           event.stopPropagation();
           resumeRef.current = trigger;
