@@ -206,6 +206,7 @@ try{if(localStorage.getItem(${JSON.stringify(STORAGE_KEYS.cookieConsent)})==='al
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <Script id="monetag-inpage-push" strategy="afterInteractive" src="https://nap5k.com/tag.min.js" data-zone="12545694" />
         <AppProviders>
           <a
             href="#main-content"
