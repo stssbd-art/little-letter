@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { EndPageAdGate } from "@/components/ads/EndPageAdGate";
 import { AffiliatePlacement } from "@/components/ads/AffiliatePlacement";
+import { AdsterraBottomBanner, AdsterraSideBanner } from "@/components/ads/AdsterraBanners";
 import {
   CONTACT_EMAIL,
   SEO_KEYWORDS,
@@ -223,6 +224,8 @@ try{if(localStorage.getItem(${JSON.stringify(STORAGE_KEYS.cookieConsent)})==='al
             >
               {children}
             </main>
+            <AdsterraBottomBanner />
+            <AdsterraSideBanner />
             <EndPageAdGate />
             <AffiliatePlacement />
             <Footer />
