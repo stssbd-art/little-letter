@@ -24,6 +24,7 @@ function facebookAppId() {
 
 function extraMetaTags(): Record<string, string> {
   const tags: Record<string, string> = {};
+  tags["monetag"] = "5d4d481670dcb9a88f2417b5eecb0ed7";
   const adsense = getAdsenseClientId();
   if (adsense) tags["google-adsense-account"] = adsense;
   const fbAppId = facebookAppId();
