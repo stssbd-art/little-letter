@@ -36,7 +36,13 @@ export type LetterStationeryId =
   | "christmas-santa"
   | "newyear-confetti"
   | "newyear-lantern"
-  | "newyear-disco";
+  | "newyear-disco"
+  | "midnight-rose"
+  | "balloon-post"
+  | "sorry-cloud"
+  | "grad-scroll"
+  | "dad-note"
+  | "lucky-clover";
 
 export type LetterStationeryDecor =
   | "none"
@@ -61,7 +67,13 @@ export type LetterStationeryDecor =
   | "christmas-santa"
   | "newyear-confetti"
   | "newyear-lantern"
-  | "newyear-disco";
+  | "newyear-disco"
+  | "midnight-rose"
+  | "balloon-post"
+  | "sorry-cloud"
+  | "grad-scroll"
+  | "dad-note"
+  | "lucky-clover";
 
 /** Old picker IDs → current looks (saved drafts still open). */
 const LEGACY_STATIONERY_IDS: Record<string, LetterStationeryId> = {
@@ -581,6 +593,132 @@ export const LETTER_STATIONERY: LetterStationery[] = [
     decor: "newyear-disco",
     accent: "#c070d0",
     writingStyle: "funny",
+  },
+  {
+    id: "midnight-rose",
+    title: "Midnight Rose",
+    blurb: "Deep rose paper, a gold moon & a quiet love note",
+    emoji: "🌹",
+    era: "Midnight",
+    occasionHints: ["love", "valentines-day", "new-year", "thinking-of-you"],
+    paperBg: "#fff4f6",
+    paperBorder: "#c05070",
+    ink: "#3a2030",
+    muted: "#8a5060",
+    fontClass: "font-script",
+    ...CLASSIC_ENVELOPE,
+    sealEmoji: "💗",
+    stampLabel: "LOVE",
+    stampColors: { bg: "#fff0f4", ink: "#c05070", border: "#c05070" },
+    postmarkColor: "rgba(192,80,112,0.45)",
+    decor: "midnight-rose",
+    accent: "#c05070",
+    writingStyle: "romantic",
+  },
+  {
+    id: "balloon-post",
+    title: "Balloon Post",
+    blurb: "Sky-blue paper, floating balloons & birthday wishes",
+    emoji: "🎈",
+    era: "Party",
+    occasionHints: ["birthday", "congratulations"],
+    paperBg: "#f4f9ff",
+    paperBorder: "#6aa8e0",
+    ink: "#243448",
+    muted: "#5a7898",
+    fontClass: "font-display",
+    ...CLASSIC_ENVELOPE,
+    sealEmoji: "🎈",
+    stampLabel: "YAY",
+    stampColors: { bg: "#eef6ff", ink: "#3d78b0", border: "#3d78b0" },
+    postmarkColor: "rgba(61,120,176,0.45)",
+    decor: "balloon-post",
+    accent: "#4a90c8",
+    writingStyle: "cute",
+  },
+  {
+    id: "sorry-cloud",
+    title: "Soft Sorry",
+    blurb: "Pale cloud paper, a small dove & a gentle apology",
+    emoji: "🕊️",
+    era: "Sorry",
+    occasionHints: ["sorry", "thinking-of-you"],
+    paperBg: "#f7f8fb",
+    paperBorder: "#9aa8c0",
+    ink: "#2e3444",
+    muted: "#6a7488",
+    fontClass: "font-script",
+    ...CLASSIC_ENVELOPE,
+    sealEmoji: "🤍",
+    stampLabel: "SORRY",
+    stampColors: { bg: "#f2f4f8", ink: "#5a6880", border: "#5a6880" },
+    postmarkColor: "rgba(90,104,128,0.45)",
+    decor: "sorry-cloud",
+    accent: "#6a7c98",
+    writingStyle: "poetic",
+  },
+  {
+    id: "grad-scroll",
+    title: "Cap & Scroll",
+    blurb: "Cream paper, a gold tassel & proud graduation cheer",
+    emoji: "🎓",
+    era: "Graduation",
+    occasionHints: ["graduation", "congratulations", "promotion"],
+    paperBg: "#fffaf0",
+    paperBorder: "#c4a050",
+    ink: "#2e2818",
+    muted: "#7a6840",
+    fontClass: "font-display",
+    ...CLASSIC_ENVELOPE,
+    sealEmoji: "🎓",
+    stampLabel: "GRAD",
+    stampColors: { bg: "#fff6dc", ink: "#8a7030", border: "#8a7030" },
+    postmarkColor: "rgba(138,112,48,0.45)",
+    decor: "grad-scroll",
+    accent: "#b8923a",
+    writingStyle: "encouraging",
+  },
+  {
+    id: "dad-note",
+    title: "Dad's Note",
+    blurb: "Warm kraft paper, a little tie & a proud hello",
+    emoji: "👔",
+    era: "Family",
+    occasionHints: ["fathers-day", "thank-you", "birthday"],
+    paperBg: "#f6efe4",
+    paperBorder: "#8a6848",
+    ink: "#3a2c20",
+    muted: "#7a6048",
+    fontClass: "font-display",
+    ...CLASSIC_ENVELOPE,
+    sealEmoji: "👔",
+    stampLabel: "DAD",
+    stampColors: { bg: "#f4eadc", ink: "#6a4c34", border: "#6a4c34" },
+    postmarkColor: "rgba(106,76,52,0.45)",
+    decor: "dad-note",
+    accent: "#8a6848",
+    writingStyle: "funny",
+  },
+  {
+    id: "lucky-clover",
+    title: "Lucky Clover",
+    blurb: "Fresh green paper, tiny clovers & good-luck wishes",
+    emoji: "🍀",
+    era: "Luck",
+    occasionHints: ["good-luck", "promotion", "graduation"],
+    paperBg: "#f4faf0",
+    paperBorder: "#6a9a58",
+    ink: "#243820",
+    muted: "#5a7850",
+    fontClass: "font-display",
+    ...CLASSIC_ENVELOPE,
+    sealEmoji: "🍀",
+    stampLabel: "LUCK",
+    stampColors: { bg: "#eef6e8", ink: "#3d6a38", border: "#3d6a38" },
+    postmarkColor: "rgba(61,106,56,0.45)",
+    decor: "lucky-clover",
+    accent: "#4e8a48",
+    writingStyle: "encouraging",
   },
 ];
 

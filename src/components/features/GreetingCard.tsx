@@ -453,15 +453,9 @@ export function GreetingCard({
 
   if (compact) {
     return (
-      <motion.div
-        className={cn("relative w-full", className)}
-        animate={{ y: [0, -2, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <motion.div whileHover={{ y: -4, scale: 1.02 }} className="w-full">
-          <CardCover design={design} compact />
-        </motion.div>
-      </motion.div>
+      <div className={cn("relative w-full", className)}>
+        <CardCover design={design} compact />
+      </div>
     );
   }
 

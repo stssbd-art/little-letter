@@ -70,6 +70,18 @@ export function stationeryPaperWash(stationery: LetterStationery): string {
       return `linear-gradient(180deg, #fff6ea, #ffe0c0 42%, #fff4e4)`;
     case "newyear-disco":
       return `linear-gradient(180deg, #fbf6ff, #f0e0fa 42%, #fff4fc)`;
+    case "midnight-rose":
+      return `linear-gradient(180deg, #fff4f6, #ffdce6 42%, #fff6f8)`;
+    case "balloon-post":
+      return `linear-gradient(180deg, #f4f9ff, #dcecff 42%, #f7fbff)`;
+    case "sorry-cloud":
+      return `linear-gradient(180deg, #f7f8fb, #e8eef6 42%, #f8f9fc)`;
+    case "grad-scroll":
+      return `linear-gradient(180deg, #fffaf0, #ffe8b8 42%, #fff8e8)`;
+    case "dad-note":
+      return `linear-gradient(180deg, #f6efe4, #eadcc8 42%, #f8f2e8)`;
+    case "lucky-clover":
+      return `linear-gradient(180deg, #f4faf0, #dcefd4 42%, #f6fbf2)`;
     default:
       return `linear-gradient(180deg, ${stationery.paperBg}, #fff6df 55%, ${stationery.paperBg})`;
   }
@@ -114,6 +126,18 @@ function decorPattern(decor: LetterStationeryDecor, accent: string, border: stri
       return `radial-gradient(circle at 22% 24%, #ffd0a0 0 18px, transparent 19px), radial-gradient(circle at 78% 20%, #fff4d8 0 12px, transparent 13px), radial-gradient(circle at 68% 70%, #e08a4833 0 24px, transparent 25px)`;
     case "newyear-disco":
       return `radial-gradient(circle at 20% 22%, #f0d8ff 0 16px, transparent 17px), radial-gradient(circle at 80% 18%, #fff 0 10px, transparent 11px), radial-gradient(circle at 72% 70%, #c070d033 0 22px, transparent 23px)`;
+    case "midnight-rose":
+      return `radial-gradient(circle at 78% 16%, #ffe7a8 0 22px, transparent 24px), radial-gradient(circle at 18% 24%, #ffd0dc 0 16px, transparent 17px)`;
+    case "balloon-post":
+      return `radial-gradient(circle at 20% 22%, #c8e4ff 0 20px, transparent 21px), radial-gradient(circle at 80% 18%, #fff 0 12px, transparent 13px)`;
+    case "sorry-cloud":
+      return `radial-gradient(circle at 22% 24%, #fff 0 22px, transparent 23px), radial-gradient(circle at 78% 18%, #e8eef8 0 16px, transparent 17px)`;
+    case "grad-scroll":
+      return `radial-gradient(circle at 20% 22%, #ffe7a8 0 18px, transparent 19px), radial-gradient(circle at 80% 18%, #fff 0 10px, transparent 11px)`;
+    case "dad-note":
+      return `radial-gradient(circle at 18% 22%, #e8d4b8 0 18px, transparent 19px), radial-gradient(circle at 82% 20%, #fff6ea 0 12px, transparent 13px)`;
+    case "lucky-clover":
+      return `radial-gradient(circle at 20% 22%, #d8f0c8 0 18px, transparent 19px), radial-gradient(circle at 80% 18%, #fff 0 10px, transparent 11px)`;
     default:
       return "none";
   }
@@ -179,6 +203,18 @@ function decorBits(decor: LetterStationeryDecor): DecorBits {
       return { caption: "lantern post · make a wish", tl: "🏮", tr: "🌙", bl: "✨", br: "🦊" };
     case "newyear-disco":
       return { caption: "disco sparkle · dance it in", tl: "🪩", tr: "⭐", bl: "💖", br: "✨" };
+    case "midnight-rose":
+      return { caption: "midnight rose · a quiet love note", tl: "🌹", tr: "🌙", bl: "💗", br: "✨" };
+    case "balloon-post":
+      return { caption: "balloon post · birthday wishes", tl: "🎈", tr: "🎉", bl: "🎂", br: "✨" };
+    case "sorry-cloud":
+      return { caption: "soft sorry · a gentle note", tl: "🕊️", tr: "☁️", bl: "🤍", br: "🌿" };
+    case "grad-scroll":
+      return { caption: "cap & scroll · well done", tl: "🎓", tr: "📜", bl: "⭐", br: "✨" };
+    case "dad-note":
+      return { caption: "dad's note · proud of you", tl: "👔", tr: "☕", bl: "🛠️", br: "⭐" };
+    case "lucky-clover":
+      return { caption: "lucky clover · good luck", tl: "🍀", tr: "✨", bl: "🌟", br: "🍃" };
     default:
       return { caption: "a little letter for you", tl: "💌", tr: "✨", bl: "✦", br: "✦" };
   }

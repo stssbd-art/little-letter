@@ -554,6 +554,138 @@ function StationeryArt({
     );
   }
 
+  if (decor === "midnight-rose") {
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage: `radial-gradient(circle at 78% 16%, #ffe7a8 0 22px, transparent 24px),
+              radial-gradient(circle at 18% 24%, #ffd0dc 0 16px, transparent 17px),
+              radial-gradient(circle at 70% 72%, #c0507033 0 26px, transparent 27px)`,
+          }}
+        />
+        <span className={cn("absolute left-3 top-3", size)}>🌹</span>
+        <span className={cn("absolute right-3 top-3", size)}>🌙</span>
+        <span className={cn("absolute bottom-4 left-4", size)}>💗</span>
+        <span className={cn("absolute bottom-4 right-3", size)}>✨</span>
+        <span className="absolute left-1/2 top-2 -translate-x-1/2 text-xs opacity-85 sm:text-sm">
+          midnight rose · a quiet love note
+        </span>
+      </div>
+    );
+  }
+
+  if (decor === "balloon-post") {
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage: `radial-gradient(circle at 20% 22%, #c8e4ff 0 20px, transparent 21px),
+              radial-gradient(circle at 80% 18%, #fff 0 12px, transparent 13px),
+              radial-gradient(circle at 68% 70%, #6aa8e033 0 24px, transparent 25px)`,
+          }}
+        />
+        <span className={cn("absolute left-3 top-3", size)}>🎈</span>
+        <span className={cn("absolute right-3 top-3", size)}>🎉</span>
+        <span className={cn("absolute bottom-4 left-4", size)}>🎂</span>
+        <span className={cn("absolute bottom-4 right-3", size)}>✨</span>
+        <span className="absolute left-1/2 top-2 -translate-x-1/2 text-xs opacity-85 sm:text-sm">
+          balloon post · birthday wishes
+        </span>
+      </div>
+    );
+  }
+
+  if (decor === "sorry-cloud") {
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage: `radial-gradient(circle at 22% 24%, #fff 0 22px, transparent 23px),
+              radial-gradient(circle at 78% 18%, #e8eef8 0 16px, transparent 17px),
+              radial-gradient(circle at 64% 72%, #9aa8c033 0 26px, transparent 27px)`,
+          }}
+        />
+        <span className={cn("absolute left-3 top-3", size)}>🕊️</span>
+        <span className={cn("absolute right-3 top-3", size)}>☁️</span>
+        <span className={cn("absolute bottom-4 left-4", size)}>🤍</span>
+        <span className={cn("absolute bottom-4 right-3", size)}>🌿</span>
+        <span className="absolute left-1/2 top-2 -translate-x-1/2 text-xs opacity-85 sm:text-sm">
+          soft sorry · a gentle note
+        </span>
+      </div>
+    );
+  }
+
+  if (decor === "grad-scroll") {
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage: `radial-gradient(circle at 20% 22%, #ffe7a8 0 18px, transparent 19px),
+              radial-gradient(circle at 80% 18%, #fff 0 10px, transparent 11px),
+              radial-gradient(circle at 70% 72%, #c4a05033 0 24px, transparent 25px)`,
+          }}
+        />
+        <span className={cn("absolute left-3 top-3", size)}>🎓</span>
+        <span className={cn("absolute right-3 top-3", size)}>📜</span>
+        <span className={cn("absolute bottom-4 left-4", size)}>⭐</span>
+        <span className={cn("absolute bottom-4 right-3", size)}>✨</span>
+        <span className="absolute left-1/2 top-2 -translate-x-1/2 text-xs opacity-85 sm:text-sm">
+          cap & scroll · well done
+        </span>
+      </div>
+    );
+  }
+
+  if (decor === "dad-note") {
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            backgroundImage: `radial-gradient(circle at 18% 22%, #e8d4b8 0 18px, transparent 19px),
+              radial-gradient(circle at 82% 20%, #fff6ea 0 12px, transparent 13px),
+              radial-gradient(circle at 68% 70%, #8a684833 0 24px, transparent 25px)`,
+          }}
+        />
+        <span className={cn("absolute left-3 top-3", size)}>👔</span>
+        <span className={cn("absolute right-3 top-3", size)}>☕</span>
+        <span className={cn("absolute bottom-4 left-4", size)}>🛠️</span>
+        <span className={cn("absolute bottom-4 right-3", size)}>⭐</span>
+        <span className="absolute left-1/2 top-2 -translate-x-1/2 text-xs opacity-85 sm:text-sm">
+          dad&apos;s note · proud of you
+        </span>
+      </div>
+    );
+  }
+
+  if (decor === "lucky-clover") {
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage: `radial-gradient(circle at 20% 22%, #d8f0c8 0 18px, transparent 19px),
+              radial-gradient(circle at 80% 18%, #fff 0 10px, transparent 11px),
+              radial-gradient(circle at 70% 72%, #6a9a5833 0 24px, transparent 25px)`,
+          }}
+        />
+        <span className={cn("absolute left-3 top-3", size)}>🍀</span>
+        <span className={cn("absolute right-3 top-3", size)}>✨</span>
+        <span className={cn("absolute bottom-4 left-4", size)}>🌟</span>
+        <span className={cn("absolute bottom-4 right-3", size)}>🍃</span>
+        <span className="absolute left-1/2 top-2 -translate-x-1/2 text-xs opacity-85 sm:text-sm">
+          lucky clover · good luck
+        </span>
+      </div>
+    );
+  }
+
   return null;
 }
 
@@ -671,6 +803,18 @@ function paperWash(stationery: LetterStationery): string {
       return `linear-gradient(180deg, #fff6ea, #ffe0c0 42%, #fff4e4)`;
     case "newyear-disco":
       return `linear-gradient(180deg, #fbf6ff, #f0e0fa 42%, #fff4fc)`;
+    case "midnight-rose":
+      return `linear-gradient(180deg, #fff4f6, #ffdce6 42%, #fff6f8)`;
+    case "balloon-post":
+      return `linear-gradient(180deg, #f4f9ff, #dcecff 42%, #f7fbff)`;
+    case "sorry-cloud":
+      return `linear-gradient(180deg, #f7f8fb, #e8eef6 42%, #f8f9fc)`;
+    case "grad-scroll":
+      return `linear-gradient(180deg, #fffaf0, #ffe8b8 42%, #fff8e8)`;
+    case "dad-note":
+      return `linear-gradient(180deg, #f6efe4, #eadcc8 42%, #f8f2e8)`;
+    case "lucky-clover":
+      return `linear-gradient(180deg, #f4faf0, #dcefd4 42%, #f6fbf2)`;
     default:
       return `linear-gradient(180deg, ${stationery.paperBg}, #fff6df 55%, ${stationery.paperBg})`;
   }
