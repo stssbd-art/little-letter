@@ -51,6 +51,8 @@ export const SEO_KEYWORDS = [
   "personal email letter",
   "romantic mixtape",
   "little letter",
+  "new year card",
+  "happy new year e-card",
 ];
 
 export const OCCASIONS: {
@@ -58,6 +60,7 @@ export const OCCASIONS: {
   label: string;
   emoji: string;
 }[] = [
+  { value: "new-year", label: "New Year", emoji: "🎆" },
   { value: "christmas", label: "Christmas", emoji: "🎄" },
   { value: "halloween", label: "Halloween", emoji: "🎃" },
   { value: "birthday", label: "Birthday", emoji: "🎂" },

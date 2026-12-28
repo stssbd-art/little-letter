@@ -447,6 +447,34 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
     ],
     faq: [],
   },
+  "new-year": {
+    slug: "new-year",
+    emoji: "🎆",
+    label: "New Year",
+    title: "Send a New Year Card & Letter Online",
+    metaDescription:
+      "Send a cute animated New Year card or letter by email. Fireworks, lanterns, party pals, and sparkly stationery — letters are free.",
+    keywords: [
+      "new year card",
+      "happy new year e-card",
+      "new year message",
+      "send new year wish",
+      "digital new year card",
+      "online new year letter",
+    ],
+    h1: "Send a New Year card & wish",
+    tagline: "Fireworks, lanterns, and a little sparkle for the year ahead.",
+    intro:
+      "Send a Happy New Year message by email with an animated card or a gold-confetti letter.",
+    body: [
+      "Write it yourself or let Little Letter help. Keep it silly, soft, or somewhere in between.",
+    ],
+    exampleWishes: [
+      "Happy New Year — wishing you one bright spark and a kinder morning.",
+      "A little midnight note for you: may this year feel gentle, funny, and full of people who stay.",
+    ],
+    faq: [],
+  },
   "fathers-day": {
     slug: "fathers-day",
     emoji: "👔",

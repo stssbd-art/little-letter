@@ -14,7 +14,8 @@ export type Occasion =
   | "mothers-day"
   | "fathers-day"
   | "halloween"
-  | "christmas";
+  | "christmas"
+  | "new-year";
 
 export type MessageStyle =
   | "cute"

@@ -103,6 +103,56 @@ function FestiveVeil() {
   );
 }
 
+function NewYearVeil() {
+  const bits = ["✨", "🎆", "⭐", "🥂", "🎊", "🏮", "✨", "⭐"];
+  const lights = ["#ffe7a8", "#ff8ad4", "#7ec8ff", "#ffd166", "#fff6df"];
+  return (
+    <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden rounded-[inherit]" aria-hidden>
+      <motion.div
+        className="absolute inset-x-[-15%] top-0 h-1/3"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(255,214,120,0.38), transparent)",
+        }}
+        animate={{ opacity: [0.22, 0.72, 0.28] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <div className="absolute inset-x-2 top-2 flex justify-between">
+        {lights.concat(lights).map((color, i) => (
+          <motion.span
+            key={color + i}
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ background: color, boxShadow: `0 0 7px ${color}` }}
+            animate={{ opacity: [0.2, 1, 0.25], scale: [0.7, 1.35, 0.75] }}
+            transition={{ duration: 0.7 + (i % 3) * 0.18, repeat: Infinity, delay: i * 0.07 }}
+          />
+        ))}
+      </div>
+      {bits.map((glyph, i) => (
+        <motion.span
+          key={`${glyph}-${i}`}
+          className="absolute text-base sm:text-lg"
+          style={{ left: `${4 + (i % 8) * 12}%`, top: "-6%" }}
+          animate={{
+            y: [0, 160, 220],
+            x: [0, i % 2 === 0 ? 18 : -16, i % 2 === 0 ? -8 : 10],
+            opacity: [0, 0.95, 0],
+            rotate: [0, 40, 110],
+          }}
+          transition={{
+            duration: 3.8 + (i % 4) * 0.5,
+            repeat: Infinity,
+            ease: "easeIn",
+            delay: i * 0.38,
+          }}
+        >
+          {glyph}
+        </motion.span>
+      ))}
+    </div>
+  );
+}
+
 function Shimmer({ night }: { night?: boolean }) {
   return (
     <motion.div
@@ -137,13 +187,18 @@ function CardCover({
   const night = design.vibe === "night";
   const spooky = design.vibe === "spooky";
   const festive = design.vibe === "festive" || design.occasion === "christmas";
+  const newYear = design.occasion === "new-year";
   const darkFestive =
     design.id === "snowy-tree" ||
     design.id === "santa-sleigh" ||
     design.id === "jolly-santa" ||
     design.id === "northern-lights" ||
     design.id === "cozy-fireplace" ||
-    design.id === "christmas-star";
+    design.id === "christmas-star" ||
+    design.id === "fireworks-night" ||
+    design.id === "lantern-wishes" ||
+    design.id === "party-pals" ||
+    design.id === "disco-star";
   const darkCover = night || darkFestive;
   const clipId = useId().replace(/:/g, "");
 
@@ -190,6 +245,7 @@ function CardCover({
         <Shimmer night={darkCover || spooky} />
         {spooky ? <SpookyVeil /> : null}
         {festive ? <FestiveVeil /> : null}
+        {newYear ? <NewYearVeil /> : null}
       </div>
     );
   }
@@ -232,6 +288,7 @@ function CardCover({
         <Shimmer night={darkCover || spooky} />
         {spooky ? <SpookyVeil /> : null}
         {festive ? <FestiveVeil /> : null}
+        {newYear ? <NewYearVeil /> : null}
       </div>
 
       <div

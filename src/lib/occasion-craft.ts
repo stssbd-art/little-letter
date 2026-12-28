@@ -34,4 +34,6 @@ export const OCCASION_CRAFT: Record<Occasion, string> = {
     "Keep it light unless you know they like a scare. A warm October note — porch lights, a shared costume memory, a wish for an easy night — fits better than fake horror.",
   christmas:
     "One memory from a past December plus one wish for this one is plenty. You don’t need to recap the whole year. People keep the sentence that sounds like you.",
+  "new-year":
+    "Wish them one small, kind thing for the year ahead — a quieter morning, a braver try, a friend who stays. Skip the resolution lecture. A sparkle and a true sentence is enough.",
 };

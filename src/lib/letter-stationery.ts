@@ -33,7 +33,10 @@ export type LetterStationeryId =
   | "christmas-snow"
   | "christmas-holly"
   | "christmas-cookie"
-  | "christmas-santa";
+  | "christmas-santa"
+  | "newyear-confetti"
+  | "newyear-lantern"
+  | "newyear-disco";
 
 export type LetterStationeryDecor =
   | "none"
@@ -55,7 +58,10 @@ export type LetterStationeryDecor =
   | "christmas-snow"
   | "christmas-holly"
   | "christmas-cookie"
-  | "christmas-santa";
+  | "christmas-santa"
+  | "newyear-confetti"
+  | "newyear-lantern"
+  | "newyear-disco";
 
 /** Old picker IDs → current looks (saved drafts still open). */
 const LEGACY_STATIONERY_IDS: Record<string, LetterStationeryId> = {
@@ -511,6 +517,69 @@ export const LETTER_STATIONERY: LetterStationery[] = [
     postmarkColor: "rgba(196,90,72,0.45)",
     decor: "christmas-santa",
     accent: "#c45a48",
+    writingStyle: "funny",
+  },
+  {
+    id: "newyear-confetti",
+    title: "Gold Confetti",
+    blurb: "Cream paper, falling gold bits & a midnight cheer",
+    emoji: "🎊",
+    era: "New Year",
+    occasionHints: ["new-year"],
+    paperBg: "#fff8ee",
+    paperBorder: "#d4a84a",
+    ink: "#2a2418",
+    muted: "#6b5a40",
+    fontClass: "font-display",
+    ...CLASSIC_ENVELOPE,
+    sealEmoji: "🎊",
+    stampLabel: "NYE",
+    stampColors: { bg: "#fff4d8", ink: "#c48a28", border: "#d4a84a" },
+    postmarkColor: "rgba(196,138,40,0.45)",
+    decor: "newyear-confetti",
+    accent: "#d4a84a",
+    writingStyle: "cute",
+  },
+  {
+    id: "newyear-lantern",
+    title: "Lantern Post",
+    blurb: "Warm peach paper with floating wish lanterns",
+    emoji: "🏮",
+    era: "New Year",
+    occasionHints: ["new-year"],
+    paperBg: "#fff6ea",
+    paperBorder: "#e08a48",
+    ink: "#2e2418",
+    muted: "#6e5840",
+    fontClass: "font-display",
+    ...CLASSIC_ENVELOPE,
+    sealEmoji: "🏮",
+    stampLabel: "WISH",
+    stampColors: { bg: "#fff0e0", ink: "#d47838", border: "#e08a48" },
+    postmarkColor: "rgba(212,120,56,0.45)",
+    decor: "newyear-lantern",
+    accent: "#e08a48",
+    writingStyle: "poetic",
+  },
+  {
+    id: "newyear-disco",
+    title: "Disco Sparkle",
+    blurb: "Pale lilac paper, glitter dots & a tiny disco ball",
+    emoji: "🪩",
+    era: "New Year",
+    occasionHints: ["new-year"],
+    paperBg: "#fbf6ff",
+    paperBorder: "#c070d0",
+    ink: "#2c2038",
+    muted: "#6a5078",
+    fontClass: "font-display",
+    ...CLASSIC_ENVELOPE,
+    sealEmoji: "🪩",
+    stampLabel: "POP",
+    stampColors: { bg: "#f8eeff", ink: "#b050c8", border: "#c070d0" },
+    postmarkColor: "rgba(176,80,200,0.4)",
+    decor: "newyear-disco",
+    accent: "#c070d0",
     writingStyle: "funny",
   },
 ];

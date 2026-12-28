@@ -485,6 +485,75 @@ function StationeryArt({
     );
   }
 
+  if (decor === "newyear-confetti") {
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <PaperSparkle colors={["#d4a84a", "#ffe7a8", "#e8b04a", "#fff6df"]} glyphs={["✦", "·", "✧", "★"]} />
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage: `radial-gradient(circle at 18% 22%, #ffe7a8 0 16px, transparent 17px),
+              radial-gradient(circle at 82% 18%, #fff 0 10px, transparent 11px),
+              radial-gradient(circle at 70% 72%, #d4a84a33 0 22px, transparent 23px)`,
+          }}
+        />
+        <span className={cn("absolute left-3 top-3", size)}>🎊</span>
+        <span className={cn("absolute right-3 top-3", size)}>✨</span>
+        <span className={cn("absolute bottom-4 left-4", size)}>🥂</span>
+        <span className={cn("absolute bottom-4 right-3", size)}>⭐</span>
+        <span className="absolute left-1/2 top-2 -translate-x-1/2 text-xs opacity-85 sm:text-sm">
+          gold confetti · happy new year
+        </span>
+      </div>
+    );
+  }
+
+  if (decor === "newyear-lantern") {
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <PaperSparkle colors={["#e08a48", "#ffd070", "#ffb060", "#fff0d0"]} glyphs={["🏮", "·", "✦", "✧"]} />
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage: `radial-gradient(circle at 22% 24%, #ffd0a0 0 18px, transparent 19px),
+              radial-gradient(circle at 78% 20%, #fff4d8 0 12px, transparent 13px),
+              radial-gradient(circle at 68% 70%, #e08a4833 0 24px, transparent 25px)`,
+          }}
+        />
+        <span className={cn("absolute left-3 top-3", size)}>🏮</span>
+        <span className={cn("absolute right-3 top-3", size)}>🌙</span>
+        <span className={cn("absolute bottom-4 left-4", size)}>✨</span>
+        <span className={cn("absolute bottom-4 right-3", size)}>🦊</span>
+        <span className="absolute left-1/2 top-2 -translate-x-1/2 text-xs opacity-85 sm:text-sm">
+          lantern post · make a wish
+        </span>
+      </div>
+    );
+  }
+
+  if (decor === "newyear-disco") {
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <PaperSparkle colors={["#c070d0", "#ff8ad4", "#7ec8ff", "#ffe7a8"]} glyphs={["✦", "✧", "·", "★"]} />
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            backgroundImage: `radial-gradient(circle at 20% 22%, #f0d8ff 0 16px, transparent 17px),
+              radial-gradient(circle at 80% 18%, #fff 0 10px, transparent 11px),
+              radial-gradient(circle at 72% 70%, #c070d033 0 22px, transparent 23px)`,
+          }}
+        />
+        <span className={cn("absolute left-3 top-3", size)}>🪩</span>
+        <span className={cn("absolute right-3 top-3", size)}>⭐</span>
+        <span className={cn("absolute bottom-4 left-4", size)}>💖</span>
+        <span className={cn("absolute bottom-4 right-3", size)}>✨</span>
+        <span className="absolute left-1/2 top-2 -translate-x-1/2 text-xs opacity-85 sm:text-sm">
+          disco sparkle · dance it in
+        </span>
+      </div>
+    );
+  }
+
   return null;
 }
 
@@ -510,6 +579,45 @@ function PaperDrift() {
           }}
         >
           {i % 4 === 0 ? "❄" : "·"}
+        </motion.span>
+      ))}
+    </>
+  );
+}
+
+function PaperSparkle({
+  colors,
+  glyphs,
+}: {
+  colors: string[];
+  glyphs: string[];
+}) {
+  return (
+    <>
+      {Array.from({ length: 10 }, (_, i) => (
+        <motion.span
+          key={i}
+          className="absolute leading-none drop-shadow-sm"
+          style={{
+            left: `${5 + i * 9}%`,
+            top: -8,
+            fontSize: i % 3 === 0 ? 13 : 9,
+            color: colors[i % colors.length],
+          }}
+          animate={{
+            y: [0, 420],
+            x: [0, i % 2 === 0 ? 12 : -10],
+            opacity: [0, 0.9, 0.12],
+            rotate: [0, i % 2 === 0 ? 90 : -80],
+          }}
+          transition={{
+            duration: 5.4 + (i % 4),
+            repeat: Infinity,
+            ease: "linear",
+            delay: i * 0.4,
+          }}
+        >
+          {glyphs[i % glyphs.length]}
         </motion.span>
       ))}
     </>
@@ -557,6 +665,12 @@ function paperWash(stationery: LetterStationery): string {
       return `linear-gradient(180deg, #fff6ea, #ffe8c8 45%, #fff3dc)`;
     case "christmas-santa":
       return `linear-gradient(180deg, #fff6f0, #ffe8dc 42%, #fff4e8)`;
+    case "newyear-confetti":
+      return `linear-gradient(180deg, #fff8ee, #ffe8b8 42%, #fff6e0)`;
+    case "newyear-lantern":
+      return `linear-gradient(180deg, #fff6ea, #ffe0c0 42%, #fff4e4)`;
+    case "newyear-disco":
+      return `linear-gradient(180deg, #fbf6ff, #f0e0fa 42%, #fff4fc)`;
     default:
       return `linear-gradient(180deg, ${stationery.paperBg}, #fff6df 55%, ${stationery.paperBg})`;
   }

@@ -47,6 +47,12 @@ export function giftPitch(opts: {
         headline: `Add a Christmas box${who}`,
         line: "The message is sent. Cadbury Gifts Direct can send the chocolate.",
       };
+    case "new-year":
+      return {
+        offer: offer("cadbury"),
+        headline: `Add a New Year treat${who}`,
+        line: "The midnight note is sent. Cadbury Gifts Direct can send a box of chocolate.",
+      };
     case "love":
     case "valentines-day":
       return {

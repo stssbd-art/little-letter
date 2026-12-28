@@ -64,6 +64,12 @@ export function stationeryPaperWash(stationery: LetterStationery): string {
       return `linear-gradient(180deg, #fff6ea, #ffe8c8 45%, #fff3dc)`;
     case "christmas-santa":
       return `linear-gradient(180deg, #fff6f0, #ffe8dc 42%, #fff4e8)`;
+    case "newyear-confetti":
+      return `linear-gradient(180deg, #fff8ee, #ffe8b8 42%, #fff6e0)`;
+    case "newyear-lantern":
+      return `linear-gradient(180deg, #fff6ea, #ffe0c0 42%, #fff4e4)`;
+    case "newyear-disco":
+      return `linear-gradient(180deg, #fbf6ff, #f0e0fa 42%, #fff4fc)`;
     default:
       return `linear-gradient(180deg, ${stationery.paperBg}, #fff6df 55%, ${stationery.paperBg})`;
   }
@@ -102,6 +108,12 @@ function decorPattern(decor: LetterStationeryDecor, accent: string, border: stri
       return `radial-gradient(circle at 24% 28%, #f0c98a 0 18px, transparent 19px), radial-gradient(circle at 78% 22%, #fff 0 10px, transparent 11px), radial-gradient(circle at 68% 70%, #e8b86d 0 16px, transparent 17px)`;
     case "christmas-santa":
       return `radial-gradient(circle at 78% 18%, #ffe7a8 0 20px, transparent 22px), radial-gradient(circle at 20% 70%, ${accent}33 0 28px, transparent 29px), radial-gradient(circle at 72% 68%, #fff 0 6px, transparent 7px)`;
+    case "newyear-confetti":
+      return `radial-gradient(circle at 18% 22%, #ffe7a8 0 16px, transparent 17px), radial-gradient(circle at 82% 18%, #fff 0 10px, transparent 11px), radial-gradient(circle at 70% 72%, #d4a84a33 0 22px, transparent 23px)`;
+    case "newyear-lantern":
+      return `radial-gradient(circle at 22% 24%, #ffd0a0 0 18px, transparent 19px), radial-gradient(circle at 78% 20%, #fff4d8 0 12px, transparent 13px), radial-gradient(circle at 68% 70%, #e08a4833 0 24px, transparent 25px)`;
+    case "newyear-disco":
+      return `radial-gradient(circle at 20% 22%, #f0d8ff 0 16px, transparent 17px), radial-gradient(circle at 80% 18%, #fff 0 10px, transparent 11px), radial-gradient(circle at 72% 70%, #c070d033 0 22px, transparent 23px)`;
     default:
       return "none";
   }
@@ -161,6 +173,12 @@ function decorBits(decor: LetterStationeryDecor): DecorBits {
       return { caption: "gingerbread mail · warm spice", tl: "🍪", tr: "🥛", bl: "🍬", br: "✨" };
     case "christmas-santa":
       return { caption: "santa's desk · ho ho ho", tl: "🎅", tr: "🎁", bl: "❄️", br: "✨" };
+    case "newyear-confetti":
+      return { caption: "gold confetti · happy new year", tl: "🎊", tr: "✨", bl: "🥂", br: "⭐" };
+    case "newyear-lantern":
+      return { caption: "lantern post · make a wish", tl: "🏮", tr: "🌙", bl: "✨", br: "🦊" };
+    case "newyear-disco":
+      return { caption: "disco sparkle · dance it in", tl: "🪩", tr: "⭐", bl: "💖", br: "✨" };
     default:
       return { caption: "a little letter for you", tl: "💌", tr: "✨", bl: "✦", br: "✦" };
   }

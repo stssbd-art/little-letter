@@ -9,12 +9,13 @@ import { CARD_PRICE_LABEL } from "@/lib/usage-labels";
 export const metadata: Metadata = {
   title: "Send a Digital Greeting Card Online",
   description:
-    `Browse animated digital greeting cards for birthdays, love, thank you, weddings, and more — pick a design, personalise, and email it. First card free, then ${CARD_PRICE_LABEL}.`,
+    `Browse animated digital greeting cards for New Year, birthdays, love, thank you, weddings, and more — pick a design, personalise, and email it. First card free, then ${CARD_PRICE_LABEL}.`,
   keywords: [
     "send a card online",
     "digital greeting card",
     "e-card",
     "birthday e-card",
+    "new year e-card",
     "online greeting card",
     "paid digital greeting card",
   ],

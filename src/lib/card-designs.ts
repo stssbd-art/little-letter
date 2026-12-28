@@ -41,7 +41,11 @@ export type CardDesignId =
   | "cozy-fireplace"
   | "snowman-cheer"
   | "gift-bow"
-  | "christmas-star";
+  | "christmas-star"
+  | "fireworks-night"
+  | "party-pals"
+  | "lantern-wishes"
+  | "disco-star";
 
 export type CardDesign = {
   id: CardDesignId;
@@ -62,6 +66,70 @@ export type CardDesign = {
 };
 
 export const CARD_DESIGNS: CardDesign[] = [
+  {
+    id: "fireworks-night",
+    title: "Fireworks Night",
+    blurb: "Midnight bursts over a sleepy little town",
+    emoji: "🎆",
+    occasion: "new-year",
+    pageBg: "linear-gradient(180deg,#0c1224 0%,#1c2a52 48%,#f0c878 130%)",
+    cardBg: "#fff6e8",
+    border: "#d4a84a",
+    accent: "#e8b04a",
+    ink: "#2a2418",
+    muted: "#6b5a40",
+    badge: "happy new year",
+    sparkles: ["🎆", "✨", "⭐"],
+    vibe: "night",
+  },
+  {
+    id: "party-pals",
+    title: "Party Pals",
+    blurb: "Bunny and bear in tiny party hats",
+    emoji: "🥳",
+    occasion: "new-year",
+    pageBg: "linear-gradient(165deg,#2a1840 0%,#6a3870 42%,#ffd6a8 120%)",
+    cardBg: "#fff8f0",
+    border: "#e07a9a",
+    accent: "#d45a88",
+    ink: "#3a2430",
+    muted: "#7a5060",
+    badge: "cheers, pals",
+    sparkles: ["🥳", "🎉", "🥂"],
+    vibe: "party",
+  },
+  {
+    id: "lantern-wishes",
+    title: "Lantern Wishes",
+    blurb: "Paper lanterns floating a wish upward",
+    emoji: "🏮",
+    occasion: "new-year",
+    pageBg: "linear-gradient(180deg,#1a1430 0%,#3a2858 50%,#f0b878 130%)",
+    cardBg: "#fff6ea",
+    border: "#e08a48",
+    accent: "#d47838",
+    ink: "#2e2418",
+    muted: "#6e5840",
+    badge: "make a wish",
+    sparkles: ["🏮", "✨", "🌙"],
+    vibe: "night",
+  },
+  {
+    id: "disco-star",
+    title: "Disco Star",
+    blurb: "A smiling star under a spinning glitter ball",
+    emoji: "🪩",
+    occasion: "new-year",
+    pageBg: "linear-gradient(165deg,#181028 0%,#3a2060 45%,#ffb0d8 120%)",
+    cardBg: "#fff4fa",
+    border: "#c070d0",
+    accent: "#b050c8",
+    ink: "#2c2038",
+    muted: "#6a5078",
+    badge: "sparkle on",
+    sparkles: ["🪩", "⭐", "💖"],
+    vibe: "party",
+  },
   {
     id: "snowy-tree",
     title: "Snowy Tree",

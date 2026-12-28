@@ -224,6 +224,16 @@ const MIDDLES: Record<LetterFormData["occasion"], string[]> = {
     `Ho ho hello — Santa would approve of this note. Merry Christmas from me to you.`,
     `From one jolly heart to another: may your stockings be full and your cocoa never cold.`,
   ],
+  "new-year": [
+    `Happy New Year — may this one bring you one bright spark and a kinder morning.`,
+    `A little midnight note: I hope the year ahead feels gentle, funny, and full of people who stay.`,
+    `Sending fireworks of a quieter kind — a wish that you feel held as the calendar turns.`,
+    `Cheers to you. May there be one small joy this year that you did not have to earn.`,
+    `Happy New Year. I am glad you are in my life, and I hope the next chapter is soft on you.`,
+    `A sparkly hello for the new year: rest when you need it, laugh when you can, and know I am cheering.`,
+    `May your year start with cocoa, courage, and at least one ridiculous happy dance.`,
+    `From my heart to yours as the clock turns: you are loved, and the year can wait a minute.`,
+  ],
 };
 
 const EXTRAS: Record<LetterFormData["style"], string[]> = {

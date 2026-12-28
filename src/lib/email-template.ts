@@ -363,6 +363,26 @@ const THEMES: Record<Occasion, FrameTheme> = {
     footerIcons: "🎄 ⭐ ❄️ 🎁 ✨",
     mission: "If this warmed their December, mission accomplished.",
   },
+  "new-year": {
+    pageBg: "linear-gradient(180deg,#12182c 0%,#fff6e8 48%,#ffe8b8 100%)",
+    cardBg: "#fff8ee",
+    border: "#d4a84a",
+    shadow: "#8a6a28",
+    headerGrad: "linear-gradient(90deg,#1c2748,#d4a84a,#ff8ad4)",
+    headerInk: "#2a2418",
+    headerSub: "#6b5a40",
+    badgeBg: "#fff4d8",
+    badgeBorder: "#d4a84a",
+    badgeInk: "#8a6a28",
+    titleInk: "#c48a28",
+    bodyInk: "#2a2418",
+    msgBorder: "#d4a84a",
+    accent: "#c48a28",
+    badge: "happy new year · a little sparkle",
+    tagline: "a midnight note with fireworks folded in",
+    footerIcons: "🎆 ✨ 🥂 🏮 ⭐",
+    mission: "If this made their midnight brighter, mission accomplished.",
+  },
 };
 
 function themeFor(occasion: Occasion): FrameTheme {
@@ -409,6 +429,10 @@ function cardOpenEmoji(designId: string): string {
     "snowman-cheer": "⛄",
     "gift-bow": "🎁",
     "christmas-star": "⭐",
+    "fireworks-night": "🎆",
+    "party-pals": "🥳",
+    "lantern-wishes": "🏮",
+    "disco-star": "🪩",
   };
   return byId[designId] ?? "💌";
 }

@@ -28,8 +28,12 @@ export function CardSceneArt({
   gid?: string;
 }) {
   const design = getCardDesign(designId);
-  /* Christmas keeps illustrated motion even as gallery thumbnails. */
-  if (compact && design.occasion !== "christmas") {
+  /* Christmas and New Year keep illustrated motion even as gallery thumbnails. */
+  if (
+    compact &&
+    design.occasion !== "christmas" &&
+    design.occasion !== "new-year"
+  ) {
     return <CompactCardArt design={design} />;
   }
 
@@ -117,6 +121,14 @@ export function CardSceneArt({
       return frameChristmas(<GiftBowScene {...props} />);
     case "christmas-star":
       return frameChristmas(<ChristmasStarScene {...props} />);
+    case "fireworks-night":
+      return frameNewYear(<FireworksNightScene {...props} />);
+    case "party-pals":
+      return frameNewYear(<PartyPalsScene {...props} />);
+    case "lantern-wishes":
+      return frameNewYear(<LanternWishesScene {...props} />);
+    case "disco-star":
+      return frameNewYear(<DiscoStarScene {...props} />);
     default:
       return <HoneyScene {...props} />;
   }
@@ -127,6 +139,53 @@ function frameChristmas(scene: ReactNode) {
     <div className="relative h-full w-full overflow-hidden">
       {scene}
       <ChristmasLife />
+    </div>
+  );
+}
+
+function frameNewYear(scene: ReactNode) {
+  return (
+    <div className="relative h-full w-full overflow-hidden">
+      {scene}
+      <NewYearLife />
+    </div>
+  );
+}
+
+const NY_BITS = ["✦", "✧", "•", "★", "✦"];
+const NY_COLORS = ["#ffe7a8", "#ff8ad4", "#7ec8ff", "#fff6df", "#ffd166"];
+
+/** Confetti and sparkle, shared by every New Year card. */
+function NewYearLife() {
+  return (
+    <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden" aria-hidden>
+      {Array.from({ length: 16 }, (_, i) => (
+        <motion.span
+          key={i}
+          className="absolute leading-none"
+          style={{
+            left: `${(i * 11 + 4) % 96}%`,
+            top: -10,
+            fontSize: i % 3 === 0 ? 12 : 8,
+            color: NY_COLORS[i % NY_COLORS.length],
+            textShadow: `0 0 8px ${NY_COLORS[i % NY_COLORS.length]}`,
+          }}
+          animate={{
+            y: [0, 290],
+            x: [0, i % 2 === 0 ? 16 : -14, 4],
+            opacity: [0, 0.95, 0.1],
+            rotate: [0, i % 2 === 0 ? 180 : -160],
+          }}
+          transition={{
+            duration: 3.4 + (i % 5) * 0.45,
+            repeat: Infinity,
+            ease: "linear",
+            delay: i * 0.18,
+          }}
+        >
+          {NY_BITS[i % NY_BITS.length]}
+        </motion.span>
+      ))}
     </div>
   );
 }
@@ -2693,6 +2752,390 @@ function ChristmasStarScene({ gid }: SceneProps) {
         animate={{ opacity: [0.15, 0.55, 0.15] }}
         transition={{ duration: 3, repeat: Infinity }}
       />
+    </svg>
+  );
+}
+
+function FireworkBurst({
+  cx,
+  cy,
+  color,
+  delay,
+}: {
+  cx: number;
+  cy: number;
+  color: string;
+  delay: number;
+}) {
+  return (
+    <motion.g
+      animate={{ opacity: [0, 1, 0.15, 0], scale: [0.2, 1, 1.15, 1.25] }}
+      transition={{ duration: 2.4, repeat: Infinity, delay, ease: "easeOut" }}
+      style={{ transformOrigin: `${cx}px ${cy}px` }}
+    >
+      {Array.from({ length: 10 }, (_, i) => {
+        const a = (i * Math.PI) / 5;
+        const x2 = cx + Math.cos(a) * 22;
+        const y2 = cy + Math.sin(a) * 22;
+        return (
+          <g key={i}>
+            <line
+              x1={cx}
+              y1={cy}
+              x2={x2}
+              y2={y2}
+              stroke={color}
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <circle cx={x2} cy={y2} r="1.8" fill={color} />
+          </g>
+        );
+      })}
+      <circle cx={cx} cy={cy} r="3.2" fill="#fff8dc" />
+    </motion.g>
+  );
+}
+
+function FireworksNightScene({ gid }: SceneProps) {
+  return (
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+      <defs>
+        <linearGradient id={`${gid}-fwBg`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#070b18" />
+          <stop offset="55%" stopColor="#1a2850" />
+          <stop offset="100%" stopColor="#c89858" />
+        </linearGradient>
+        <radialGradient id={`${gid}-fwMoon`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#fff8dc" />
+          <stop offset="100%" stopColor="#ffe08a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="240" height="160" fill={`url(#${gid}-fwBg)`} />
+      {[16, 38, 62, 90, 128, 168, 198, 222].map((x, i) => (
+        <motion.circle
+          key={x}
+          cx={x}
+          cy={10 + (i % 4) * 9}
+          r={i % 3 === 0 ? 1.5 : 1}
+          fill="#fff6df"
+          animate={{ opacity: [0.2, 1, 0.25] }}
+          transition={{ duration: 1.4 + i * 0.15, repeat: Infinity }}
+        />
+      ))}
+      <circle cx="198" cy="28" r="22" fill={`url(#${gid}-fwMoon)`} />
+      <circle cx="198" cy="28" r="11" fill="#fff4c8" />
+      <FireworkBurst cx={58} cy={42} color="#ffd166" delay={0} />
+      <FireworkBurst cx={118} cy={30} color="#ff8ad4" delay={0.7} />
+      <FireworkBurst cx={168} cy={50} color="#7ec8ff" delay={1.3} />
+      <ellipse cx="120" cy="154" rx="130" ry="16" fill="#1a2030" />
+      <path d="M18 148 L32 118 L46 148 Z" fill="#243048" />
+      <rect x="24" y="132" width="8" height="8" fill="#ffe08a" opacity="0.85" />
+      <path d="M50 148 L70 108 L90 148 Z" fill="#2a3854" />
+      <rect x="64" y="128" width="10" height="10" fill="#ffd166" opacity="0.9" />
+      <path d="M150 148 L176 112 L202 148 Z" fill="#243048" />
+      <rect x="170" y="130" width="9" height="9" fill="#ffe08a" opacity="0.85" />
+      <motion.g
+        animate={{ y: [0, -2, 0] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <ellipse cx="108" cy="138" rx="14" ry="12" fill="#f4c8a0" />
+        <circle cx="103" cy="136" r="1.6" fill="#2a2418" />
+        <circle cx="113" cy="136" r="1.6" fill="#2a2418" />
+        <path d="M104 142 Q108 145 112 142" fill="none" stroke="#c07060" strokeWidth="1.2" />
+        <ellipse cx="96" cy="140" rx="3" ry="2" fill="#f0a0a0" opacity="0.7" />
+        <ellipse cx="120" cy="140" rx="3" ry="2" fill="#f0a0a0" opacity="0.7" />
+        <path d="M100 128 L108 118 L116 128" fill="#e8b04a" />
+        <circle cx="108" cy="116" r="2.2" fill="#fff6df" />
+      </motion.g>
+      <motion.g
+        animate={{ y: [0, -2.4, 0] }}
+        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+      >
+        <ellipse cx="136" cy="140" rx="12" ry="11" fill="#e8b888" />
+        <circle cx="132" cy="138" r="1.4" fill="#2a2418" />
+        <circle cx="140" cy="138" r="1.4" fill="#2a2418" />
+        <path d="M133 143 Q136 146 139 143" fill="none" stroke="#c07060" strokeWidth="1.1" />
+        <path d="M128 131 L136 122 L144 131" fill="#ff8ad4" />
+        <circle cx="136" cy="120" r="2" fill="#fff6df" />
+      </motion.g>
+    </svg>
+  );
+}
+
+function PartyPalsScene({ gid }: SceneProps) {
+  return (
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+      <defs>
+        <linearGradient id={`${gid}-ppBg`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#3a1850" />
+          <stop offset="50%" stopColor="#8a4878" />
+          <stop offset="100%" stopColor="#ffd0a0" />
+        </linearGradient>
+      </defs>
+      <rect width="240" height="160" fill={`url(#${gid}-ppBg)`} />
+      {["#ffd166", "#ff8ad4", "#7ec8ff", "#fff6df", "#7dffb3"].map((c, i) => (
+        <motion.circle
+          key={c}
+          cx={28 + i * 46}
+          cy={18}
+          r="3"
+          fill={c}
+          animate={{ opacity: [0.3, 1, 0.35], scale: [0.8, 1.3, 0.85] }}
+          transition={{ duration: 0.9 + i * 0.12, repeat: Infinity, delay: i * 0.1 }}
+          style={{ transformOrigin: `${28 + i * 46}px 18px` }}
+        />
+      ))}
+      <motion.g
+        animate={{ y: [0, -6, 0], rotate: [-4, 4, -4] }}
+        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "78px 108px" }}
+      >
+        <ellipse cx="78" cy="118" rx="28" ry="24" fill="#f4efe8" />
+        <ellipse cx="62" cy="78" rx="8" ry="22" fill="#f4efe8" />
+        <ellipse cx="94" cy="78" rx="8" ry="22" fill="#f4efe8" />
+        <ellipse cx="62" cy="80" rx="4" ry="14" fill="#f0b8c8" />
+        <ellipse cx="94" cy="80" rx="4" ry="14" fill="#f0b8c8" />
+        <circle cx="70" cy="112" r="2.4" fill="#2a2030" />
+        <circle cx="86" cy="112" r="2.4" fill="#2a2030" />
+        <ellipse cx="78" cy="120" rx="3.4" ry="2.4" fill="#e090a0" />
+        <path d="M70 126 Q78 132 86 126" fill="none" stroke="#c07080" strokeWidth="1.4" />
+        <ellipse cx="64" cy="118" rx="4" ry="2.4" fill="#f0a0b0" opacity="0.7" />
+        <ellipse cx="92" cy="118" rx="4" ry="2.4" fill="#f0a0b0" opacity="0.7" />
+        <path d="M64 96 L78 72 L92 96 Z" fill="#ffd166" />
+        <circle cx="78" cy="70" r="3.2" fill="#ff8ad4" />
+      </motion.g>
+      <motion.g
+        animate={{ y: [0, -5, 0], rotate: [3, -3, 3] }}
+        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+        style={{ transformOrigin: "164px 112px" }}
+      >
+        <ellipse cx="164" cy="122" rx="30" ry="24" fill="#c48a58" />
+        <circle cx="142" cy="100" r="10" fill="#c48a58" />
+        <circle cx="186" cy="100" r="10" fill="#c48a58" />
+        <circle cx="142" cy="100" r="5" fill="#e8b888" />
+        <circle cx="186" cy="100" r="5" fill="#e8b888" />
+        <circle cx="154" cy="116" r="2.5" fill="#2a2030" />
+        <circle cx="174" cy="116" r="2.5" fill="#2a2030" />
+        <ellipse cx="164" cy="124" rx="5" ry="3.4" fill="#8a5838" />
+        <path d="M156 130 Q164 136 172 130" fill="none" stroke="#6a4030" strokeWidth="1.4" />
+        <ellipse cx="148" cy="122" rx="4.2" ry="2.4" fill="#e09080" opacity="0.65" />
+        <ellipse cx="180" cy="122" rx="4.2" ry="2.4" fill="#e09080" opacity="0.65" />
+        <path d="M148 100 L164 74 L180 100 Z" fill="#ff8ad4" />
+        <circle cx="164" cy="72" r="3.2" fill="#ffe7a8" />
+      </motion.g>
+      <motion.g
+        animate={{ rotate: [-8, 10, -8] }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "118px 128px" }}
+      >
+        <path d="M112 118 L118 128 L124 118 Z" fill="#ffe7a8" />
+        <rect x="116" y="128" width="4" height="10" fill="#f0d090" />
+        <ellipse cx="118" cy="140" rx="6" ry="2" fill="#e8c070" />
+      </motion.g>
+      <motion.g
+        animate={{ rotate: [8, -10, 8] }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "128px 128px" }}
+      >
+        <path d="M122 118 L128 128 L134 118 Z" fill="#fff0c8" />
+        <rect x="126" y="128" width="4" height="10" fill="#f0d090" />
+        <ellipse cx="128" cy="140" rx="6" ry="2" fill="#e8c070" />
+      </motion.g>
+      <ellipse cx="120" cy="154" rx="120" ry="12" fill="#f0c090" opacity="0.55" />
+    </svg>
+  );
+}
+
+function LanternWishesScene({ gid }: SceneProps) {
+  const lanterns = [
+    { x: 42, delay: 0, color: "#ffb060" },
+    { x: 88, delay: 0.8, color: "#ff8a70" },
+    { x: 148, delay: 0.3, color: "#ffd070" },
+    { x: 196, delay: 1.2, color: "#ff9a58" },
+  ];
+  return (
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+      <defs>
+        <linearGradient id={`${gid}-lnBg`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#120e24" />
+          <stop offset="50%" stopColor="#3a2858" />
+          <stop offset="100%" stopColor="#e8a060" />
+        </linearGradient>
+      </defs>
+      <rect width="240" height="160" fill={`url(#${gid}-lnBg)`} />
+      <motion.circle
+        cx="198"
+        cy="30"
+        r="14"
+        fill="#fff4c8"
+        animate={{ opacity: [0.75, 1, 0.8] }}
+        transition={{ duration: 3, repeat: Infinity }}
+      />
+      {[20, 54, 90, 130, 170, 214].map((x, i) => (
+        <motion.circle
+          key={x}
+          cx={x}
+          cy={14 + (i % 3) * 10}
+          r="1.2"
+          fill="#fff6df"
+          animate={{ opacity: [0.2, 1, 0.25] }}
+          transition={{ duration: 1.6 + i * 0.2, repeat: Infinity }}
+        />
+      ))}
+      {lanterns.map((lantern) => (
+        <motion.g
+          key={lantern.x}
+          animate={{ y: [18, -8, 18], opacity: [0.7, 1, 0.75] }}
+          transition={{
+            duration: 4.2,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: lantern.delay,
+          }}
+        >
+          <line
+            x1={lantern.x}
+            y1="18"
+            x2={lantern.x}
+            y2="36"
+            stroke="#f0d090"
+            strokeWidth="1"
+          />
+          <rect
+            x={lantern.x - 10}
+            y="36"
+            width="20"
+            height="26"
+            rx="6"
+            fill={lantern.color}
+          />
+          <rect
+            x={lantern.x - 7}
+            y="40"
+            width="14"
+            height="16"
+            rx="3"
+            fill="#fff4c8"
+            opacity="0.55"
+          />
+          <motion.circle
+            cx={lantern.x}
+            cy="48"
+            r="8"
+            fill="#ffe7a8"
+            animate={{ opacity: [0.25, 0.7, 0.25] }}
+            transition={{ duration: 1.6, repeat: Infinity, delay: lantern.delay }}
+          />
+        </motion.g>
+      ))}
+      <path d="M0 128 Q60 108 120 124 T240 118 L240 160 L0 160 Z" fill="#2a2038" />
+      <motion.g
+        animate={{ y: [0, -2, 0] }}
+        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <ellipse cx="118" cy="132" rx="16" ry="12" fill="#e09050" />
+        <path d="M104 124 L98 108 L112 120 Z" fill="#e09050" />
+        <path d="M132 124 L140 108 L126 120 Z" fill="#e09050" />
+        <path d="M104 124 L102 114 L110 122 Z" fill="#f0c8a0" />
+        <path d="M132 124 L136 114 L128 122 Z" fill="#f0c8a0" />
+        <circle cx="112" cy="130" r="1.8" fill="#2a2018" />
+        <circle cx="124" cy="130" r="1.8" fill="#2a2018" />
+        <ellipse cx="118" cy="136" rx="3" ry="2" fill="#c06040" />
+        <path d="M112 140 Q118 144 124 140" fill="none" stroke="#8a4030" strokeWidth="1.2" />
+        <motion.path
+          d="M134 128 Q150 118 146 108"
+          fill="none"
+          stroke="#e09050"
+          strokeWidth="4"
+          strokeLinecap="round"
+          animate={{ rotate: [-8, 12, -8] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: "134px 128px" }}
+        />
+      </motion.g>
+    </svg>
+  );
+}
+
+function DiscoStarScene({ gid }: SceneProps) {
+  return (
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+      <defs>
+        <linearGradient id={`${gid}-dsBg`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#140c24" />
+          <stop offset="55%" stopColor="#3a2060" />
+          <stop offset="100%" stopColor="#f0a0c8" />
+        </linearGradient>
+        <radialGradient id={`${gid}-dsBall`} cx="40%" cy="35%" r="60%">
+          <stop offset="0%" stopColor="#fff" />
+          <stop offset="45%" stopColor="#d8e8ff" />
+          <stop offset="100%" stopColor="#8aa0c8" />
+        </radialGradient>
+      </defs>
+      <rect width="240" height="160" fill={`url(#${gid}-dsBg)`} />
+      <line x1="120" y1="0" x2="120" y2="28" stroke="#d0d8e8" strokeWidth="1.4" />
+      <motion.g
+        animate={{ rotate: 360 }}
+        transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+        style={{ transformOrigin: "120px 46px" }}
+      >
+        <circle cx="120" cy="46" r="18" fill={`url(#${gid}-dsBall)`} />
+        {[0, 45, 90, 135].map((deg) => (
+          <ellipse
+            key={deg}
+            cx="120"
+            cy="46"
+            rx="18"
+            ry="6"
+            fill="none"
+            stroke="#fff"
+            strokeOpacity="0.45"
+            transform={`rotate(${deg} 120 46)`}
+          />
+        ))}
+        <circle cx="114" cy="40" r="3" fill="#fff" opacity="0.8" />
+      </motion.g>
+      {[
+        [40, 70, "#ff8ad4"],
+        [70, 88, "#7ec8ff"],
+        [170, 74, "#ffe7a8"],
+        [200, 96, "#c080ff"],
+        [50, 110, "#7dffb3"],
+        [190, 118, "#ffd166"],
+      ].map(([x, y, c], i) => (
+        <motion.circle
+          key={`${x}-${y}`}
+          cx={x as number}
+          cy={y as number}
+          r="2.2"
+          fill={c as string}
+          animate={{ opacity: [0.15, 1, 0.2], scale: [0.6, 1.4, 0.7] }}
+          transition={{ duration: 1.1 + i * 0.12, repeat: Infinity, delay: i * 0.15 }}
+          style={{ transformOrigin: `${x}px ${y}px` }}
+        />
+      ))}
+      <motion.g
+        animate={{ y: [0, -8, 0], rotate: [-6, 6, -6] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "120px 112px" }}
+      >
+        <polygon
+          points="120,78 128,100 152,100 133,114 140,136 120,122 100,136 107,114 88,100 112,100"
+          fill="#ffe7a8"
+        />
+        <polygon
+          points="120,88 125,102 140,102 128,111 133,126 120,117 107,126 112,111 100,102 115,102"
+          fill="#fff6df"
+          opacity="0.7"
+        />
+        <circle cx="112" cy="108" r="2" fill="#2a2030" />
+        <circle cx="128" cy="108" r="2" fill="#2a2030" />
+        <path d="M114 116 Q120 121 126 116" fill="none" stroke="#c07060" strokeWidth="1.4" />
+        <ellipse cx="108" cy="114" rx="3.2" ry="2" fill="#f0a0b0" opacity="0.7" />
+        <ellipse cx="132" cy="114" rx="3.2" ry="2" fill="#f0a0b0" opacity="0.7" />
+      </motion.g>
+      <ellipse cx="120" cy="154" rx="110" ry="12" fill="#f0b0d0" opacity="0.45" />
     </svg>
   );
 }
