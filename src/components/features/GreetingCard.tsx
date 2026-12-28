@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { Card3DStage } from "@/components/features/Card3DStage";
 import { CardSceneArt } from "@/components/features/CardSceneArt";
 import { useSound } from "@/components/providers/SoundProvider";
 import { startCardMusic, stopCardMusic } from "@/lib/sounds";
@@ -20,160 +21,6 @@ type Props = {
   defaultOpen?: boolean;
 };
 
-function SpookyVeil() {
-  const bits = ["🦇", "✨", "🍂", "👻"];
-  return (
-    <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden rounded-[inherit]" aria-hidden>
-      <motion.div
-        className="absolute inset-x-[-20%] bottom-0 h-1/3"
-        style={{
-          background:
-            "linear-gradient(to top, rgba(255,255,255,0.22), transparent)",
-        }}
-        animate={{ x: ["-8%", "8%", "-8%"], opacity: [0.25, 0.55, 0.25] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
-      {bits.map((glyph, i) => (
-        <motion.span
-          key={glyph}
-          className="absolute text-lg"
-          style={{ left: `${12 + i * 22}%`, top: `${8 + (i % 2) * 18}%` }}
-          animate={{ y: [0, 18, -6, 0], opacity: [0.15, 0.7, 0.2] }}
-          transition={{
-            duration: 4.2 + i * 0.4,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: i * 0.35,
-          }}
-        >
-          {glyph}
-        </motion.span>
-      ))}
-    </div>
-  );
-}
-
-function FestiveVeil() {
-  const bits = ["❄️", "✨", "⭐", "🎄", "🎁", "🔔", "❄️", "✨"];
-  const lights = ["#ff4d4d", "#ffd166", "#7dffb3", "#7ec8ff", "#ff8ad4"];
-  return (
-    <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden rounded-[inherit]" aria-hidden>
-      <motion.div
-        className="absolute inset-x-[-15%] top-0 h-1/3"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(255,231,168,0.34), transparent)",
-        }}
-        animate={{ opacity: [0.25, 0.7, 0.3] }}
-        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <div className="absolute inset-x-2 top-2 flex justify-between">
-        {lights.concat(lights).map((color, i) => (
-          <motion.span
-            key={color + i}
-            className="h-1.5 w-1.5 rounded-full"
-            style={{ background: color, boxShadow: `0 0 6px ${color}` }}
-            animate={{ opacity: [0.15, 1, 0.2], scale: [0.7, 1.3, 0.75] }}
-            transition={{ duration: 0.8 + (i % 3) * 0.2, repeat: Infinity, delay: i * 0.08 }}
-          />
-        ))}
-      </div>
-      {bits.map((glyph, i) => (
-        <motion.span
-          key={`${glyph}-${i}`}
-          className="absolute text-base sm:text-lg"
-          style={{ left: `${4 + (i % 8) * 12}%`, top: "-6%" }}
-          animate={{
-            y: [0, 160, 220],
-            x: [0, i % 2 === 0 ? 16 : -14, i % 2 === 0 ? -6 : 8],
-            opacity: [0, 0.95, 0],
-            rotate: [0, 50, 120],
-          }}
-          transition={{
-            duration: 4.2 + (i % 4) * 0.6,
-            repeat: Infinity,
-            ease: "easeIn",
-            delay: i * 0.45,
-          }}
-        >
-          {glyph}
-        </motion.span>
-      ))}
-    </div>
-  );
-}
-
-function NewYearVeil() {
-  const bits = ["✨", "🎆", "⭐", "🥂", "🎊", "🏮", "✨", "⭐"];
-  const lights = ["#ffe7a8", "#ff8ad4", "#7ec8ff", "#ffd166", "#fff6df"];
-  return (
-    <div className="pointer-events-none absolute inset-0 z-[3] overflow-hidden rounded-[inherit]" aria-hidden>
-      <motion.div
-        className="absolute inset-x-[-15%] top-0 h-1/3"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(255,214,120,0.38), transparent)",
-        }}
-        animate={{ opacity: [0.22, 0.72, 0.28] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <div className="absolute inset-x-2 top-2 flex justify-between">
-        {lights.concat(lights).map((color, i) => (
-          <motion.span
-            key={color + i}
-            className="h-1.5 w-1.5 rounded-full"
-            style={{ background: color, boxShadow: `0 0 7px ${color}` }}
-            animate={{ opacity: [0.2, 1, 0.25], scale: [0.7, 1.35, 0.75] }}
-            transition={{ duration: 0.7 + (i % 3) * 0.18, repeat: Infinity, delay: i * 0.07 }}
-          />
-        ))}
-      </div>
-      {bits.map((glyph, i) => (
-        <motion.span
-          key={`${glyph}-${i}`}
-          className="absolute text-base sm:text-lg"
-          style={{ left: `${4 + (i % 8) * 12}%`, top: "-6%" }}
-          animate={{
-            y: [0, 160, 220],
-            x: [0, i % 2 === 0 ? 18 : -16, i % 2 === 0 ? -8 : 10],
-            opacity: [0, 0.95, 0],
-            rotate: [0, 40, 110],
-          }}
-          transition={{
-            duration: 3.8 + (i % 4) * 0.5,
-            repeat: Infinity,
-            ease: "easeIn",
-            delay: i * 0.38,
-          }}
-        >
-          {glyph}
-        </motion.span>
-      ))}
-    </div>
-  );
-}
-
-function Shimmer({ night }: { night?: boolean }) {
-  return (
-    <motion.div
-      aria-hidden
-      className="pointer-events-none absolute inset-0 z-[2] overflow-hidden rounded-[inherit]"
-      initial={false}
-    >
-      <motion.div
-        className="absolute -inset-y-8 w-1/3 skew-x-[-18deg]"
-        style={{
-          background: night
-            ? "linear-gradient(90deg, transparent, rgba(255,233,168,0.18), transparent)"
-            : "linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent)",
-        }}
-        animate={{ x: ["-120%", "280%"] }}
-        transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", repeatDelay: 2.2 }}
-      />
-    </motion.div>
-  );
-}
-
 const coverShadow = (border: string) =>
   `10px 14px 0 ${border}55, 0 28px 48px rgba(61,47,34,0.22), inset 0 1px 0 rgba(255,255,255,0.35)`;
 
@@ -185,9 +32,6 @@ function CardCover({
   compact?: boolean;
 }) {
   const night = design.vibe === "night";
-  const spooky = design.vibe === "spooky";
-  const festive = design.vibe === "festive" || design.occasion === "christmas";
-  const newYear = design.occasion === "new-year";
   const darkFestive =
     design.id === "snowy-tree" ||
     design.id === "santa-sleigh" ||
@@ -215,12 +59,18 @@ function CardCover({
         role="img"
         aria-label={`${design.title} greeting card — ${design.blurb}`}
       >
-        <CardSceneArt
-          designId={design.id}
-          compact
+        <Card3DStage
           accent={design.accent}
-          border={design.border}
-        />
+          night={darkCover}
+          compact
+        >
+          <CardSceneArt
+            designId={design.id}
+            compact
+            accent={design.accent}
+            border={design.border}
+          />
+        </Card3DStage>
         <div
           className="absolute inset-x-0 bottom-0 px-3 pb-3 pt-10 text-center"
           style={{
@@ -242,10 +92,6 @@ function CardCover({
             {design.blurb}
           </p>
         </div>
-        <Shimmer night={darkCover || spooky} />
-        {spooky ? <SpookyVeil /> : null}
-        {festive ? <FestiveVeil /> : null}
-        {newYear ? <NewYearVeil /> : null}
       </div>
     );
   }
@@ -265,12 +111,14 @@ function CardCover({
       aria-label={`${design.title} greeting card cover — ${design.blurb}`}
     >
       <div className="relative h-[62%] w-full overflow-hidden">
-        <CardSceneArt
-          designId={design.id}
-          accent={design.accent}
-          border={design.border}
-          gid={`${clipId}-cover`}
-        />
+        <Card3DStage accent={design.accent} night={darkCover}>
+          <CardSceneArt
+            designId={design.id}
+            accent={design.accent}
+            border={design.border}
+            gid={`${clipId}-cover`}
+          />
+        </Card3DStage>
         {/* Large emoji so the theme reads instantly */}
         <div
           className="pointer-events-none absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full border-2 bg-white/80 text-2xl shadow-sm sm:h-14 sm:w-14 sm:text-3xl"
@@ -285,10 +133,6 @@ function CardCover({
             background: `linear-gradient(to top, ${design.cardBg}, transparent)`,
           }}
         />
-        <Shimmer night={darkCover || spooky} />
-        {spooky ? <SpookyVeil /> : null}
-        {festive ? <FestiveVeil /> : null}
-        {newYear ? <NewYearVeil /> : null}
       </div>
 
       <div

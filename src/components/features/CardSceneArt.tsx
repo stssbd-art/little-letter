@@ -1,10 +1,7 @@
 "use client";
 
-import { type ReactNode } from "react";
 import { motion } from "framer-motion";
 import type { CardDesignId } from "@/lib/card-designs";
-import { getCardDesign } from "@/lib/card-designs";
-import { CompactCardArt } from "@/components/features/CompactCardArt";
 
 type SceneProps = {
   compact?: boolean;
@@ -27,16 +24,6 @@ export function CardSceneArt({
   border: string;
   gid?: string;
 }) {
-  const design = getCardDesign(designId);
-  /* Christmas and New Year keep illustrated motion even as gallery thumbnails. */
-  if (
-    compact &&
-    design.occasion !== "christmas" &&
-    design.occasion !== "new-year"
-  ) {
-    return <CompactCardArt design={design} />;
-  }
-
   const props = { compact, accent, border, gid };
   switch (designId) {
     case "balloon-bash":
@@ -100,148 +87,38 @@ export function CardSceneArt({
     case "moonlit-bats":
       return <MoonlitBatsScene {...props} />;
     case "snowy-tree":
-      return frameChristmas(<SnowyTreeScene {...props} />);
+      return <SnowyTreeScene {...props} />;
     case "santa-sleigh":
-      return frameChristmas(<SantaSleighScene {...props} />);
+      return <SantaSleighScene {...props} />;
     case "jolly-santa":
-      return frameChristmas(<JollySantaScene {...props} />);
+      return <JollySantaScene {...props} />;
     case "mistletoe-kiss":
-      return frameChristmas(<MistletoeScene {...props} />);
+      return <MistletoeScene {...props} />;
     case "gingerbread-house":
-      return frameChristmas(<GingerbreadHouseScene {...props} />);
+      return <GingerbreadHouseScene {...props} />;
     case "northern-lights":
-      return frameChristmas(<NorthernLightsScene {...props} />);
+      return <NorthernLightsScene {...props} />;
     case "holly-wreath":
-      return frameChristmas(<HollyWreathScene {...props} />);
+      return <HollyWreathScene {...props} />;
     case "cozy-fireplace":
-      return frameChristmas(<CozyFireplaceScene {...props} />);
+      return <CozyFireplaceScene {...props} />;
     case "snowman-cheer":
-      return frameChristmas(<SnowmanCheerScene {...props} />);
+      return <SnowmanCheerScene {...props} />;
     case "gift-bow":
-      return frameChristmas(<GiftBowScene {...props} />);
+      return <GiftBowScene {...props} />;
     case "christmas-star":
-      return frameChristmas(<ChristmasStarScene {...props} />);
+      return <ChristmasStarScene {...props} />;
     case "fireworks-night":
-      return frameNewYear(<FireworksNightScene {...props} />);
+      return <FireworksNightScene {...props} />;
     case "party-pals":
-      return frameNewYear(<PartyPalsScene {...props} />);
+      return <PartyPalsScene {...props} />;
     case "lantern-wishes":
-      return frameNewYear(<LanternWishesScene {...props} />);
+      return <LanternWishesScene {...props} />;
     case "disco-star":
-      return frameNewYear(<DiscoStarScene {...props} />);
+      return <DiscoStarScene {...props} />;
     default:
       return <HoneyScene {...props} />;
   }
-}
-
-function frameChristmas(scene: ReactNode) {
-  return (
-    <div className="relative h-full w-full overflow-hidden">
-      {scene}
-      <ChristmasLife />
-    </div>
-  );
-}
-
-function frameNewYear(scene: ReactNode) {
-  return (
-    <div className="relative h-full w-full overflow-hidden">
-      {scene}
-      <NewYearLife />
-    </div>
-  );
-}
-
-const NY_BITS = ["✦", "✧", "•", "★", "✦"];
-const NY_COLORS = ["#ffe7a8", "#ff8ad4", "#7ec8ff", "#fff6df", "#ffd166"];
-
-/** Confetti and sparkle, shared by every New Year card. */
-function NewYearLife() {
-  return (
-    <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden" aria-hidden>
-      {Array.from({ length: 16 }, (_, i) => (
-        <motion.span
-          key={i}
-          className="absolute leading-none"
-          style={{
-            left: `${(i * 11 + 4) % 96}%`,
-            top: -10,
-            fontSize: i % 3 === 0 ? 12 : 8,
-            color: NY_COLORS[i % NY_COLORS.length],
-            textShadow: `0 0 8px ${NY_COLORS[i % NY_COLORS.length]}`,
-          }}
-          animate={{
-            y: [0, 290],
-            x: [0, i % 2 === 0 ? 16 : -14, 4],
-            opacity: [0, 0.95, 0.1],
-            rotate: [0, i % 2 === 0 ? 180 : -160],
-          }}
-          transition={{
-            duration: 3.4 + (i % 5) * 0.45,
-            repeat: Infinity,
-            ease: "linear",
-            delay: i * 0.18,
-          }}
-        >
-          {NY_BITS[i % NY_BITS.length]}
-        </motion.span>
-      ))}
-    </div>
-  );
-}
-
-const LIGHTS = ["#ff4d4d", "#ffd166", "#7dffb3", "#7ec8ff", "#ff8ad4", "#fff6df"];
-
-/** Snow and a blinking garland, shared by every Christmas card. */
-function ChristmasLife() {
-  const flakes = Array.from({ length: 18 }, (_, i) => i);
-  return (
-    <div className="pointer-events-none absolute inset-0 z-[2] overflow-hidden" aria-hidden>
-      <div className="absolute inset-x-1 top-1 flex justify-between">
-        {Array.from({ length: 14 }, (_, i) => (
-          <motion.span
-            key={i}
-            className="h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2"
-            style={{
-              background: LIGHTS[i % LIGHTS.length],
-              boxShadow: `0 0 8px ${LIGHTS[i % LIGHTS.length]}`,
-            }}
-            animate={{ opacity: [0.2, 1, 0.25], scale: [0.75, 1.35, 0.8] }}
-            transition={{
-              duration: 0.7 + (i % 4) * 0.25,
-              repeat: Infinity,
-              delay: (i % 5) * 0.12,
-            }}
-          />
-        ))}
-      </div>
-      {flakes.map((i) => (
-        <motion.span
-          key={i}
-          className="absolute leading-none text-white drop-shadow"
-          style={{
-            left: `${(i * 13) % 100}%`,
-            top: -12,
-            fontSize: i % 3 === 0 ? 13 : 8,
-          }}
-          animate={{
-            y: [0, 280],
-            x: [0, i % 2 === 0 ? 14 : -12, 6],
-            opacity: [0, 0.95, 0.15],
-            rotate: [0, i % 2 === 0 ? 160 : -140],
-          }}
-          transition={{
-            duration: 3.6 + (i % 5) * 0.55,
-            repeat: Infinity,
-            ease: "linear",
-            delay: i * 0.22,
-          }}
-        >
-          {i % 5 === 0 ? "❄" : "•"}
-        </motion.span>
-      ))}
-    </div>
-  );
 }
 
 function BalloonsScene({ accent, gid }: SceneProps) {
@@ -253,7 +130,7 @@ function BalloonsScene({ accent, gid }: SceneProps) {
     { cx: 155, cy: 105, r: 20, fill: "#7ed957", delay: 0.35 },
   ];
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-bbSky`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#9fd4ff" />
@@ -306,7 +183,7 @@ function BalloonsScene({ accent, gid }: SceneProps) {
 
 function CakeScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-cakeBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#fff0d4" />
@@ -365,7 +242,7 @@ function ConfettiScene({ accent, gid }: SceneProps) {
     fill: ["#ff6b8a", "#ffd166", "#6bcBff", "#9b7bff", "#7ed957", accent][i % 6],
   }));
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-confBg`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#ffe0f0" />
@@ -415,7 +292,7 @@ function ConfettiScene({ accent, gid }: SceneProps) {
 
 function HeartsScene({ accent, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-heartBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#ffe4ec" />
@@ -459,7 +336,7 @@ function HeartsScene({ accent, gid }: SceneProps) {
 
 function RosesScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-roseBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#f8e0e8" />
@@ -507,7 +384,7 @@ function RosesScene({ accent, border, gid }: SceneProps) {
 
 function NightLoveScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-nightBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#1a2238" />
@@ -552,7 +429,7 @@ function NightLoveScene({ gid }: SceneProps) {
 
 function MeadowScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-meadowBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#dfead0" />
@@ -605,7 +482,7 @@ function MeadowScene({ accent, border, gid }: SceneProps) {
 function RainbowScene({ gid }: SceneProps) {
   const colors = ["#ff6b8a", "#ff9f68", "#ffd166", "#7ed957", "#6bcBff", "#9b7bff"];
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-rainBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#e0f0ff" />
@@ -644,7 +521,7 @@ function RainbowScene({ gid }: SceneProps) {
 
 function CloverScene({ accent, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-cloverBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#e4f0d8" />
@@ -684,7 +561,7 @@ function CloverScene({ accent, gid }: SceneProps) {
 
 function SunflowerScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-sunBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#fff3c4" />
@@ -733,7 +610,7 @@ function SunflowerScene({ accent, border, gid }: SceneProps) {
 
 function SparksScene({ accent, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-sparkBg`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#ffe8a3" />
@@ -771,7 +648,7 @@ function SparksScene({ accent, gid }: SceneProps) {
 
 function SoftCloudsScene({ accent, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-softBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#e0ecf8" />
@@ -822,7 +699,7 @@ function SoftCloudsScene({ accent, gid }: SceneProps) {
 
 function WeddingScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-wedBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#f8f0e4" />
@@ -857,7 +734,7 @@ function WeddingScene({ accent, border, gid }: SceneProps) {
 
 function GradScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-gradBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#e0e8f8" />
@@ -885,7 +762,7 @@ function GradScene({ accent, border, gid }: SceneProps) {
 
 function RocketScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-rockBg`} x1="0" y1="1" x2="0" y2="0">
           <stop offset="0%" stopColor="#ffe8d4" />
@@ -925,7 +802,7 @@ function RocketScene({ accent, border, gid }: SceneProps) {
 
 function ValentineScene({ accent, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-valBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#ffd0dc" />
@@ -960,7 +837,7 @@ function ValentineScene({ accent, gid }: SceneProps) {
 
 function TulipsScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-tulipBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#ffe4ec" />
@@ -995,7 +872,7 @@ function TulipsScene({ accent, border, gid }: SceneProps) {
 
 function DadScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-dadBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#d8e4f0" />
@@ -1022,7 +899,7 @@ function DadScene({ accent, border, gid }: SceneProps) {
 
 function HoneyScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-honeyBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#fff6df" />
@@ -1057,7 +934,7 @@ function HoneyScene({ accent, border, gid }: SceneProps) {
 
 function MoonScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-moonWhisperBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#1e2840" />
@@ -1104,7 +981,7 @@ function MoonScene({ gid }: SceneProps) {
 
 function PearlLocketScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-pearlBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#f3e8f4" />
@@ -1178,7 +1055,7 @@ function DaisyDuoScene({ accent, border, gid }: SceneProps) {
   );
 
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-daisyBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#fff6d8" />
@@ -1207,7 +1084,7 @@ function DaisyDuoScene({ accent, border, gid }: SceneProps) {
 
 function IvoryVeilScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-veilBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#f7f1e8" />
@@ -1250,7 +1127,7 @@ function IvoryVeilScene({ accent, border, gid }: SceneProps) {
 
 function VintagePostcardScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-vpcBg`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#fff8ee" />
@@ -1289,7 +1166,7 @@ function VintagePostcardScene({ accent, border, gid }: SceneProps) {
 
 function ChampagneScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-champBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#fff6d8" />
@@ -1329,7 +1206,7 @@ function ChampagneScene({ accent, border, gid }: SceneProps) {
 
 function CupcakePartyScene({ accent, border, gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-cupBg`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#ffe4f0" />
@@ -1372,7 +1249,7 @@ function CupcakePartyScene({ accent, border, gid }: SceneProps) {
 
 function CosmicLoveScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-cosBg`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#2a1848" />
@@ -1477,7 +1354,7 @@ function PumpkinPatchScene({ gid }: SceneProps) {
     { x: 200, delay: 0.3 },
   ];
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-pkBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#1a1028" />
@@ -1577,7 +1454,7 @@ function GhostBody({
 
 function FriendlyGhostScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-ghBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#120c22" />
@@ -1660,7 +1537,7 @@ function Bat({ delay }: { delay: number }) {
 
 function MoonlitBatsScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-btBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#0c0816" />
@@ -1765,7 +1642,7 @@ function SnowyTreeScene({ gid }: SceneProps) {
     { cx: 122, cy: 128, fill: "#c45a48" },
   ];
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-stBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#0e1c2c" />
@@ -1856,7 +1733,7 @@ function SnowyTreeScene({ gid }: SceneProps) {
 
 function SantaSleighScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-ssBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#08101f" />
@@ -1950,7 +1827,7 @@ function SantaSleighScene({ gid }: SceneProps) {
 
 function JollySantaScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-jsBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#2a100c" />
@@ -2123,7 +2000,7 @@ function JollySantaScene({ gid }: SceneProps) {
 
 function MistletoeScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-mtBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#e6f0e2" />
@@ -2202,7 +2079,7 @@ function MistletoeScene({ gid }: SceneProps) {
 
 function GingerbreadHouseScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-ghBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#fff8e8" />
@@ -2286,7 +2163,7 @@ function GingerbreadHouseScene({ gid }: SceneProps) {
 
 function NorthernLightsScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-nlBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#060e1c" />
@@ -2354,7 +2231,7 @@ function NorthernLightsScene({ gid }: SceneProps) {
 function HollyWreathScene({ gid }: SceneProps) {
   const berries = [0, 40, 80, 120, 160, 200, 240, 280, 320];
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-hwBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#fff6f2" />
@@ -2442,7 +2319,7 @@ function HollyWreathScene({ gid }: SceneProps) {
 
 function CozyFireplaceScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-cfBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#1c100c" />
@@ -2528,7 +2405,7 @@ function CozyFireplaceScene({ gid }: SceneProps) {
 
 function SnowmanCheerScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-smBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#a8c8e4" />
@@ -2608,7 +2485,7 @@ function SnowmanCheerScene({ gid }: SceneProps) {
 
 function GiftBowScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-gbBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#fff0f2" />
@@ -2672,7 +2549,7 @@ function GiftBowScene({ gid }: SceneProps) {
 
 function ChristmasStarScene({ gid }: SceneProps) {
   return (
-    <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id={`${gid}-csBg`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#080e1c" />
