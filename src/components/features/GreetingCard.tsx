@@ -49,154 +49,230 @@ function CardCover({
   if (compact) {
     return (
       <div
-        className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.35rem] border-[4px]"
+        className="relative aspect-[3/4] w-full overflow-visible"
         style={{
-          borderColor: design.border,
-          boxShadow: coverShadow(design.border),
-          background: design.cardBg,
           color: design.ink,
+          transformStyle: "preserve-3d",
         }}
         role="img"
         aria-label={`${design.title} greeting card — ${design.blurb}`}
       >
         <Card3DStage
           accent={design.accent}
+          border={design.border}
+          cardBg={design.cardBg}
+          shadow={coverShadow(design.border)}
           night={darkCover}
           compact
         >
-          <CardSceneArt
-            designId={design.id}
-            compact
-            accent={design.accent}
-            border={design.border}
-          />
+          <div className="relative h-full w-full" style={{ transformStyle: "preserve-3d" }}>
+            <CardSceneArt
+              designId={design.id}
+              compact
+              accent={design.accent}
+              border={design.border}
+            />
+            <div
+              className="absolute inset-x-0 bottom-0 px-3 pb-3 pt-10 text-center"
+              style={{
+                background: darkCover
+                  ? "linear-gradient(to top, rgba(26,34,56,0.92) 55%, transparent)"
+                  : `linear-gradient(to top, ${design.cardBg} 50%, transparent)`,
+                transform: "translateZ(40px)",
+              }}
+            >
+              <p
+                className="font-display text-sm font-bold leading-tight"
+                style={{ color: darkCover ? "#f7ecd4" : design.accent }}
+              >
+                {design.emoji} {design.title}
+              </p>
+              <p
+                className="mt-0.5 line-clamp-1 text-[10px]"
+                style={{ color: darkCover ? "#cbb892" : design.muted }}
+              >
+                {design.blurb}
+              </p>
+            </div>
+          </div>
         </Card3DStage>
-        <div
-          className="absolute inset-x-0 bottom-0 px-3 pb-3 pt-10 text-center"
-          style={{
-            background: darkCover
-              ? "linear-gradient(to top, rgba(26,34,56,0.92) 55%, transparent)"
-              : `linear-gradient(to top, ${design.cardBg} 50%, transparent)`,
-          }}
-        >
-          <p
-            className="font-display text-sm font-bold leading-tight"
-            style={{ color: darkCover ? "#f7ecd4" : design.accent }}
-          >
-            {design.emoji} {design.title}
-          </p>
-          <p
-            className="mt-0.5 line-clamp-1 text-[10px]"
-            style={{ color: darkCover ? "#cbb892" : design.muted }}
-          >
-            {design.blurb}
-          </p>
-        </div>
       </div>
     );
   }
 
   return (
     <div
-      className={cn(
-        "relative overflow-hidden rounded-[1.35rem] border-[4px] h-full w-full"
-      )}
+      className="relative h-full w-full overflow-visible"
       style={{
-        borderColor: design.border,
-        boxShadow: coverShadow(design.border),
-        background: design.cardBg,
         color: design.ink,
+        transformStyle: "preserve-3d",
       }}
       role="img"
       aria-label={`${design.title} greeting card cover — ${design.blurb}`}
     >
-      <div className="relative h-[62%] w-full overflow-hidden">
-        <Card3DStage accent={design.accent} night={darkCover}>
-          <CardSceneArt
-            designId={design.id}
-            accent={design.accent}
-            border={design.border}
-            gid={`${clipId}-cover`}
-          />
-        </Card3DStage>
-        {/* Large emoji so the theme reads instantly */}
-        <div
-          className="pointer-events-none absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full border-2 bg-white/80 text-2xl shadow-sm sm:h-14 sm:w-14 sm:text-3xl"
-          style={{ borderColor: design.border }}
-          aria-hidden
-        >
-          {design.emoji}
-        </div>
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-12"
-          style={{
-            background: `linear-gradient(to top, ${design.cardBg}, transparent)`,
-          }}
-        />
-      </div>
-
-      <div
-        className={cn(
-          "relative flex h-[38%] flex-col items-center justify-center px-5 text-center",
-          "pb-6 pt-3"
-        )}
-        style={{ background: design.cardBg }}
+      <Card3DStage
+        accent={design.accent}
+        border={design.border}
+        cardBg={design.cardBg}
+        shadow={coverShadow(design.border)}
+        night={darkCover}
       >
-        <div
-          className={cn(
-            "relative mb-3 inline-flex max-w-[95%] items-center justify-center px-5",
-            "min-h-[2.1rem]"
-          )}
-        >
-          <svg
-            className="absolute inset-0 h-full w-full"
-            viewBox="0 0 200 36"
-            preserveAspectRatio="none"
-            aria-hidden
-          >
-            <defs>
-              <linearGradient id={`rib-${clipId}`} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor={design.border} />
-                <stop offset="50%" stopColor={design.accent} />
-                <stop offset="100%" stopColor={design.border} />
-              </linearGradient>
-            </defs>
-            <path
-              d="M8 4 H192 L184 18 L192 32 H8 L16 18 Z"
-              fill={`url(#rib-${clipId})`}
-              opacity="0.92"
+        {design.occasion === "new-year" ? (
+          <div className="relative h-full w-full" style={{ transformStyle: "preserve-3d" }}>
+            <CardSceneArt
+              designId={design.id}
+              accent={design.accent}
+              border={design.border}
+              gid={`${clipId}-cover`}
             />
-          </svg>
-          <span
-            className={cn(
-              "relative z-[1] font-display font-semibold tracking-wide text-white",
-              "text-base"
-            )}
+            <div
+              className="pointer-events-none absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full border-2 bg-white/80 text-2xl shadow-sm sm:h-14 sm:w-14 sm:text-3xl"
+              style={{ borderColor: design.border, transform: "translateZ(48px)" }}
+              aria-hidden
+            >
+              {design.emoji}
+            </div>
+            <div
+              className="absolute inset-x-0 bottom-0 px-5 pb-6 pt-16 text-center"
+              style={{
+                background:
+                  "linear-gradient(to top, rgba(255,244,242,0.96) 58%, transparent)",
+                transform: "translateZ(28px)",
+              }}
+            >
+              <div className="relative mb-3 inline-flex max-w-[95%] items-center justify-center px-5 min-h-[2.1rem]">
+                <svg
+                  className="absolute inset-0 h-full w-full"
+                  viewBox="0 0 200 36"
+                  preserveAspectRatio="none"
+                  aria-hidden
+                >
+                  <defs>
+                    <linearGradient id={`rib-${clipId}`} x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor={design.border} />
+                      <stop offset="50%" stopColor={design.accent} />
+                      <stop offset="100%" stopColor={design.border} />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M8 4 H192 L184 18 L192 32 H8 L16 18 Z"
+                    fill={`url(#rib-${clipId})`}
+                    opacity="0.92"
+                  />
+                </svg>
+                <span className="relative z-[1] font-display text-base font-semibold tracking-wide text-white">
+                  {design.badge}
+                </span>
+              </div>
+              <h3
+                className="font-display text-3xl font-bold leading-tight sm:text-4xl"
+                style={{ color: design.accent }}
+              >
+                {design.title}
+              </h3>
+              <p
+                className="mt-2 max-w-[20rem] font-display text-base leading-snug sm:text-lg"
+                style={{ color: design.muted }}
+              >
+                {design.blurb}
+              </p>
+            </div>
+          </div>
+        ) : (
+        <div
+          className="flex h-full w-full flex-col"
+          style={{ transformStyle: "preserve-3d" }}
+        >
+          <div
+            className="relative h-[62%] w-full overflow-visible"
+            style={{ transformStyle: "preserve-3d" }}
           >
-            {design.badge}
-          </span>
+            <CardSceneArt
+              designId={design.id}
+              accent={design.accent}
+              border={design.border}
+              gid={`${clipId}-cover`}
+            />
+            <div
+              className="pointer-events-none absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full border-2 bg-white/80 text-2xl shadow-sm sm:h-14 sm:w-14 sm:text-3xl"
+              style={{ borderColor: design.border, transform: "translateZ(48px)" }}
+              aria-hidden
+            >
+              {design.emoji}
+            </div>
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-12"
+              style={{
+                background: `linear-gradient(to top, ${design.cardBg}, transparent)`,
+              }}
+            />
+          </div>
+
+          <div
+            className={cn(
+              "relative flex h-[38%] flex-col items-center justify-center px-5 text-center",
+              "pb-6 pt-3"
+            )}
+            style={{ background: design.cardBg }}
+          >
+            <div
+              className={cn(
+                "relative mb-3 inline-flex max-w-[95%] items-center justify-center px-5",
+                "min-h-[2.1rem]"
+              )}
+            >
+              <svg
+                className="absolute inset-0 h-full w-full"
+                viewBox="0 0 200 36"
+                preserveAspectRatio="none"
+                aria-hidden
+              >
+                <defs>
+                  <linearGradient id={`rib-${clipId}`} x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor={design.border} />
+                    <stop offset="50%" stopColor={design.accent} />
+                    <stop offset="100%" stopColor={design.border} />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M8 4 H192 L184 18 L192 32 H8 L16 18 Z"
+                  fill={`url(#rib-${clipId})`}
+                  opacity="0.92"
+                />
+              </svg>
+              <span
+                className={cn(
+                  "relative z-[1] font-display font-semibold tracking-wide text-white",
+                  "text-base"
+                )}
+              >
+                {design.badge}
+              </span>
+            </div>
+
+            <h3
+              className={cn(
+                "font-display font-bold leading-tight",
+                "text-3xl sm:text-4xl"
+              )}
+              style={{ color: design.accent }}
+            >
+              {design.title}
+            </h3>
+
+            <p
+              className={cn(
+                "mt-2 max-w-[20rem] font-display leading-snug",
+                "text-base sm:text-lg"
+              )}
+              style={{ color: design.muted }}
+            >
+              {design.blurb}
+            </p>
+          </div>
         </div>
-
-        <h3
-          className={cn(
-            "font-display font-bold leading-tight",
-            "text-3xl sm:text-4xl"
-          )}
-          style={{ color: design.accent }}
-        >
-          {design.title}
-        </h3>
-
-        <p
-          className={cn(
-            "mt-2 max-w-[20rem] font-display leading-snug",
-            "text-base sm:text-lg"
-          )}
-          style={{ color: design.muted }}
-        >
-          {design.blurb}
-        </p>
-      </div>
+        )}
+      </Card3DStage>
 
     </div>
   );
@@ -417,7 +493,7 @@ export function GreetingCard({
           aria-label="Open e-card"
         >
           <div
-            className="grid grid-cols-2 gap-0 overflow-hidden rounded-[1.5rem]"
+            className="grid grid-cols-2 gap-0 overflow-visible rounded-[1.5rem]"
             style={{
               boxShadow: `0 24px 60px rgba(61,47,34,0.18)`,
               minHeight: "min(70vh, 36rem)",

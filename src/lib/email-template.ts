@@ -429,10 +429,10 @@ function cardOpenEmoji(designId: string): string {
     "snowman-cheer": "⛄",
     "gift-bow": "🎁",
     "christmas-star": "⭐",
-    "fireworks-night": "🎆",
-    "party-pals": "🥳",
-    "lantern-wishes": "🏮",
-    "disco-star": "🪩",
+    "fireworks-night": "💋",
+    "party-pals": "🥂",
+    "lantern-wishes": "🌙",
+    "disco-star": "💌",
   };
   return byId[designId] ?? "💌";
 }

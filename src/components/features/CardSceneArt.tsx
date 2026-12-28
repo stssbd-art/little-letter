@@ -2,6 +2,10 @@
 
 import { motion } from "framer-motion";
 import type { CardDesignId } from "@/lib/card-designs";
+import {
+  isRomanticNewYearDesign,
+  RomanticNewYearArt,
+} from "@/components/features/RomanticNewYearArt";
 
 type SceneProps = {
   compact?: boolean;
@@ -24,6 +28,14 @@ export function CardSceneArt({
   border: string;
   gid?: string;
 }) {
+  if (isRomanticNewYearDesign(designId)) {
+    return (
+      <div className="relative h-full w-full">
+        <RomanticNewYearArt designId={designId} />
+      </div>
+    );
+  }
+
   const props = { compact, accent, border, gid };
   switch (designId) {
     case "balloon-bash":
@@ -108,14 +120,6 @@ export function CardSceneArt({
       return <GiftBowScene {...props} />;
     case "christmas-star":
       return <ChristmasStarScene {...props} />;
-    case "fireworks-night":
-      return <FireworksNightScene {...props} />;
-    case "party-pals":
-      return <PartyPalsScene {...props} />;
-    case "lantern-wishes":
-      return <LanternWishesScene {...props} />;
-    case "disco-star":
-      return <DiscoStarScene {...props} />;
     default:
       return <HoneyScene {...props} />;
   }

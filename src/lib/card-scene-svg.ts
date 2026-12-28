@@ -347,56 +347,51 @@ export function buildCardSceneSvg(designId: CardDesignId): string {
     case "fireworks-night":
       return svg(
         g,
-        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#070b18"/><stop offset="55%" stop-color="#1a2850"/><stop offset="100%" stop-color="#c89858"/></linearGradient></defs>
+        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#160c22"/><stop offset="50%" stop-color="#4a2048"/><stop offset="100%" stop-color="#d07888"/></linearGradient></defs>
         <rect width="240" height="160" fill="url(#${g}bg)"/>
-        <circle cx="198" cy="28" r="11" fill="#fff4c8"/>
-        <circle cx="58" cy="42" r="3" fill="#fff8dc"/><line x1="58" y1="42" x2="40" y2="28" stroke="#ffd166" stroke-width="1.6"/><line x1="58" y1="42" x2="76" y2="28" stroke="#ffd166" stroke-width="1.6"/><line x1="58" y1="42" x2="58" y2="20" stroke="#ffd166" stroke-width="1.6"/>
-        <circle cx="118" cy="30" r="3" fill="#fff8dc"/><line x1="118" y1="30" x2="100" y2="16" stroke="#ff8ad4" stroke-width="1.6"/><line x1="118" y1="30" x2="136" y2="16" stroke="#ff8ad4" stroke-width="1.6"/>
-        <circle cx="168" cy="50" r="3" fill="#fff8dc"/><line x1="168" y1="50" x2="150" y2="36" stroke="#7ec8ff" stroke-width="1.6"/><line x1="168" y1="50" x2="186" y2="36" stroke="#7ec8ff" stroke-width="1.6"/>
-        <ellipse cx="120" cy="154" rx="130" ry="16" fill="#1a2030"/>
-        <path d="M50 148 L70 108 L90 148 Z" fill="#2a3854"/><rect x="64" y="128" width="10" height="10" fill="#ffd166"/>
-        <ellipse cx="108" cy="138" rx="14" ry="12" fill="#f4c8a0"/><circle cx="103" cy="136" r="1.6" fill="#2a2418"/><circle cx="113" cy="136" r="1.6" fill="#2a2418"/>
-        <path d="M100 128 L108 118 L116 128" fill="#e8b04a"/>
-        <ellipse cx="136" cy="140" rx="12" ry="11" fill="#e8b888"/><path d="M128 131 L136 122 L144 131" fill="#ff8ad4"/>`
+        <circle cx="198" cy="28" r="16" fill="#ffe7a8"/>
+        <circle cx="52" cy="36" r="2" fill="#fff8dc"/><circle cx="70" cy="22" r="1.4" fill="#ffe7a8"/><circle cx="118" cy="18" r="1.6" fill="#fff8dc"/>
+        <circle cx="48" cy="40" r="10" fill="none" stroke="#ffd0e0" stroke-width="1.4"/><circle cx="48" cy="40" r="3" fill="#fff8dc"/>
+        <circle cx="112" cy="26" r="11" fill="none" stroke="#ffe7a8" stroke-width="1.4"/><circle cx="112" cy="26" r="3" fill="#fff8dc"/>
+        <path d="M0 160 V118 H20 V104 H36 V118 H58 V96 H74 V118 H108 V108 H128 V118 H156 V92 H174 V118 H198 V106 H240 V160 Z" fill="#1a1020"/>
+        <ellipse cx="96" cy="112" rx="14" ry="16" fill="#f3c4b0"/><ellipse cx="128" cy="110" rx="15" ry="17" fill="#e8b49a"/>
+        <path d="M82 100 C86 86 108 84 112 100" fill="#3a2030"/><path d="M114 98 C120 82 146 82 150 100" fill="#2a2030"/>
+        ${heart(70, 78, 0.7, "#ff7a9a")}${heart(176, 84, 0.55, "#ffd0dc")}`
       );
     case "party-pals":
       return svg(
         g,
-        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a1850"/><stop offset="50%" stop-color="#8a4878"/><stop offset="100%" stop-color="#ffd0a0"/></linearGradient></defs>
+        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c1228"/><stop offset="50%" stop-color="#8a4060"/><stop offset="100%" stop-color="#f0c0b0"/></linearGradient></defs>
         <rect width="240" height="160" fill="url(#${g}bg)"/>
-        <circle cx="28" cy="18" r="3" fill="#ffd166"/><circle cx="74" cy="18" r="3" fill="#ff8ad4"/><circle cx="120" cy="18" r="3" fill="#7ec8ff"/><circle cx="166" cy="18" r="3" fill="#fff6df"/><circle cx="212" cy="18" r="3" fill="#7dffb3"/>
-        <ellipse cx="78" cy="118" rx="28" ry="24" fill="#f4efe8"/><ellipse cx="62" cy="78" rx="8" ry="22" fill="#f4efe8"/><ellipse cx="94" cy="78" rx="8" ry="22" fill="#f4efe8"/>
-        <circle cx="70" cy="112" r="2.4" fill="#2a2030"/><circle cx="86" cy="112" r="2.4" fill="#2a2030"/>
-        <path d="M64 96 L78 72 L92 96 Z" fill="#ffd166"/><circle cx="78" cy="70" r="3.2" fill="#ff8ad4"/>
-        <ellipse cx="164" cy="122" rx="30" ry="24" fill="#c48a58"/><circle cx="142" cy="100" r="10" fill="#c48a58"/><circle cx="186" cy="100" r="10" fill="#c48a58"/>
-        <circle cx="154" cy="116" r="2.5" fill="#2a2030"/><circle cx="174" cy="116" r="2.5" fill="#2a2030"/>
-        <path d="M148 100 L164 74 L180 100 Z" fill="#ff8ad4"/><circle cx="164" cy="72" r="3.2" fill="#ffe7a8"/>
-        <path d="M112 118 L118 128 L124 118 Z" fill="#ffe7a8"/><path d="M122 118 L128 128 L134 118 Z" fill="#fff0c8"/>`
+        <circle cx="38" cy="28" r="14" fill="#ffe7a8"/>
+        <path d="M92 42 h22 l-3 36 q0 12 -8 12 q-8 0 -8 -12 z" fill="#ffe8c0" opacity=".9" stroke="#fff4d8"/>
+        <path d="M126 42 h22 l-3 36 q0 12 -8 12 q-8 0 -8 -12 z" fill="#fff0d0" opacity=".9" stroke="#fff4d8"/>
+        <path d="M95 62 h16 v14 q0 8 -8 8 q-8 0 -8 -8 z" fill="#f0c878"/>
+        <path d="M129 62 h16 v14 q0 8 -8 8 q-8 0 -8 -8 z" fill="#f0c878"/>
+        <rect x="101" y="90" width="4" height="28" fill="#f0d8a8"/><rect x="135" y="90" width="4" height="28" fill="#f0d8a8"/>
+        <ellipse cx="103" cy="120" rx="12" ry="4" fill="#e8c888"/><ellipse cx="137" cy="120" rx="12" ry="4" fill="#e8c888"/>
+        ${heart(64, 96, 0.65, "#ff8aaa")}${heart(184, 92, 0.55, "#ffe0ea")}`
       );
     case "lantern-wishes":
       return svg(
         g,
-        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#120e24"/><stop offset="50%" stop-color="#3a2858"/><stop offset="100%" stop-color="#e8a060"/></linearGradient></defs>
+        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#100c22"/><stop offset="50%" stop-color="#3a2858"/><stop offset="100%" stop-color="#d08090"/></linearGradient></defs>
         <rect width="240" height="160" fill="url(#${g}bg)"/>
-        <circle cx="198" cy="30" r="14" fill="#fff4c8"/>
-        <rect x="32" y="36" width="20" height="26" rx="6" fill="#ffb060"/><rect x="78" y="28" width="20" height="26" rx="6" fill="#ff8a70"/>
-        <rect x="138" y="34" width="20" height="26" rx="6" fill="#ffd070"/><rect x="186" y="26" width="20" height="26" rx="6" fill="#ff9a58"/>
-        <path d="M0 128 Q60 108 120 124 T240 118 L240 160 L0 160 Z" fill="#2a2038"/>
-        <ellipse cx="118" cy="132" rx="16" ry="12" fill="#e09050"/>
-        <path d="M104 124 L98 108 L112 120 Z" fill="#e09050"/><path d="M132 124 L140 108 L126 120 Z" fill="#e09050"/>
-        <circle cx="112" cy="130" r="1.8" fill="#2a2018"/><circle cx="124" cy="130" r="1.8" fill="#2a2018"/>`
+        <circle cx="120" cy="40" r="22" fill="#ffe7a8"/>
+        <path d="M0 160 V112 C48 92 90 124 140 104 C180 90 210 118 240 108 V160 Z" fill="#1c1028"/>
+        <ellipse cx="96" cy="112" rx="8" ry="10" fill="#140c1c"/><ellipse cx="122" cy="110" rx="9" ry="11" fill="#140c1c"/>
+        ${heart(120, 78, 1.05, "#ff6f96")}${heart(58, 74, 0.6, "#ffd0de")}${heart(186, 78, 0.55, "#ff9ab6")}`
       );
     case "disco-star":
       return svg(
         g,
-        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#140c24"/><stop offset="55%" stop-color="#3a2060"/><stop offset="100%" stop-color="#f0a0c8"/></linearGradient></defs>
+        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#241220"/><stop offset="50%" stop-color="#6a3050"/><stop offset="100%" stop-color="#f0b8a8"/></linearGradient></defs>
         <rect width="240" height="160" fill="url(#${g}bg)"/>
-        <line x1="120" y1="0" x2="120" y2="28" stroke="#d0d8e8" stroke-width="1.4"/>
-        <circle cx="120" cy="46" r="18" fill="#d8e8ff"/><circle cx="114" cy="40" r="3" fill="#fff"/>
-        <polygon points="120,78 128,100 152,100 133,114 140,136 120,122 100,136 107,114 88,100 112,100" fill="#ffe7a8"/>
-        <circle cx="112" cy="108" r="2" fill="#2a2030"/><circle cx="128" cy="108" r="2" fill="#2a2030"/>
-        <path d="M114 116 Q120 121 126 116" fill="none" stroke="#c07060" stroke-width="1.4"/>
-        <circle cx="40" cy="70" r="2.2" fill="#ff8ad4"/><circle cx="200" cy="96" r="2.2" fill="#c080ff"/><circle cx="50" cy="110" r="2.2" fill="#7dffb3"/>`
+        <circle cx="46" cy="28" r="9" fill="none" stroke="#ffe7a8" stroke-width="1.3"/><circle cx="196" cy="24" r="8" fill="none" stroke="#ffb0c8" stroke-width="1.3"/>
+        <rect x="68" y="50" width="104" height="70" rx="6" fill="#fff6ea"/>
+        <path d="M68 50 L120 92 L172 50" fill="#f0c8b0"/>
+        <circle cx="120" cy="88" r="12" fill="#c04058"/>
+        ${heart(120, 80, 0.42, "#ff8aaa")}${heart(46, 112, 0.5, "#ff7a9a")}${heart(198, 108, 0.45, "#ffe4ec")}`
       );
     default:
       return buildCardSceneSvg("honey-classic");

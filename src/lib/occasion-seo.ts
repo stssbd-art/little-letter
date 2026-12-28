@@ -453,7 +453,7 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
     label: "New Year",
     title: "Send a New Year Card & Letter Online",
     metaDescription:
-      "Send a cute animated New Year card or letter by email. Fireworks, lanterns, party pals, and sparkly stationery — letters are free.",
+      "Send a romantic animated New Year card or letter by email. Midnight kisses, champagne hearts, moonlit promises, and sparkly stationery — letters are free.",
     keywords: [
       "new year card",
       "happy new year e-card",
@@ -463,9 +463,9 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
       "online new year letter",
     ],
     h1: "Send a New Year card & wish",
-    tagline: "Fireworks, lanterns, and a little sparkle for the year ahead.",
+    tagline: "A romantic midnight card — kisses, champagne, and a little sparkle.",
     intro:
-      "Send a Happy New Year message by email with an animated card or a gold-confetti letter.",
+      "Send a Happy New Year message by email with a romantic 3D card or a gold-confetti letter.",
     body: [
       "Write it yourself or let Little Letter help. Keep it silly, soft, or somewhere in between.",
     ],
