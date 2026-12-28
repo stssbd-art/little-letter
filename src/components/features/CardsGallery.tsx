@@ -14,13 +14,17 @@ type Filter = Occasion | "all";
 
 export function CardsGallery() {
   const { play } = useSound();
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<Filter>("new-year");
 
   const designs = useMemo(() => designsForOccasion(filter), [filter]);
 
+  const newYear = OCCASIONS.find((o) => o.value === "new-year");
   const filters: { value: Filter; label: string; emoji: string }[] = [
+    ...(newYear
+      ? [{ value: newYear.value, label: newYear.label, emoji: newYear.emoji }]
+      : []),
     { value: "all", label: "All cards", emoji: "✨" },
-    ...OCCASIONS.map((o) => ({
+    ...OCCASIONS.filter((o) => o.value !== "new-year").map((o) => ({
       value: o.value,
       label: o.label,
       emoji: o.emoji,

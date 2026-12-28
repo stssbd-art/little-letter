@@ -20,14 +20,14 @@ const defaultForm: LetterFormData = {
   senderName: "",
   senderEmail: "",
   relationship: "friend",
-  occasion: "friendship",
+  occasion: "new-year",
   style: "cute",
   customNote: "",
   writeMode: "ai",
   ownSubject: "",
   ownMessage: "",
   cardDesign: undefined,
-  stationery: "classic-honey",
+  stationery: "newyear-confetti",
 };
 
 interface LetterContextValue {
