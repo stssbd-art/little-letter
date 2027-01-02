@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PixelWindow } from "@/components/ui/PixelWindow";
 import { CardsGallery } from "@/components/features/CardsGallery";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SITE_URL } from "@/lib/constants";
 import { CARD_DESIGNS } from "@/lib/card-designs";
 import { CARD_PRICE_LABEL } from "@/lib/usage-labels";
+import {
+  featuredOccasion,
+  featuredOccasionHref,
+  featuredOccasionLabel,
+} from "@/lib/occasion-season";
 
 export const metadata: Metadata = {
   title: "Send a Digital Greeting Card Online",
   description:
-    `Browse animated digital greeting cards for New Year, birthdays, love, thank you, weddings, and more — pick a design, personalise, and email it. First card free, then ${CARD_PRICE_LABEL}.`,
+    `Browse illustrated e-cards for Valentine's Day, birthdays, thank you, Mother's Day and more. Pick a design, personalise, and email it. First card free, then ${CARD_PRICE_LABEL}.`,
   keywords: [
     "send a card online",
     "digital greeting card",
@@ -54,7 +60,15 @@ const jsonLd = {
   numberOfItems: CARD_DESIGNS.length,
 };
 
-export default function CardsPage() {
+export default async function CardsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ occasion?: string }>;
+}) {
+  const { occasion } = await searchParams;
+  const featured = featuredOccasion();
+  const featuredLabel = featuredOccasionLabel(featured);
+
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <script
@@ -71,9 +85,38 @@ export default function CardsPage() {
         <p className="mb-5 font-display text-base leading-relaxed text-[var(--ll-ink)]">
           Each card has its own illustrated cover — balloons, rose gardens,
           starlit nights, and more. Tap one to open it, personalise the inside,
-          and send by email.
+          and send by email. {featuredLabel} designs are featured first right
+          now.{" "}
+          <Link
+            href={featuredOccasionHref(featured)}
+            className="text-[var(--ll-pink-deep)] underline underline-offset-4"
+          >
+            Read {featuredLabel} ideas
+          </Link>
+          .
         </p>
-        <CardsGallery />
+        <CardsGallery initialOccasion={occasion} />
+        <nav className="mt-8 border-t border-[var(--ll-lavender)] pt-5" aria-label="All e-card designs">
+          <h2 className="font-display text-lg text-[var(--ll-ink)]">
+            Every illustrated e-card
+          </h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {CARD_DESIGNS.map((design) => (
+              <li key={design.id}>
+                <Link
+                  href={`/cards/${design.id}`}
+                  className="text-sm text-[var(--ll-pink-deep)] underline-offset-2 hover:underline"
+                >
+                  {design.title}
+                </Link>
+                <span className="text-sm text-[var(--ll-muted)]">
+                  {" "}
+                  — {design.blurb}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </PixelWindow>
     </div>
   );

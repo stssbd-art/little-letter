@@ -393,6 +393,82 @@ export function buildCardSceneSvg(designId: CardDesignId): string {
         <circle cx="120" cy="88" r="12" fill="#c04058"/>
         ${heart(120, 80, 0.42, "#ff8aaa")}${heart(46, 112, 0.5, "#ff7a9a")}${heart(198, 108, 0.45, "#ffe4ec")}`
       );
+    case "valentine-rose-letter":
+      return svg(
+        g,
+        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a1830"/><stop offset="55%" stop-color="#a04060"/><stop offset="100%" stop-color="#f0b0b8"/></linearGradient></defs>
+        <rect width="240" height="160" fill="url(#${g}bg)"/>
+        <rect x="62" y="58" width="116" height="74" rx="8" fill="#fff6f4" stroke="#c05070" stroke-width="3"/>
+        <path d="M62 66 L120 104 L178 66" fill="none" stroke="#c05070" stroke-width="3"/>
+        ${heart(120, 28, 1.05, "#ff7a9a")}
+        ${rose(48, 92, "#e07090", "#c05070")}${rose(192, 92, "#c05070", "#a03050")}`
+      );
+    case "valentine-pun-hearts":
+      return svg(
+        g,
+        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe4ec"/><stop offset="100%" stop-color="#ffd6e8"/></linearGradient></defs>
+        <rect width="240" height="160" fill="url(#${g}bg)"/>
+        ${heart(78, 52, 1.35, "#ff6b8a")}${heart(158, 58, 1.2, "#e07a9a")}
+        <circle cx="70" cy="62" r="3" fill="#3d2030"/><circle cx="86" cy="62" r="3" fill="#3d2030"/>
+        <path d="M72 74 Q78 80 84 74" fill="none" stroke="#3d2030" stroke-width="2"/>
+        <circle cx="150" cy="68" r="3" fill="#3d2030"/><circle cx="166" cy="68" r="3" fill="#3d2030"/>
+        <path d="M152 80 Q158 86 164 80" fill="none" stroke="#3d2030" stroke-width="2"/>
+        <text x="120" y="138" text-anchor="middle" font-size="12" fill="#c04070" font-family="Georgia, serif">otterly yours</text>`
+      );
+    case "valentine-long-distance":
+      return svg(
+        g,
+        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a2848"/><stop offset="55%" stop-color="#3a5080"/><stop offset="100%" stop-color="#f0b8c8"/></linearGradient></defs>
+        <rect width="240" height="160" fill="url(#${g}bg)"/>
+        <circle cx="196" cy="32" r="14" fill="#ffe7a8"/>
+        ${heart(52, 88, 1.05, "#ff8fab")}${heart(188, 92, 1.05, "#ff7a9a")}
+        <path d="M78 96 C110 70 130 70 162 96" fill="none" stroke="#ffe0ea" stroke-width="2" stroke-dasharray="5 4"/>
+        <polygon points="118,62 148,74 118,80" fill="#fff6f4" stroke="#c05070" stroke-width="1.5"/>
+        <text x="120" y="140" text-anchor="middle" font-size="11" fill="#fff6f4" font-family="Georgia, serif">same sky</text>`
+      );
+    case "valentine-galentine":
+      return svg(
+        g,
+        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe0f0"/><stop offset="50%" stop-color="#fff6df"/><stop offset="100%" stop-color="#e8f0d4"/></linearGradient></defs>
+        <rect width="240" height="160" fill="url(#${g}bg)"/>
+        ${heart(70, 48, 1, "#ff8fab")}${heart(120, 40, 1.15, "#e07a9a")}${heart(170, 48, 1, "#f0a0b8")}
+        <ellipse cx="120" cy="118" rx="46" ry="16" fill="#fff8ee" stroke="#d2a35a" stroke-width="2"/>
+        <rect x="86" y="96" width="68" height="22" rx="6" fill="#ffd6e8" stroke="#d9899a" stroke-width="2"/>
+        <text x="120" y="148" text-anchor="middle" font-size="11" fill="#a34d62" font-family="Georgia, serif">galentine gang</text>`
+      );
+    case "valentine-secret":
+      return svg(
+        g,
+        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a1838"/><stop offset="55%" stop-color="#6a3060"/><stop offset="100%" stop-color="#f0c0c8"/></linearGradient></defs>
+        <rect width="240" height="160" fill="url(#${g}bg)"/>
+        <rect x="64" y="52" width="112" height="74" rx="8" fill="#fff8f6" stroke="#a06080" stroke-width="3"/>
+        <path d="M64 60 L120 98 L176 60" fill="none" stroke="#a06080" stroke-width="3"/>
+        ${heart(120, 78, 0.7, "#c05070")}
+        <text x="120" y="42" text-anchor="middle" font-size="22" fill="#ffe0ea">?</text>
+        <text x="120" y="146" text-anchor="middle" font-size="11" fill="#fff6f4" font-family="Georgia, serif">guess who</text>`
+      );
+    case "mum-tea-and-cake":
+      return svg(
+        g,
+        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff0e4"/><stop offset="100%" stop-color="#f5f7ec"/></linearGradient></defs>
+        <rect width="240" height="160" fill="url(#${g}bg)"/>
+        <ellipse cx="88" cy="108" rx="34" ry="10" fill="#e8d4b0"/>
+        <path d="M62 78 h44 v28 q0 16 -22 16 q-22 0 -22 -16 z" fill="#fffaf6" stroke="#d2a35a" stroke-width="2"/>
+        <path d="M106 86 q16 4 10 18" fill="none" stroke="#d2a35a" stroke-width="3"/>
+        <rect x="138" y="86" width="52" height="28" rx="4" fill="#ffe4ec" stroke="#d9899a" stroke-width="2"/>
+        <path d="M138 94 h52" stroke="#fff" stroke-width="3"/>
+        ${tulip(48, "#ff8fab", "#d9899a")}${tulip(200, "#f472b6", "#d9899a")}
+        <text x="120" y="148" text-anchor="middle" font-size="11" fill="#8b5a6a" font-family="Georgia, serif">for mum</text>`
+      );
+    case "mum-spring-bouquet":
+      return svg(
+        g,
+        `<defs><linearGradient id="${g}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe4ec"/><stop offset="100%" stop-color="#e8f0d4"/></linearGradient></defs>
+        <rect width="240" height="160" fill="url(#${g}bg)"/><ellipse cx="120" cy="150" rx="100" ry="16" fill="#c5d4a0" opacity=".75"/>
+        ${tulip(70, "#ff8fab", "#d9899a")}${tulip(100, "#f472b6", "#d9899a")}${tulip(130, "#ffb4c8", "#d9899a")}${tulip(160, "#e07a9a", "#d9899a")}
+        <path d="M88 118 Q120 138 152 118" fill="#fff8f2" stroke="#d2a35a" stroke-width="2"/>
+        <text x="120" y="40" text-anchor="middle" font-size="12" fill="#8b5a6a" font-family="Georgia, serif">spring for mum</text>`
+      );
     default:
       return buildCardSceneSvg("honey-classic");
   }

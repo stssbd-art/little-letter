@@ -136,6 +136,9 @@ export function OccasionLanding({ occasion }: Props) {
             {occasion.emoji} Create this {occasion.label.toLowerCase()} letter
           </PixelButton>
         </Link>
+        <Link href={`/cards?occasion=${occasion.slug}`}>
+          <PixelButton variant="secondary">Browse matching e-cards</PixelButton>
+        </Link>
         <Link href="/occasions">
           <PixelButton variant="ghost">All occasions</PixelButton>
         </Link>

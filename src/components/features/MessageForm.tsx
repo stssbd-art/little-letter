@@ -45,9 +45,19 @@ export function MessageForm() {
 
   useEffect(() => {
     const fromUrl = searchParams.get("occasion");
+    const toName = searchParams.get("to")?.trim();
+    const fromName = searchParams.get("from")?.trim();
+    const patch: {
+      occasion?: typeof form.occasion;
+      recipientName?: string;
+      senderName?: string;
+    } = {};
     if (fromUrl && isOccasionSlug(fromUrl) && form.occasion !== fromUrl) {
-      setForm({ occasion: fromUrl });
+      patch.occasion = fromUrl;
     }
+    if (toName) patch.recipientName = toName;
+    if (fromName) patch.senderName = fromName;
+    if (Object.keys(patch).length) setForm(patch);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- prefill once from landing page link
   }, [searchParams]);
 

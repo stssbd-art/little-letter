@@ -17,18 +17,20 @@ import type { Relationship } from "@/types";
 
 type Props = {
   designId: CardDesignId;
+  initialTo?: string;
+  initialFrom?: string;
 };
 
-export function CardComposeForm({ designId }: Props) {
+export function CardComposeForm({ designId, initialTo, initialFrom }: Props) {
   const design = getCardDesign(designId);
   const occasionMeta = OCCASIONS.find((o) => o.value === design.occasion);
   const router = useRouter();
   const { setForm, setLetter } = useLetter();
   const { play } = useSound();
 
-  const [recipientName, setRecipientName] = useState("");
+  const [recipientName, setRecipientName] = useState(initialTo ?? "");
   const [recipientEmail, setRecipientEmail] = useState("");
-  const [senderName, setSenderName] = useState("");
+  const [senderName, setSenderName] = useState(initialFrom ?? "");
   const [senderEmail, setSenderEmail] = useState("");
   const [relationship, setRelationship] = useState<Relationship>("friend");
   const [subject, setSubject] = useState("");

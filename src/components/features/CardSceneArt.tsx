@@ -120,6 +120,20 @@ export function CardSceneArt({
       return <GiftBowScene {...props} />;
     case "christmas-star":
       return <ChristmasStarScene {...props} />;
+    case "valentine-rose-letter":
+      return <ValentineRoseLetterScene {...props} />;
+    case "valentine-pun-hearts":
+      return <ValentinePunHeartsScene {...props} />;
+    case "valentine-long-distance":
+      return <ValentineLongDistanceScene {...props} />;
+    case "valentine-galentine":
+      return <ValentineGalentineScene {...props} />;
+    case "valentine-secret":
+      return <ValentineSecretScene {...props} />;
+    case "mum-tea-and-cake":
+      return <MumTeaScene {...props} />;
+    case "mum-spring-bouquet":
+      return <MumBouquetScene {...props} />;
     default:
       return <HoneyScene {...props} />;
   }
@@ -3017,6 +3031,273 @@ function DiscoStarScene({ gid }: SceneProps) {
         <ellipse cx="132" cy="114" rx="3.2" ry="2" fill="#f0a0b0" opacity="0.7" />
       </motion.g>
       <ellipse cx="120" cy="154" rx="110" ry="12" fill="#f0b0d0" opacity="0.45" />
+    </svg>
+  );
+}
+
+function HeartPath({
+  x,
+  y,
+  s = 1,
+  fill,
+}: {
+  x: number;
+  y: number;
+  s?: number;
+  fill: string;
+}) {
+  return (
+    <path
+      d={`M ${x} ${y + 8 * s}
+        C ${x} ${y - 4 * s}, ${x - 16 * s} ${y - 4 * s}, ${x - 16 * s} ${y + 6 * s}
+        C ${x - 16 * s} ${y + 18 * s}, ${x} ${y + 28 * s}, ${x} ${y + 28 * s}
+        C ${x} ${y + 28 * s}, ${x + 16 * s} ${y + 18 * s}, ${x + 16 * s} ${y + 6 * s}
+        C ${x + 16 * s} ${y - 4 * s}, ${x} ${y - 4 * s}, ${x} ${y + 8 * s} Z`}
+      fill={fill}
+    />
+  );
+}
+
+function ValentineRoseLetterScene({ accent, gid }: SceneProps) {
+  return (
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+      <defs>
+        <linearGradient id={`${gid}-vrl`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#4a1830" />
+          <stop offset="55%" stopColor="#a04060" />
+          <stop offset="100%" stopColor="#f0b0b8" />
+        </linearGradient>
+      </defs>
+      <rect width="240" height="160" fill={`url(#${gid}-vrl)`} />
+      <motion.g
+        animate={{ y: [0, -4, 0] }}
+        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <rect x="62" y="58" width="116" height="74" rx="8" fill="#fff6f4" stroke={accent} strokeWidth="3" />
+        <path d="M62 66 L120 104 L178 66" fill="none" stroke={accent} strokeWidth="3" />
+      </motion.g>
+      <motion.g
+        animate={{ scale: [1, 1.08, 1] }}
+        transition={{ duration: 2.2, repeat: Infinity }}
+        style={{ transformOrigin: "120px 42px" }}
+      >
+        <HeartPath x={120} y={28} s={1.05} fill="#ff7a9a" />
+      </motion.g>
+      {[48, 192].map((x, i) => (
+        <motion.g
+          key={x}
+          animate={{ rotate: [i ? -5 : 5, i ? 5 : -5, i ? -5 : 5] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: `${x}px 140px` }}
+        >
+          <line x1={x} y1={140} x2={x} y2={100} stroke="#6f8a45" strokeWidth="3" />
+          <circle cx={x} cy={92} r="12" fill={i ? "#c05070" : "#e07090"} />
+          <circle cx={x - 4} cy={89} r="5" fill="#fff" opacity="0.25" />
+        </motion.g>
+      ))}
+    </svg>
+  );
+}
+
+function ValentinePunHeartsScene({ gid }: SceneProps) {
+  return (
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+      <defs>
+        <linearGradient id={`${gid}-vph`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ffe4ec" />
+          <stop offset="100%" stopColor="#ffd6e8" />
+        </linearGradient>
+      </defs>
+      <rect width="240" height="160" fill={`url(#${gid}-vph)`} />
+      <motion.g animate={{ y: [0, -6, 0] }} transition={{ duration: 2.4, repeat: Infinity }}>
+        <HeartPath x={78} y={52} s={1.35} fill="#ff6b8a" />
+        <circle cx="70" cy="62" r="3" fill="#3d2030" />
+        <circle cx="86" cy="62" r="3" fill="#3d2030" />
+        <path d="M72 74 Q78 80 84 74" fill="none" stroke="#3d2030" strokeWidth="2" />
+      </motion.g>
+      <motion.g animate={{ y: [0, -5, 0] }} transition={{ duration: 2.6, repeat: Infinity, delay: 0.2 }}>
+        <HeartPath x={158} y={58} s={1.2} fill="#e07a9a" />
+        <circle cx="150" cy="68" r="3" fill="#3d2030" />
+        <circle cx="166" cy="68" r="3" fill="#3d2030" />
+        <path d="M152 80 Q158 86 164 80" fill="none" stroke="#3d2030" strokeWidth="2" />
+      </motion.g>
+      <text x="120" y="138" textAnchor="middle" fontSize="12" fill="#c04070" fontFamily="Georgia, serif">
+        otterly yours
+      </text>
+    </svg>
+  );
+}
+
+function ValentineLongDistanceScene({ gid }: SceneProps) {
+  return (
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+      <defs>
+        <linearGradient id={`${gid}-vld`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1a2848" />
+          <stop offset="55%" stopColor="#3a5080" />
+          <stop offset="100%" stopColor="#f0b8c8" />
+        </linearGradient>
+      </defs>
+      <rect width="240" height="160" fill={`url(#${gid}-vld)`} />
+      <circle cx="196" cy="32" r="14" fill="#ffe7a8" />
+      <HeartPath x={52} y={88} s={1.05} fill="#ff8fab" />
+      <HeartPath x={188} y={92} s={1.05} fill="#ff7a9a" />
+      <path d="M78 96 C110 70 130 70 162 96" fill="none" stroke="#ffe0ea" strokeWidth="2" strokeDasharray="5 4" />
+      <motion.g
+        animate={{ x: [0, 18, 0], y: [0, -8, 0] }}
+        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <polygon points="118,62 148,74 118,80" fill="#fff6f4" stroke="#c05070" strokeWidth="1.5" />
+      </motion.g>
+      <text x="120" y="140" textAnchor="middle" fontSize="11" fill="#fff6f4" fontFamily="Georgia, serif">
+        same sky
+      </text>
+    </svg>
+  );
+}
+
+function ValentineGalentineScene({ gid }: SceneProps) {
+  return (
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+      <defs>
+        <linearGradient id={`${gid}-vg`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ffe0f0" />
+          <stop offset="50%" stopColor="#fff6df" />
+          <stop offset="100%" stopColor="#e8f0d4" />
+        </linearGradient>
+      </defs>
+      <rect width="240" height="160" fill={`url(#${gid}-vg)`} />
+      {[
+        [70, 48, 1, "#ff8fab"],
+        [120, 40, 1.15, "#e07a9a"],
+        [170, 48, 1, "#f0a0b8"],
+      ].map(([x, y, s, fill], i) => (
+        <motion.g
+          key={String(x)}
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 2.3, repeat: Infinity, delay: i * 0.15 }}
+        >
+          <HeartPath x={x as number} y={y as number} s={s as number} fill={fill as string} />
+        </motion.g>
+      ))}
+      <ellipse cx="120" cy="118" rx="46" ry="16" fill="#fff8ee" stroke="#d2a35a" strokeWidth="2" />
+      <rect x="86" y="96" width="68" height="22" rx="6" fill="#ffd6e8" stroke="#d9899a" strokeWidth="2" />
+      <text x="120" y="148" textAnchor="middle" fontSize="11" fill="#a34d62" fontFamily="Georgia, serif">
+        galentine gang
+      </text>
+    </svg>
+  );
+}
+
+function ValentineSecretScene({ accent, gid }: SceneProps) {
+  return (
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+      <defs>
+        <linearGradient id={`${gid}-vs`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#2a1838" />
+          <stop offset="55%" stopColor="#6a3060" />
+          <stop offset="100%" stopColor="#f0c0c8" />
+        </linearGradient>
+      </defs>
+      <rect width="240" height="160" fill={`url(#${gid}-vs)`} />
+      <motion.g
+        animate={{ rotate: [-2, 2, -2] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "120px 88px" }}
+      >
+        <rect x="64" y="52" width="112" height="74" rx="8" fill="#fff8f6" stroke={accent} strokeWidth="3" />
+        <path d="M64 60 L120 98 L176 60" fill="none" stroke={accent} strokeWidth="3" />
+        <HeartPath x={120} y={78} s={0.7} fill="#c05070" />
+      </motion.g>
+      <motion.text
+        x="120"
+        y="42"
+        textAnchor="middle"
+        fontSize="22"
+        fill="#ffe0ea"
+        animate={{ opacity: [0.45, 1, 0.45] }}
+        transition={{ duration: 2, repeat: Infinity }}
+      >
+        ?
+      </motion.text>
+      <text x="120" y="146" textAnchor="middle" fontSize="11" fill="#fff6f4" fontFamily="Georgia, serif">
+        guess who
+      </text>
+    </svg>
+  );
+}
+
+function MumTeaScene({ gid }: SceneProps) {
+  return (
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+      <defs>
+        <linearGradient id={`${gid}-mt`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#fff0e4" />
+          <stop offset="100%" stopColor="#f5f7ec" />
+        </linearGradient>
+      </defs>
+      <rect width="240" height="160" fill={`url(#${gid}-mt)`} />
+      <ellipse cx="88" cy="108" rx="34" ry="10" fill="#e8d4b0" />
+      <path d="M62 78 h44 v28 q0 16 -22 16 q-22 0 -22 -16 z" fill="#fffaf6" stroke="#d2a35a" strokeWidth="2" />
+      <path d="M106 86 q16 4 10 18" fill="none" stroke="#d2a35a" strokeWidth="3" />
+      <motion.path
+        d="M78 70 Q82 58 78 50"
+        fill="none"
+        stroke="#c4a574"
+        strokeWidth="2"
+        animate={{ opacity: [0.2, 0.8, 0.2], y: [0, -4, 0] }}
+        transition={{ duration: 2.4, repeat: Infinity }}
+      />
+      <rect x="138" y="86" width="52" height="28" rx="4" fill="#ffe4ec" stroke="#d9899a" strokeWidth="2" />
+      <path d="M138 94 h52" stroke="#fff" strokeWidth="3" />
+      {[48, 200].map((x, i) => (
+        <g key={x}>
+          <line x1={x} y1={145} x2={x} y2={90} stroke="#6f8a45" strokeWidth="3" />
+          <path
+            d={`M${x} 55 Q${x - 16} 75 ${x - 10} 90 Q${x} 82 ${x + 10} 90 Q${x + 16} 75 ${x} 55 Z`}
+            fill={i ? "#f472b6" : "#ff8fab"}
+          />
+        </g>
+      ))}
+      <text x="120" y="148" textAnchor="middle" fontSize="11" fill="#8b5a6a" fontFamily="Georgia, serif">
+        for mum
+      </text>
+    </svg>
+  );
+}
+
+function MumBouquetScene({ gid }: SceneProps) {
+  return (
+    <svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+      <defs>
+        <linearGradient id={`${gid}-mb`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ffe4ec" />
+          <stop offset="100%" stopColor="#e8f0d4" />
+        </linearGradient>
+      </defs>
+      <rect width="240" height="160" fill={`url(#${gid}-mb)`} />
+      <ellipse cx="120" cy="150" rx="100" ry="16" fill="#c5d4a0" opacity="0.75" />
+      {[70, 100, 130, 160].map((x, i) => {
+        const colors = ["#ff8fab", "#f472b6", "#ffb4c8", "#e07a9a"];
+        return (
+          <motion.g
+            key={x}
+            animate={{ rotate: [i % 2 ? -4 : 4, i % 2 ? 4 : -4, i % 2 ? -4 : 4] }}
+            transition={{ duration: 2.8 + i * 0.15, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformOrigin: `${x}px 145px` }}
+          >
+            <line x1={x} y1={145} x2={x} y2={90} stroke="#6f8a45" strokeWidth="3" />
+            <path
+              d={`M${x} 55 Q${x - 16} 75 ${x - 10} 90 Q${x} 82 ${x + 10} 90 Q${x + 16} 75 ${x} 55 Z`}
+              fill={colors[i]}
+            />
+          </motion.g>
+        );
+      })}
+      <path d="M88 118 Q120 138 152 118" fill="#fff8f2" stroke="#d2a35a" strokeWidth="2" />
+      <text x="120" y="40" textAnchor="middle" fontSize="12" fill="#8b5a6a" fontFamily="Georgia, serif">
+        spring for mum
+      </text>
     </svg>
   );
 }

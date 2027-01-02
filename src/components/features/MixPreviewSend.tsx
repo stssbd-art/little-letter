@@ -16,7 +16,8 @@ import {
   type MixtapeDraft,
 } from "@/lib/mixtape-draft";
 import { clearVoiceBlob, loadVoicePayloadSafe } from "@/lib/voice-note-client";
-import type { MixShare } from "@/lib/mixtape-link";
+import { buildMixPlayUrl, type MixShare } from "@/lib/mixtape-link";
+import { saveLastShare } from "@/lib/last-share";
 import type { MixtapePayload } from "@/types";
 import { MIX_ONE_SONG_LABEL } from "@/lib/usage-labels";
 import { getCheckoutUrl, prefetchCheckout } from "@/lib/checkout-client";
@@ -210,6 +211,12 @@ export function MixPreviewSend({ mix, mixPath }: Props) {
         colors: ["#f6d58a", "#8b5e34", "#3d2f22", "#cbb892", "#e8b86d"],
       });
       play("success");
+      saveLastShare({
+        kind: "mixtape",
+        url: buildMixPlayUrl(mix),
+        title: "A mixtape for you",
+        text: `${mix.from} made ${mix.to} a mixtape`,
+      });
       await clearVoiceBlob("mixtape");
       clearMixtapeDraft();
       router.push("/success?kind=mixtape");

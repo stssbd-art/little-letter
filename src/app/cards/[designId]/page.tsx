@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { promises as fs } from "fs";
 import path from "path";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CardComposeForm } from "@/components/features/CardComposeForm";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -14,6 +15,7 @@ import { CARD_PRICE_LABEL } from "@/lib/usage-labels";
 
 type Props = {
   params: Promise<{ designId: string }>;
+  searchParams: Promise<{ to?: string; from?: string }>;
 };
 
 export function generateStaticParams() {
@@ -73,8 +75,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function CardDesignPage({ params }: Props) {
+export default async function CardDesignPage({ params, searchParams }: Props) {
   const { designId } = await params;
+  const query = await searchParams;
   if (!isCardDesignId(designId)) notFound();
   const design = getCardDesign(designId);
   const imageUrl = await cardCoverImageUrl(design.id);
@@ -108,10 +111,41 @@ export default async function CardDesignPage({ params }: Props) {
       />
       <div className="mx-auto max-w-6xl space-y-6">
         <PageHeader title={`${design.emoji} ${design.title}`}>
-          {design.blurb} Personalise this digital card and send it by email —
+          {design.blurb}. Personalise this digital card and send it by email —
           first card free, then {CARD_PRICE_LABEL}.
         </PageHeader>
-        <CardComposeForm designId={design.id} />
+        <CardComposeForm
+          designId={design.id}
+          initialTo={query.to?.trim()}
+          initialFrom={query.from?.trim()}
+        />
+        <nav aria-label="More e-cards">
+          <h2 className="font-display text-lg text-[var(--ll-ink)]">
+            More cards you can send
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {CARD_DESIGNS.filter((item) => item.id !== design.id)
+              .slice(0, 8)
+              .map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={`/cards/${item.id}`}
+                    className="inline-flex rounded-full border border-[var(--ll-lavender)] bg-white/70 px-3 py-1 text-sm text-[var(--ll-ink)] hover:border-[var(--ll-pink-deep)] dark:bg-white/10"
+                  >
+                    {item.emoji} {item.title}
+                  </Link>
+                </li>
+              ))}
+            <li>
+              <Link
+                href="/cards"
+                className="inline-flex rounded-full border border-dashed border-[var(--ll-lavender)] px-3 py-1 text-sm text-[var(--ll-muted)]"
+              >
+                All cards
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </div>
     </>
   );

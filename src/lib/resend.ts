@@ -14,6 +14,10 @@ import type { VoiceNotePayload } from "@/lib/voice-note";
 import { voiceNoteToAttachment } from "@/lib/voice-note";
 import type { InlineImageAttachment } from "@/lib/card-cover";
 import { buildCardOpenUrl, cardShareFromLetter } from "@/lib/card-link";
+import {
+  buildLetterOpenUrl,
+  letterShareFromGenerated,
+} from "@/lib/letter-link";
 import { isValidEmailAddress, normalizeEmail } from "@/lib/sender-usage";
 
 type SendResult = {
@@ -345,7 +349,12 @@ export async function sendLetterEmail(
 ): Promise<SendResult> {
   const hasVoice = Boolean(voiceNote);
   const share = cardShareFromLetter(letter);
-  const openUrl = share ? buildCardOpenUrl(share) : undefined;
+  const letterShare = letterShareFromGenerated(letter);
+  const openUrl = share
+    ? buildCardOpenUrl(share)
+    : letterShare
+      ? buildLetterOpenUrl(letterShare)
+      : undefined;
 
   const prepared: GeneratedLetter = {
     ...letter,

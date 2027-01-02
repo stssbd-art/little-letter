@@ -6,6 +6,7 @@ import { GreetingCard } from "@/components/features/GreetingCard";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelWindow } from "@/components/ui/PixelWindow";
 import { ShareBar } from "@/components/features/ShareBar";
+import { SendBackBar } from "@/components/features/SendBackBar";
 import { OCCASIONS, SITE_URL } from "@/lib/constants";
 import { getCardDesign, type CardDesignId } from "@/lib/card-designs";
 import type { CardShare } from "@/lib/card-link";
@@ -50,15 +51,21 @@ export function OpenCardView({ card, code }: Props) {
       <PixelWindow title="share_this_card.lnk" icon="📣" liftOnHover={false}>
         <ShareBar
           url={shareUrl}
-          title={`${card.subject} · Little Letter card`}
+          title="A digital card for you"
           text={`${card.from} sent ${card.to} a digital card`}
+          prominent
         />
       </PixelWindow>
 
+      <SendBackBar
+        kind="card"
+        fromName={card.from}
+        toName={card.to}
+        occasion={card.occasion}
+        designId={card.designId}
+      />
+
       <div className="flex flex-wrap justify-center gap-3">
-        <Link href="/cards">
-          <PixelButton>🎴 Send a card back</PixelButton>
-        </Link>
         <Link href="/">
           <PixelButton variant="ghost">Home</PixelButton>
         </Link>
