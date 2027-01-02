@@ -28,6 +28,7 @@ type ShareBarProps = {
   text?: string;
   className?: string;
   compact?: boolean;
+  prominent?: boolean;
 };
 
 function Icon({
@@ -220,6 +221,7 @@ export function ShareBar({
   text = SITE_TAGLINE,
   className,
   compact = false,
+  prominent = false,
 }: ShareBarProps) {
   const [pageUrl, setPageUrl] = useState(url || SITE_URL);
   const [copied, setCopied] = useState(false);
@@ -278,20 +280,33 @@ export function ShareBar({
   );
 
   const buttonClass = cn(
-    "inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[var(--ll-lavender)]",
+    "inline-flex items-center justify-center rounded-lg border-2 border-[var(--ll-lavender)]",
     "bg-[#fffbf2]/90 text-[var(--ll-ink)]",
     "shadow-[2px_2px_0_var(--ll-lavender-shadow)] transition hover:-translate-y-0.5",
     "hover:border-[var(--ll-pink-deep)] hover:text-[var(--ll-pink-deep)]",
-    "dark:bg-white/10 dark:text-[#f5ecd9]"
+    "dark:bg-white/10 dark:text-[#f5ecd9]",
+    prominent
+      ? "h-11 min-w-11 gap-2 px-3 text-sm font-display"
+      : "h-9 w-9"
   );
+
+  const visible = prominent
+    ? targets.filter((target) =>
+        ["native", "whatsapp", "copy", "facebook", "x"].includes(target.id)
+      )
+    : targets;
 
   return (
     <div className={cn(compact ? "space-y-2.5" : "space-y-3", className)}>
       <p className="font-display text-sm leading-snug text-[var(--ll-ink)]">
-        {compact ? "Share Little Letter" : "Share"}
+        {prominent
+          ? "Share this link"
+          : compact
+            ? "Share Little Letter"
+            : "Share"}
       </p>
       <div className="flex flex-wrap gap-2">
-        {targets.map((target) =>
+        {visible.map((target) =>
           target.href ? (
             <a
               key={target.id}
@@ -303,6 +318,7 @@ export function ShareBar({
               title={target.label}
             >
               <ShareIcon id={target.id} />
+              {prominent ? <span>{target.label}</span> : null}
             </a>
           ) : (
             <button
@@ -318,6 +334,11 @@ export function ShareBar({
               }
             >
               <ShareIcon id={target.id} copied={copied} />
+              {prominent ? (
+                <span>
+                  {target.id === "copy" && copied ? "Copied!" : target.label}
+                </span>
+              ) : null}
             </button>
           )
         )}

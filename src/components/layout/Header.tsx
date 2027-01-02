@@ -17,6 +17,7 @@ const LINKS = [
   { href: "/guides", label: "Guides" },
   { href: "/create", label: "Letter" },
   { href: "/cards", label: "Cards" },
+  { href: "/occasions", label: "Occasions" },
   { href: "/mixtape", label: "Mixtape" },
   { href: "/wall", label: "The Wall" },
   { href: "/paperless", label: "Planet" },

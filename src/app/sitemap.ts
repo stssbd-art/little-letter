@@ -16,6 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/create", priority: 0.95, changeFrequency: "weekly" },
     { path: "/cards", priority: 0.95, changeFrequency: "weekly" },
     { path: "/mixtape", priority: 0.95, changeFrequency: "weekly" },
+    { path: "/send-a-letter-online", priority: 0.92, changeFrequency: "weekly" },
+    { path: "/free-valentines-e-cards", priority: 0.92, changeFrequency: "weekly" },
+    { path: "/free-birthday-e-cards", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/online-thank-you-cards", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/easter", priority: 0.88, changeFrequency: "monthly" },
     { path: "/guides", priority: 0.9, changeFrequency: "monthly" },
     {
       path: "/guides/how-to-send-a-little-letter",

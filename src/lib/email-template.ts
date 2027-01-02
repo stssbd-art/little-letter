@@ -543,10 +543,13 @@ export function buildLetterEmailText(
     hasVoiceNote ? "\nA voice note is attached to this email.\n" : "",
     `— ${letter.form.senderName}`,
     "",
+    opts?.openUrl ? `Open this letter on the website:\n${opts.openUrl}\n` : "",
     `Sent with Little Letter (${SITE_URL})`,
     "This is a personal one-off message, not a newsletter.",
     NO_REPLY_TEXT,
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 export function buildMixtapeEmailText(
@@ -693,6 +696,13 @@ export function buildLetterEmailHtml(
       <td align="center">
         ${brandMark}
         ${cardBody}
+        ${
+          !design && openUrl
+            ? `<p style="margin:16px 0 0;font-size:13px;line-height:1.5;">
+          <a href="${escapeHtml(openUrl)}" style="color:#8b5e34;">Open this letter on the website</a>
+        </p>`
+            : ""
+        }
         <p style="margin:18px 0 0;font-size:11px;color:#9ca3af;">
           💌 ${theme.mission}
         </p>

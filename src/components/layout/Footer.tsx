@@ -40,6 +40,41 @@ export function Footer() {
           Privacy
         </Link>
         <span aria-hidden>·</span>
+        <Link
+          href="/send-a-letter-online"
+          className="underline decoration-dotted underline-offset-2 hover:text-[var(--ll-pink-deep)]"
+        >
+          Send a letter online
+        </Link>
+        <span aria-hidden>·</span>
+        <Link
+          href="/free-valentines-e-cards"
+          className="underline decoration-dotted underline-offset-2 hover:text-[var(--ll-pink-deep)]"
+        >
+          Valentine&apos;s e-cards
+        </Link>
+        <span aria-hidden>·</span>
+        <Link
+          href="/free-birthday-e-cards"
+          className="underline decoration-dotted underline-offset-2 hover:text-[var(--ll-pink-deep)]"
+        >
+          Birthday e-cards
+        </Link>
+        <span aria-hidden>·</span>
+        <Link
+          href="/online-thank-you-cards"
+          className="underline decoration-dotted underline-offset-2 hover:text-[var(--ll-pink-deep)]"
+        >
+          Thank-you cards
+        </Link>
+        <span aria-hidden>·</span>
+        <Link
+          href="/occasions"
+          className="underline decoration-dotted underline-offset-2 hover:text-[var(--ll-pink-deep)]"
+        >
+          Occasions
+        </Link>
+        <span aria-hidden>·</span>
         <CookieSettingsButton />
       </p>
     </footer>

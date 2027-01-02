@@ -8,7 +8,8 @@ import { PixelWindow } from "@/components/ui/PixelWindow";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { Field, PixelInput, PixelTextarea } from "@/components/ui/PixelInput";
 import { useSound } from "@/components/providers/SoundProvider";
-import { encodeMixShare, decodeMixShare } from "@/lib/mixtape-link";
+import { encodeMixShare, decodeMixShare, buildMixPlayUrl } from "@/lib/mixtape-link";
+import { saveLastShare } from "@/lib/last-share";
 import {
   clearMixtapeDraft,
   draftHasSongs,
@@ -398,6 +399,16 @@ export function MixtapeForm() {
       }
     }
 
+    const toName = searchParams.get("to")?.trim();
+    const fromName = searchParams.get("from")?.trim();
+    if (toName || fromName) {
+      next = {
+        ...next,
+        recipientName: toName || next.recipientName,
+        senderName: fromName || next.senderName,
+      };
+    }
+
     setDraft(next);
     hydratedRef.current = true;
     setReady(true);
@@ -699,6 +710,20 @@ export function MixtapeForm() {
       } catch {
         /* ignore */
       }
+      saveLastShare({
+        kind: "mixtape",
+        url: buildMixPlayUrl({
+          title: payload.title,
+          from: payload.senderName,
+          to: payload.recipientName,
+          note: payload.dedication,
+          tracks: payload.trackIds,
+          extras: payload.customTracks,
+          look: payload.look,
+        }),
+        title: "A mixtape for you",
+        text: `${payload.senderName} made ${payload.recipientName} a mixtape`,
+      });
       await clearVoiceBlob("mixtape");
       clearMixtapeDraft();
       router.push("/success?kind=mixtape");

@@ -15,6 +15,12 @@ import { useSound } from "@/components/providers/SoundProvider";
 import { clearVoiceBlob, loadVoicePayloadSafe } from "@/lib/voice-note-client";
 import { OCCASIONS } from "@/lib/constants";
 import { isCardDesignId } from "@/lib/card-designs";
+import { cardShareFromLetter, buildCardOpenUrl } from "@/lib/card-link";
+import {
+  buildLetterOpenUrl,
+  letterShareFromGenerated,
+} from "@/lib/letter-link";
+import { saveLastShare } from "@/lib/last-share";
 import { getLetterStationery } from "@/lib/letter-stationery";
 import { breakAfterLetterGreeting } from "@/lib/letter-format";
 import { PostageStamp } from "@/components/features/PostageStamp";
@@ -398,6 +404,23 @@ export function LetterPreview() {
         colors: ["#f6d58a", "#cbb892", "#c5d4a0", "#e8b86d", "#8b5e34"],
       });
       play("success");
+      const cardShare = cardShareFromLetter(currentLetter);
+      const letterShare = letterShareFromGenerated(currentLetter);
+      if (cardShare) {
+        saveLastShare({
+          kind: "card",
+          url: buildCardOpenUrl(cardShare),
+          title: "A digital card for you",
+          text: `${cardShare.from} sent ${cardShare.to} a digital card`,
+        });
+      } else if (letterShare) {
+        saveLastShare({
+          kind: "letter",
+          url: buildLetterOpenUrl(letterShare),
+          title: "A little letter for you",
+          text: `${letterShare.from} sent ${letterShare.to} a little letter`,
+        });
+      }
       router.push(isCard ? "/success?kind=card" : "/success");
     } catch (err) {
       setFlying(false);

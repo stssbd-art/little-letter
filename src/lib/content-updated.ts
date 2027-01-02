@@ -1,6 +1,6 @@
 /** Visible maintenance dates for legal/content pages (ISO date strings). */
 export const CONTENT_UPDATED = {
-  site: "2026-12-09",
+  site: "2027-01-02",
   about: "2026-09-19",
   faq: "2026-09-19",
   privacy: "2026-09-03",

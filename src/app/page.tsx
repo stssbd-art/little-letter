@@ -3,7 +3,7 @@ import { HomePage } from "@/components/features/HomePage";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `${SITE_NAME} — Send a Letter or Mixtape Online`,
+  title: `${SITE_NAME} — Send a free online letter or e-card`,
   description: SITE_DESCRIPTION,
   alternates: { canonical: SITE_URL },
   openGraph: {

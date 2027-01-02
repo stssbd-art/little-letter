@@ -5,26 +5,72 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { GreetingCard } from "@/components/features/GreetingCard";
 import { OccasionPicker } from "@/components/features/OccasionPicker";
-import { CARD_DESIGNS, designsForOccasion } from "@/lib/card-designs";
+import {
+  CARD_DESIGNS,
+  designsForOccasion,
+  sortGalleryDesigns,
+} from "@/lib/card-designs";
 import { OCCASIONS } from "@/lib/constants";
+import {
+  featuredOccasion,
+  featuredOccasionHref,
+  featuredOccasionLabel,
+  isEvergreenOccasion,
+  isOutOfSeason,
+} from "@/lib/occasion-season";
 import type { Occasion } from "@/types";
 import { useSound } from "@/components/providers/SoundProvider";
 
 type Filter = Occasion | "all";
 
-export function CardsGallery() {
+export function CardsGallery({
+  initialOccasion,
+}: {
+  initialOccasion?: string;
+}) {
   const { play } = useSound();
-  const [filter, setFilter] = useState<Filter>("new-year");
+  const occasionParam = initialOccasion;
+  const initialFilter: Filter =
+    occasionParam && OCCASIONS.some((o) => o.value === occasionParam)
+      ? (occasionParam as Occasion)
+      : "all";
+  const [filter, setFilter] = useState<Filter>(initialFilter);
+  const featured = featuredOccasion();
+  const featuredLabel = featuredOccasionLabel(featured);
 
-  const designs = useMemo(() => designsForOccasion(filter), [filter]);
+  const designs = useMemo(() => {
+    const list = designsForOccasion(filter);
+    if (filter !== "all") return list;
+    return sortGalleryDesigns(
+      list,
+      featured,
+      isOutOfSeason,
+      isEvergreenOccasion
+    );
+  }, [filter, featured]);
 
-  const newYear = OCCASIONS.find((o) => o.value === "new-year");
+  const featuredOccasionMeta = OCCASIONS.find((o) => o.value === featured);
   const filters: { value: Filter; label: string; emoji: string }[] = [
-    ...(newYear
-      ? [{ value: newYear.value, label: newYear.label, emoji: newYear.emoji }]
-      : []),
     { value: "all", label: "All cards", emoji: "✨" },
-    ...OCCASIONS.filter((o) => o.value !== "new-year").map((o) => ({
+    ...(featuredOccasionMeta
+      ? [
+          {
+            value: featuredOccasionMeta.value,
+            label: featuredOccasionMeta.label,
+            emoji: featuredOccasionMeta.emoji,
+          },
+        ]
+      : []),
+    ...OCCASIONS.filter(
+      (o) => o.value !== featured && isEvergreenOccasion(o.value)
+    ).map((o) => ({
+      value: o.value,
+      label: o.label,
+      emoji: o.emoji,
+    })),
+    ...OCCASIONS.filter(
+      (o) => o.value !== featured && !isEvergreenOccasion(o.value)
+    ).map((o) => ({
       value: o.value,
       label: o.label,
       emoji: o.emoji,
@@ -60,9 +106,25 @@ export function CardsGallery() {
       />
 
       <p className="text-sm text-[var(--ll-muted)]">
-        {designs.length} illustrated e-card{designs.length === 1 ? "" : "s"} —
-        each shows a big preview so you can see the style before you personalise.
+        {designs.length} illustrated e-card{designs.length === 1 ? "" : "s"}
+        {filter === "all"
+          ? ` — ${featuredLabel} designs first, then everyday cards. Seasonal designs stay available in their filters.`
+          : " — each shows a big preview so you can see the style before you personalise."}
       </p>
+
+      {filter === "all" ? (
+        <p className="text-sm text-[var(--ll-ink)]">
+          Coming up next:{" "}
+          <Link
+            href={featuredOccasionHref(featured)}
+            className="font-display text-[var(--ll-pink-deep)] underline decoration-2 underline-offset-4"
+          >
+            {featuredLabel}
+          </Link>
+          . Birthday, thank-you, love and friendship cards stay easy to browse
+          whatever the date.
+        </p>
+      ) : null}
 
       <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
         {designs.map((design, index) => {
@@ -89,6 +151,9 @@ export function CardsGallery() {
                 <p className="mt-2 text-center text-xs text-[var(--ll-muted)]">
                   {occasion?.emoji} {occasion?.label}
                   <span className="ml-2 text-[var(--ll-pink-deep)]">Open</span>
+                </p>
+                <p className="sr-only">
+                  {design.title}. {design.blurb}
                 </p>
               </Link>
             </motion.li>

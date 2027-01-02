@@ -42,7 +42,9 @@ function CardCover({
     design.id === "fireworks-night" ||
     design.id === "lantern-wishes" ||
     design.id === "party-pals" ||
-    design.id === "disco-star";
+    design.id === "disco-star" ||
+    design.id === "valentine-rose-letter" ||
+    design.id === "valentine-secret";
   const darkCover = night || darkFestive;
   const clipId = useId().replace(/:/g, "");
 

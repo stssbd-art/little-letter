@@ -28,9 +28,9 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
     slug: "birthday",
     emoji: "🎂",
     label: "Birthday",
-    title: "Send a Birthday Card & Wish Online",
+    title: "Free Birthday E-Cards & Wishes Online",
     metaDescription:
-      "Send a warm birthday wish by email — free letters, or an illustrated digital birthday card. Write your own message or let AI help.",
+      "Send a free birthday e-card or birthday letter by email. Illustrated designs, a personal wish, and inbox delivery. First card free, then £0.50.",
     keywords: [
       "birthday card",
       "birthday wish",
@@ -183,9 +183,9 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
     slug: "thank-you",
     emoji: "🌻",
     label: "Thank You",
-    title: "Send a Thank You Card & Message Online",
+    title: "Online Thank-You Cards & Letters",
     metaDescription:
-      "Send a thank you card and grateful message by email. Personal thank-you notes — the first letter is free.",
+      "Send an online thank-you card or free thank-you letter by email. Name what they did, then send a note they can keep.",
     keywords: [
       "thank you card",
       "thank you message",
@@ -342,9 +342,9 @@ export const OCCASION_SEO: Record<Occasion, OccasionSeo> = {
     slug: "valentines-day",
     emoji: "💝",
     label: "Valentine's Day",
-    title: "Send a Valentine's Day Card & Love Wish",
+    title: "Free Valentine's E-Cards & Love Wishes",
     metaDescription:
-      "Send a Valentine's Day card and romantic wish by email. Digital Valentine e-cards with heart — the first letter is free.",
+      "Send a free Valentine's e-card or love letter by email. Illustrated Valentine designs for romance, friendship and long-distance notes. First card free, then £0.50.",
     keywords: [
       "valentines day card",
       "valentine e-card",

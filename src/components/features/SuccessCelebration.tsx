@@ -12,6 +12,7 @@ import { useLetter } from "@/components/providers/LetterProvider";
 import { useSound } from "@/components/providers/SoundProvider";
 import { useEasterEggs } from "@/components/providers/EasterEggProvider";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/constants";
+import { loadLastShare, type LastShare } from "@/lib/last-share";
 import { formatScheduledAt } from "@/lib/schedule-datetime";
 import { SuccessGiftOffer } from "@/components/ads/SuccessGiftOffer";
 
@@ -33,6 +34,7 @@ export function SuccessCelebration({ ukGift = false }: { ukGift?: boolean }) {
   const [scheduledAt, setScheduledAt] = useState<string | null>(
     scheduledAtParam
   );
+  const [lastShare, setLastShare] = useState<LastShare | null>(null);
 
   useEffect(() => {
     if (scheduledAtParam) return;
@@ -44,6 +46,10 @@ export function SuccessCelebration({ ukGift = false }: { ukGift?: boolean }) {
       /* ignore */
     }
   }, [isScheduled, scheduledAtParam]);
+
+  useEffect(() => {
+    setLastShare(loadLastShare());
+  }, []);
 
   useEffect(() => {
     if (!isMixtape) return;
@@ -167,15 +173,17 @@ export function SuccessCelebration({ ukGift = false }: { ukGift?: boolean }) {
 
         <div className="mt-8 w-full max-w-md rounded-xl border-2 border-[var(--ll-lavender)] bg-[#fffbf2]/60 px-4 py-3 text-left dark:bg-white/5">
           <ShareBar
-            url={SITE_URL}
-            title={SITE_NAME}
+            url={lastShare?.url || SITE_URL}
+            title={lastShare?.title || SITE_NAME}
             text={
-              isMixtape
+              lastShare?.text ||
+              (isMixtape
                 ? `I just sent a mixtape with ${SITE_NAME} — send someone a cassette mix too.`
                 : isCard
                   ? `I just sent a digital card with ${SITE_NAME}. ${SITE_TAGLINE}`
-                  : `I just sent a little letter with ${SITE_NAME}. ${SITE_TAGLINE}`
+                  : `I just sent a little letter with ${SITE_NAME}. ${SITE_TAGLINE}`)
             }
+            prominent
           />
         </div>
 

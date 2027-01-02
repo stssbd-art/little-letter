@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { MixtapePlayer } from "@/components/features/MixtapePlayer";
 import { MixPreviewSend } from "@/components/features/MixPreviewSend";
 import { ShareBar } from "@/components/features/ShareBar";
+import { SendBackBar } from "@/components/features/SendBackBar";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelWindow } from "@/components/ui/PixelWindow";
 import { decodeMixShare } from "@/lib/mixtape-link";
@@ -65,7 +66,6 @@ export default async function MixPlayPage({ params }: Props) {
   }
 
   const shareUrl = `${SITE_URL}/mix/${encodeURIComponent(code.trim())}`;
-  const shareText = `${mix.from} made a mixtape for ${mix.to}: “${mix.title}”`;
   const mixPath = `/mix/${encodeURIComponent(code.trim())}`;
 
   return (
@@ -77,10 +77,16 @@ export default async function MixPlayPage({ params }: Props) {
       <PixelWindow title="share_this_mix.lnk" icon="📣" liftOnHover={false}>
         <ShareBar
           url={shareUrl}
-          title={`${mix.title} · Little Letter mixtape`}
-          text={shareText}
+          title="A mixtape for you"
+          text={`${mix.from} made ${mix.to} a mixtape`}
+          prominent
         />
       </PixelWindow>
+      <SendBackBar
+        kind="mixtape"
+        fromName={mix.from}
+        toName={mix.to}
+      />
       <div className="flex justify-start gap-3">
         <Link
           href={`/mixtape?restore=${encodeURIComponent(code.trim())}`}

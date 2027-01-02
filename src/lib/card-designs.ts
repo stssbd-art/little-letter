@@ -45,7 +45,14 @@ export type CardDesignId =
   | "fireworks-night"
   | "party-pals"
   | "lantern-wishes"
-  | "disco-star";
+  | "disco-star"
+  | "valentine-rose-letter"
+  | "valentine-pun-hearts"
+  | "valentine-long-distance"
+  | "valentine-galentine"
+  | "valentine-secret"
+  | "mum-tea-and-cake"
+  | "mum-spring-bouquet";
 
 export type CardDesign = {
   id: CardDesignId;
@@ -66,6 +73,86 @@ export type CardDesign = {
 };
 
 export const CARD_DESIGNS: CardDesign[] = [
+  {
+    id: "valentine-rose-letter",
+    title: "Rose Letter",
+    blurb: "A sealed rose note for someone you love",
+    emoji: "🌹",
+    occasion: "valentines-day",
+    pageBg: "linear-gradient(165deg,#4a1830 0%,#a04060 48%,#f0b0b8 130%)",
+    cardBg: "#fff6f4",
+    border: "#c05070",
+    accent: "#a03050",
+    ink: "#3a2030",
+    muted: "#7a5060",
+    badge: "for my valentine",
+    sparkles: ["🌹", "💌", "💗"],
+    vibe: "soft",
+  },
+  {
+    id: "valentine-pun-hearts",
+    title: "Otterly Yours",
+    blurb: "A cute, slightly silly Valentine grin",
+    emoji: "🦦",
+    occasion: "valentines-day",
+    pageBg: "linear-gradient(160deg,#ffe4ec 0%,#fff6f0 50%,#ffd6e8 100%)",
+    cardBg: "#fff9f8",
+    border: "#e07a9a",
+    accent: "#c04070",
+    ink: "#3d2030",
+    muted: "#8a5068",
+    badge: "no otter like you",
+    sparkles: ["💗", "✨", "🦦"],
+    vibe: "party",
+  },
+  {
+    id: "valentine-long-distance",
+    title: "Miles Apart",
+    blurb: "Two hearts, one paper plane, same sky",
+    emoji: "✈️",
+    occasion: "valentines-day",
+    pageBg: "linear-gradient(180deg,#1a2848 0%,#3a5080 50%,#f0b8c8 130%)",
+    cardBg: "#fff6f4",
+    border: "#6a80b0",
+    accent: "#c05070",
+    ink: "#2a2438",
+    muted: "#5a6080",
+    badge: "across the miles",
+    sparkles: ["✈️", "💗", "🌙"],
+    vibe: "night",
+  },
+  {
+    id: "valentine-galentine",
+    title: "Galentine Gang",
+    blurb: "Friendship hearts, cake, and a loud cheer",
+    emoji: "💐",
+    occasion: "valentines-day",
+    pageBg: "linear-gradient(155deg,#ffe0f0 0%,#fff6df 45%,#e8f0d4 100%)",
+    cardBg: "#fffcf8",
+    border: "#d9899a",
+    accent: "#a34d62",
+    ink: "#3d2a30",
+    muted: "#8a5a66",
+    badge: "glad it's you",
+    sparkles: ["💐", "🍰", "💛"],
+    vibe: "garden",
+  },
+  {
+    id: "valentine-secret",
+    title: "Secret Admirer",
+    blurb: "A quiet envelope and a hidden heart",
+    emoji: "💌",
+    occasion: "valentines-day",
+    pageBg: "linear-gradient(165deg,#2a1838 0%,#6a3060 48%,#f0c0c8 130%)",
+    cardBg: "#fff8f6",
+    border: "#a06080",
+    accent: "#8a4068",
+    ink: "#3a2430",
+    muted: "#7a5868",
+    badge: "guess who",
+    sparkles: ["💌", "❔", "💗"],
+    vibe: "soft",
+  },
   {
     id: "fireworks-night",
     title: "Midnight Kiss",
@@ -627,6 +714,38 @@ export const CARD_DESIGNS: CardDesign[] = [
     vibe: "garden",
   },
   {
+    id: "mum-tea-and-cake",
+    title: "Tea for Mum",
+    blurb: "A warm cup, a slice of cake, and thanks",
+    emoji: "☕",
+    occasion: "mothers-day",
+    pageBg: "linear-gradient(160deg,#fff0e4 0%,#ffe4ec 50%,#f5f7ec 100%)",
+    cardBg: "#fffaf6",
+    border: "#d2a35a",
+    accent: "#8b5a6a",
+    ink: "#3d2a30",
+    muted: "#7a5a66",
+    badge: "for mum, with love",
+    sparkles: ["☕", "🍰", "🌷"],
+    vibe: "soft",
+  },
+  {
+    id: "mum-spring-bouquet",
+    title: "Spring Bouquet",
+    blurb: "Tulips, blossom, and a Mother's Day hug",
+    emoji: "💐",
+    occasion: "mothers-day",
+    pageBg: "linear-gradient(160deg,#ffe4ec 0%,#f5f7ec 50%,#e8f0d4 100%)",
+    cardBg: "#fffaf8",
+    border: "#d9899a",
+    accent: "#6f8a45",
+    ink: "#3d2a30",
+    muted: "#7a5a66",
+    badge: "spring for mum",
+    sparkles: ["💐", "🌷", "☀️"],
+    vibe: "garden",
+  },
+  {
     id: "tie-dad",
     title: "Tie for Dad",
     blurb: "Warm navy & gold for Father's Day",
@@ -804,6 +923,21 @@ export function getCardDesign(id: string | undefined | null): CardDesign {
 export function designsForOccasion(occasion: Occasion | "all"): CardDesign[] {
   if (occasion === "all") return CARD_DESIGNS;
   return CARD_DESIGNS.filter((d) => d.occasion === occasion);
+}
+
+export function sortGalleryDesigns(
+  designs: CardDesign[],
+  featured: string,
+  outOfSeason: (occasion: Occasion) => boolean,
+  evergreen: (occasion: Occasion) => boolean
+): CardDesign[] {
+  const rank = (design: CardDesign) => {
+    if (design.occasion === featured) return 0;
+    if (evergreen(design.occasion)) return 1;
+    if (!outOfSeason(design.occasion)) return 2;
+    return 3;
+  };
+  return [...designs].sort((a, b) => rank(a) - rank(b));
 }
 
 export function defaultDesignForOccasion(occasion: Occasion): CardDesignId {
